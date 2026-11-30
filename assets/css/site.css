@@ -781,6 +781,8 @@ html.motion:not(.motion-live) [data-split] {
     radial-gradient(70% 55% at 50% 118%, rgba(255, 90, 31, 0.32), rgba(255, 90, 31, 0) 62%),
     var(--night-0);
   border-top: 1px solid var(--line);
+  /* The footer stays dark on the light product pages, so it sets its own light text. */
+  color: var(--ink);
 }
 
 .footer__top {
@@ -871,6 +873,15 @@ html.motion:not(.motion-live) [data-split] {
   border-top: 1px solid var(--line);
   color: var(--ink-3);
   font-size: 0.875rem;
+}
+
+/* Apple's and Google's trademark line, the last line of every page. */
+.footer__tm {
+  flex-basis: 100%;
+  max-width: 110ch;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
 @media (max-width: 760px) {

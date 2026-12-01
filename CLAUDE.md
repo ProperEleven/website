@@ -40,6 +40,7 @@ website/
 │   └── video/              # Stoppy's gameplay clip
 ├── favicon.svg, favicon.ico
 ├── robots.txt, sitemap.xml # Add new pages to the sitemap
+├── app-ads.txt             # Who may sell ads in our apps: AdMob's line for Zombie Highrise (1 Dec 2026). AdMob checks it on the website in each app's store listing
 └── .assetsignore           # Files Cloudflare must not publish (CLAUDE.md, README.md, .DS_Store)
 ```
 

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // The link in the game's share card. Android phones go straight to Google Play. Anything else stays on this
+      // card: the game is only on Google Play for now, and there's no Zombie Highrise page yet. ?from=<where>
+      // (youtube, instagram...) becomes utm_source on the Play link, so Play Console's reports can show where
+      // installs came from; it defaults to "share". It runs before anything else on the page loads.
+      (function () {
+        var from = (new URLSearchParams(location.search).get("from") || "share")
+          .toLowerCase()
+          .replace(/[^a-z0-9_-]/g, "")
+          .slice(0, 40) || "share";
+        var google =
+          "https://play.google.com/store/apps/details?id=com.propereleven.zombiehighrise&utm_source=" + from + "&utm_medium=social&utm_campaign=share";
+        window.zhStore = google;
+        if (/Android/i.test(navigator.userAgent || "")) location.replace(google);
+      })();
+    </script>
+    <title>Get Zombie Highrise</title>
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Zombie Highrise is a zombie shooter for Android. Fight your way up a 100-floor tower full of zombies and get the president out."
+    />
+    <meta name="theme-color" content="#03050b" />
+    <link rel="icon" href="/assets/img/zombie-highrise/icon-128.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/img/zombie-highrise/icon-256.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Proper Eleven Technologies" />
+    <meta property="og:title" content="Zombie Highrise: a zombie shooter for Android" />
+    <meta
+      property="og:description"
+      content="Fight your way up a 100-floor tower full of zombies and get the president out. It's free on Google Play, with ads between levels."
+    />
+    <meta property="og:url" content="https://propereleven.com/zombie-highrise/get" />
+    <meta property="og:image" content="https://propereleven.com/assets/img/zombie-highrise/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Reyes fires down from the top of a dark tower at the zombies climbing it, beside the title Zombie Highrise."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet" />
+    <style>
+      /* The game's night: its sky, its cyan and gold, its stencil title (Saira Stencil One) and its interface face
+         (Chakra Petch). Seen only for a moment on an Android phone, and as the landing card everywhere else. */
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 24px 16px;
+        box-sizing: border-box;
+        background:
+          radial-gradient(70% 50% at 50% 0%, rgba(97, 118, 176, 0.35), rgba(97, 118, 176, 0) 70%),
+          linear-gradient(180deg, #03050b 0%, #0a1226 60%, #101b38 100%);
+        font-family: "Chakra Petch", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: #eef8ff;
+        text-align: center;
+      }
+      main {
+        box-sizing: border-box;
+        width: min(100%, 460px);
+        overflow: hidden;
+        border: 1px solid rgba(127, 240, 255, 0.35);
+        border-radius: 22px;
+        background: linear-gradient(180deg, #08101f, #050912);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 60px rgba(127, 240, 255, 0.08);
+      }
+      .art {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1200 / 630;
+        object-fit: cover;
+      }
+      .body {
+        padding: 6px 22px 22px;
+      }
+      .icon {
+        display: block;
+        width: 88px;
+        height: 88px;
+        margin: -50px auto 12px;
+        position: relative;
+        border-radius: 20px;
+        border: 2px solid #050912;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+      }
+      h1 {
+        margin: 0;
+        line-height: 0.95;
+        font-weight: 400;
+      }
+      h1 .zombie {
+        display: block;
+        font: 400 20px/1.2 "Saira Stencil One", "Chakra Petch", sans-serif;
+        letter-spacing: 0.42em;
+        margin-right: -0.42em;
+        color: #7ff0ff;
+      }
+      h1 .highrise {
+        display: block;
+        font: 400 46px/1 "Saira Stencil One", "Chakra Petch", sans-serif;
+        text-shadow: 0 3px 0 rgba(2, 4, 10, 0.8), 0 0 28px rgba(127, 240, 255, 0.25);
+      }
+      .sub {
+        margin: 14px 0 0;
+        font-size: 17px;
+        font-weight: 600;
+        color: #7ff0ff;
+        letter-spacing: 0.04em;
+      }
+      .about {
+        margin: 10px 0 22px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: rgba(216, 243, 255, 0.8);
+      }
+      .badge img {
+        display: block;
+        height: 58px;
+        width: auto;
+        margin: 0 auto;
+      }
+      .legal {
+        margin: 22px 0 0;
+        font-size: 11px;
+        line-height: 1.45;
+        color: rgba(216, 243, 255, 0.45);
+      }
+      .legal a {
+        color: inherit;
+      }
+      @media (max-width: 479px) {
+        .badge img {
+          height: 46px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img
+        class="art"
+        src="/assets/img/zombie-highrise/card-art.webp"
+        alt="Reyes fires down from the top of a dark tower at the zombies climbing it, lit by a helicopter's searchlight."
+        width="1200"
+        height="630"
+      />
+      <div class="body">
+        <img class="icon" src="/assets/img/zombie-highrise/icon-256.png" alt="" width="88" height="88" />
+        <h1><span class="zombie">ZOMBIE</span><span class="highrise">HIGHRISE</span></h1>
+        <p class="sub">A zombie shooter for Android</p>
+        <p class="about">
+          Fight your way up a 100-floor tower full of zombies and get the president out. It's free on Google Play, with ads
+          between levels.
+        </p>
+        <a class="badge" id="google" href="https://play.google.com/store/apps/details?id=com.propereleven.zombiehighrise">
+          <img src="/assets/img/badges/google-play.svg" alt="Get Zombie Highrise on Google Play" width="196" height="58" />
+        </a>
+        <p class="legal">
+          Made by <a href="/">Proper Eleven Technologies</a>. Google Play and the Google Play logo are trademarks of Google
+          LLC.
+        </p>
+      </div>
+    </main>
+    <script>
+      // If the page stays up, the badge carries the same tags.
+      if (window.zhStore) document.getElementById("google").href = window.zhStore;
+    </script>
+  </body>
+</html>

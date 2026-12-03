@@ -23,7 +23,7 @@
     <title>Games by Proper Eleven Technologies</title>
     <meta
       name="description"
-      content="Proper Eleven Technologies makes games. The first is Stoppy, a 3D puzzle game for iPhone, iPad and Android with 50 levels in five worlds and a daily puzzle."
+      content="Games by Proper Eleven Technologies: Stoppy, a 3D puzzle game for iPhone, iPad and Android, and Zombie Highrise, a zombie shooter coming soon to Android."
     />
     <link rel="canonical" href="https://propereleven.com/games" />
     <meta name="theme-color" content="#080a12" />
@@ -32,7 +32,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Proper Eleven Technologies" />
     <meta property="og:title" content="Games by Proper Eleven Technologies" />
-    <meta property="og:description" content="Stoppy, a 3D puzzle game for iPhone, iPad and Android, is our first game." />
+    <meta property="og:description" content="Our games are Stoppy, a 3D puzzle game for iPhone, iPad and Android, and Zombie Highrise, a zombie shooter coming soon to Android." />
     <meta property="og:url" content="https://propereleven.com/games" />
     <meta property="og:image" content="https://propereleven.com/assets/img/stoppy/og.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -191,6 +191,246 @@
           aspect-ratio: 4 / 5;
         }
       }
+
+      /* Zombie Highrise: the tower at night, from the same layers of the game's own art as its page's hero
+         (zombie-highrise.html). Each layer covers the whole 16:9 stage, so the art keeps its place as scene.js moves
+         the layers: Reyes, his fire and the tower share a depth, so he stays on the roof. Tall boxes (phones) slide the
+         stage left to keep the tower and Reyes in frame. */
+      @font-face {
+        font-family: "Saira Stencil One";
+        src: url("/assets/fonts/SairaStencilOne-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      .g-window--zh {
+        box-shadow:
+          0 70px 160px -50px rgba(127, 240, 255, 0.26),
+          0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+
+      .g-window--zh:hover {
+        box-shadow:
+          0 80px 180px -50px rgba(127, 240, 255, 0.38),
+          0 0 0 1px rgba(255, 255, 255, 0.14);
+      }
+
+      .zhg {
+        position: relative;
+        overflow: hidden;
+        container-type: size;
+        background: #0b0922;
+      }
+
+      .zhg__stage {
+        position: absolute;
+        left: 55%;
+        top: 0;
+        width: max(110cqw, 177.78cqh);
+        aspect-ratio: 16 / 9;
+        transform: translateX(-50%);
+      }
+
+      @container (max-aspect-ratio: 1 / 1) {
+        .zhg__stage {
+          left: 0;
+          width: 177.78cqh;
+          transform: translateX(-46%);
+        }
+      }
+
+      .zhg__layer,
+      .zhg__layer > .scene__drift,
+      .zhg__hover {
+        position: absolute;
+        inset: 0;
+      }
+
+      .zhg__layer {
+        will-change: transform;
+      }
+
+      .zhg__stage img {
+        position: absolute;
+        display: block;
+        height: auto;
+      }
+
+      .zhg__stage .zhg-sky {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Places on the 2400 x 1350 stage, in percent (store/tools/web-art.sh in the games repo prints them). */
+      .zhg-tower {
+        left: 44.583%;
+        top: 36.148%;
+        width: 26.417%;
+      }
+
+      .zhg-heli {
+        left: 68.875%;
+        top: 20%;
+        width: 13.125%;
+      }
+
+      .zhg-beam {
+        left: 61.125%;
+        top: 24.667%;
+        width: 22.125%;
+      }
+
+      .zhg-heap {
+        left: 66.583%;
+        top: 40.148%;
+        width: 30.292%;
+      }
+
+      .zhg-reyes {
+        left: 58.542%;
+        top: 13.481%;
+        width: 11.292%;
+      }
+
+      .zhg-fire {
+        left: 59.292%;
+        top: 20.815%;
+        width: 22.875%;
+      }
+
+      /* The helicopter hovers, its searchlight sweeps the heap, and Reyes fires short bursts. */
+      .zhg__hover {
+        animation: zhg-hover 6s ease-in-out infinite;
+      }
+
+      @keyframes zhg-hover {
+        50% {
+          transform: translate3d(0, -0.6%, 0);
+        }
+      }
+
+      .zhg-sweep {
+        transform-origin: 84% 15%;
+        animation: zhg-sweep 7s ease-in-out infinite alternate;
+      }
+
+      @keyframes zhg-sweep {
+        from {
+          transform: rotate(-3deg);
+        }
+        to {
+          transform: rotate(4deg);
+        }
+      }
+
+      .zhg-burst {
+        opacity: 0;
+        animation: zhg-burst 2.6s steps(1, end) infinite;
+      }
+
+      @keyframes zhg-burst {
+        0% {
+          opacity: 1;
+        }
+        5% {
+          opacity: 0;
+        }
+        11% {
+          opacity: 1;
+        }
+        16% {
+          opacity: 0;
+        }
+        22% {
+          opacity: 1;
+        }
+        27% {
+          opacity: 0;
+        }
+      }
+
+      .zhg-fog {
+        position: absolute;
+        inset: auto 0 0;
+        height: 30%;
+        background: linear-gradient(to top, rgba(40, 18, 56, 0.55), rgba(40, 18, 56, 0));
+      }
+
+      .zhg__scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        background:
+          linear-gradient(to top, rgba(7, 6, 26, 0.92) 0%, rgba(7, 6, 26, 0.5) 28%, rgba(7, 6, 26, 0) 54%),
+          linear-gradient(to right, rgba(7, 6, 26, 0.45), rgba(7, 6, 26, 0) 46%);
+      }
+
+      /* The name as the game draws it: HIGHRISE in the stencil face, ZOMBIE small and spaced out above it, in cyan. */
+      .zhg-name {
+        font-family: "Saira Stencil One", var(--display);
+        font-weight: 400;
+        font-size: clamp(3.1rem, 1.2rem + 6.2vw, 7.4rem);
+        line-height: 0.92;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: #eef8ff;
+        text-shadow:
+          0 0.068em 0 rgba(2, 4, 10, 0.8),
+          0 0 0.45em rgba(127, 240, 255, 0.22);
+      }
+
+      .zhg-name span {
+        display: block;
+        margin-bottom: 0.08em;
+        color: #7ff0ff;
+        font-size: 0.477em;
+        letter-spacing: 0.38em;
+        text-shadow: 0 0.095em 0 rgba(2, 4, 10, 0.8);
+      }
+
+      .zhg-sub {
+        margin-top: 12px;
+        font: 600 clamp(1.02rem, 0.9rem + 0.5vw, 1.4rem) / 1.3 var(--text);
+        text-shadow: 0 2px 18px rgba(7, 6, 26, 0.8);
+      }
+
+      /* "Coming soon", with the store named in words: badges are only for apps already in a store. */
+      .g-soon {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 54px;
+        margin: 0;
+        padding: 0 24px 0 20px;
+        border: 1px solid var(--line-2);
+        border-radius: 999px;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 0.98rem;
+      }
+
+      .g-soon i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #7ff0ff;
+        box-shadow: 0 0 12px #7ff0ff;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .zhg__hover,
+        .zhg-sweep,
+        .zhg-burst {
+          animation: none;
+        }
+
+        .zhg-burst {
+          opacity: 1;
+        }
+      }
     </style>
   </head>
   <body>
@@ -340,6 +580,63 @@
               </a>
             </div>
             <a class="btn btn--light" href="/stoppy" data-magnetic>Explore Stoppy</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="g-feature wrap" aria-labelledby="zh-title">
+        <a class="g-window g-window--zh" href="/zombie-highrise" aria-label="Zombie Highrise: about the game">
+          <div class="scene g-scene zhg" data-scene>
+            <div class="zhg__stage">
+              <div class="zhg__layer" data-depth="0.08">
+                <div class="scene__drift"><img class="zhg-sky" src="/assets/img/zombie-highrise/hero/sky.webp" alt="" width="2400" height="1350" loading="lazy" /></div>
+              </div>
+              <div class="zhg__layer" data-depth="0.45">
+                <div class="scene__drift"><img class="zhg-tower" src="/assets/img/zombie-highrise/hero/tower.webp" alt="" width="634" height="862" loading="lazy" /></div>
+              </div>
+              <div class="zhg__layer" data-depth="0.25">
+                <div class="scene__drift">
+                  <div class="zhg__hover">
+                    <img class="zhg-beam zhg-sweep" src="/assets/img/zombie-highrise/hero/beam.webp" alt="" width="531" height="608" loading="lazy" />
+                    <img class="zhg-heli" src="/assets/img/zombie-highrise/hero/heli.webp" alt="" width="315" height="147" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+              <div class="zhg__layer" data-depth="0.6">
+                <div class="scene__drift"><img class="zhg-heap" src="/assets/img/zombie-highrise/hero/heap-dark.webp" alt="" width="727" height="808" loading="lazy" /></div>
+              </div>
+              <div class="zhg__layer" data-depth="0.45">
+                <div class="scene__drift">
+                  <img class="zhg-reyes" src="/assets/img/zombie-highrise/hero/reyes.webp" alt="" width="271" height="387" loading="lazy" />
+                  <img class="zhg-fire zhg-burst" src="/assets/img/zombie-highrise/hero/fire.webp" alt="" width="549" height="565" loading="lazy" />
+                </div>
+              </div>
+              <div class="zhg-fog"></div>
+            </div>
+            <div class="zhg__scrim"></div>
+            <div class="g-scene__copy">
+              <h2 id="zh-title" class="zhg-name"><span>Zombie</span> Highrise</h2>
+              <p class="zhg-sub">A zombie shooter for Android phones</p>
+            </div>
+          </div>
+        </a>
+
+        <div class="g-info">
+          <div>
+            <p class="g-desc" data-reveal>
+              You play Reyes, a soldier with a rifle and a flashlight, and you fight your way up a dark 100-floor tower to the
+              helicopter on the roof. Each floor has a job to do and a crowd to get through, and a boss waits at the top of
+              every zone.
+            </p>
+            <ul class="g-facts" data-reveal data-delay="0.08">
+              <li>Free, with ads</li>
+              <li>Plays offline</li>
+              <li>For ages 13 and over</li>
+            </ul>
+          </div>
+          <div class="actions" data-reveal data-delay="0.15">
+            <p class="g-soon"><i aria-hidden="true"></i>Coming soon on Google Play</p>
+            <a class="btn btn--light" href="/zombie-highrise" data-magnetic>Explore Zombie Highrise</a>
           </div>
         </div>
       </section>

@@ -479,85 +479,490 @@
         font-weight: 700;
       }
 
-      /* ---------- Games: the words, then a quiet row of small worlds ---------- */
+      /* ---------- Games: the words, and two windows onto the games' worlds ---------- */
+      /* The windows' glow reaches past the screen's edges; clip it there, so the page never scrolls sideways. */
       .games {
         position: relative;
+        overflow-x: clip;
         padding-top: clamp(80px, 11vw, 170px);
       }
 
-      .games__head {
+      .games__grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        align-items: end;
-        gap: 28px clamp(32px, 6vw, 96px);
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        align-items: center;
+        gap: 56px clamp(40px, 6vw, 110px);
       }
 
-      .games__head h2 {
-        font-size: clamp(2.8rem, 1.3rem + 4.6vw, 6.4rem);
+      .games__copy h2 {
+        font-size: clamp(2.8rem, 1.3rem + 3.9vw, 5.6rem);
         line-height: 0.98;
         letter-spacing: -0.012em;
       }
 
-      .games__head p {
-        max-width: 42ch;
+      .games__copy p {
+        max-width: 34ch;
+        margin-top: 26px;
         color: var(--ink-2);
         font-size: 1.125rem;
       }
 
-      .games__head .actions {
-        margin-top: 28px;
+      .games__copy .actions {
+        margin-top: 30px;
       }
 
-      /* Five small worlds floating on the night, decoration only (the button is the way in). They bob gently where
-         there's a mouse; touch screens keep them still. */
-      .worlds {
+      /* Two tall windows, like the logo's two bars, each opening onto one game's world: islands in a bright sky, and a
+         tower in the rain at night, both built from the games' own art. Their inner edges carry the bars' ember light,
+         as the hero's monoliths do, with a glow between them. They're decoration: the button is the way in for
+         keyboards and screen readers, and a click on either window goes to the same place. */
+      .gw {
         position: relative;
         isolation: isolate;
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        align-items: center;
-        gap: clamp(14px, 3vw, 52px);
-        max-width: 1080px;
-        margin: clamp(64px, 8vw, 120px) auto 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(16px, 2.2vw, 34px);
+        width: 100%;
+        max-width: 620px;
+        margin-left: auto;
       }
 
-      .worlds::before {
+      .gw::before {
         content: "";
         position: absolute;
-        inset: -30% 0;
+        inset: -16% -18%;
         z-index: -1;
-        background: radial-gradient(50% 50% at 50% 55%, rgba(255, 138, 61, 0.09), rgba(255, 138, 61, 0) 72%);
+        background:
+          radial-gradient(34% 44% at 26% 50%, rgba(110, 170, 255, 0.17), rgba(110, 170, 255, 0) 72%),
+          radial-gradient(34% 44% at 74% 50%, rgba(150, 90, 230, 0.15), rgba(150, 90, 230, 0) 72%),
+          radial-gradient(10% 46% at 50% 50%, rgba(255, 110, 40, 0.2), rgba(255, 110, 40, 0) 72%);
         pointer-events: none;
       }
 
-      .world img {
+      .gw__win {
+        position: relative;
+        display: block;
+        aspect-ratio: 5 / 8;
+        overflow: hidden;
+        border-radius: 16px;
+        transform: translateZ(0);
+        transition: transform 0.9s var(--ease-out);
+      }
+
+      .gw__win--day {
+        box-shadow:
+          0 60px 140px -60px rgba(110, 170, 255, 0.55),
+          0 0 0 1px rgba(255, 255, 255, 0.1);
+      }
+
+      .gw__win--night {
+        box-shadow:
+          0 60px 140px -60px rgba(127, 240, 255, 0.3),
+          0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+
+      /* The bars' ember light down each window's inner edge, spilling a little into the picture. */
+      .gw__win::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        border-radius: inherit;
+        pointer-events: none;
+      }
+
+      .gw__win--day::after {
+        background: linear-gradient(to left, rgba(255, 120, 50, 0.24), rgba(255, 120, 50, 0) 24%);
+        box-shadow:
+          inset -2px 0 0 rgba(255, 176, 86, 0.95),
+          inset -12px 0 24px -8px rgba(255, 90, 31, 0.6);
+      }
+
+      .gw__win--night::after {
+        background: linear-gradient(to right, rgba(255, 120, 50, 0.22), rgba(255, 120, 50, 0) 24%);
+        box-shadow:
+          inset 2px 0 0 rgba(255, 176, 86, 0.95),
+          inset 12px 0 24px -8px rgba(255, 90, 31, 0.6);
+      }
+
+      .gw__beam {
+        position: absolute;
+        left: 50%;
+        top: 8%;
+        bottom: 8%;
+        width: clamp(18px, 2.4vw, 36px);
+        transform: translateX(-50%);
+        background: radial-gradient(50% 50% at 50% 50%, rgba(255, 120, 45, 0.55), rgba(255, 120, 45, 0) 72%);
+        opacity: 0.65;
+        pointer-events: none;
+      }
+
+      .motion .gw__beam {
+        animation: gw-beam 6s ease-in-out infinite;
+      }
+
+      @keyframes gw-beam {
+        50% {
+          opacity: 1;
+        }
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .gw__win:hover {
+          transform: translateY(-8px);
+        }
+      }
+
+      .gw__layer,
+      .gw-night__layer {
+        position: absolute;
+        will-change: transform;
+      }
+
+      .gw__layer img {
+        display: block;
         width: 100%;
         height: auto;
       }
 
-      .world:nth-child(even) {
-        transform: translateY(18%);
+      .gw__float {
+        animation: gw-bob 8s ease-in-out infinite;
       }
 
-      @media (hover: hover) and (pointer: fine) {
-        .world img {
-          animation: bob 9s ease-in-out infinite;
+      @keyframes gw-bob {
+        50% {
+          transform: translate3d(0, -3%, 0);
+        }
+      }
+
+      /* Day: Stoppy's islands in the sky (the same renders as the Games page), Stoppy on the Paint Yard island and a
+         Prickle on the park. Places are in percent of the window. */
+      .gw-day {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(80% 36% at 50% 0%, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 72%),
+          linear-gradient(180deg, #58b2fb 0%, #87c8ff 30%, #b9b9fd 64%, #ffd8e7 100%);
+      }
+
+      .gw-day__rays {
+        position: absolute;
+        inset: -12% -30% 34%;
+        background: conic-gradient(
+          from 180deg at 50% 0%,
+          transparent 0deg,
+          rgba(255, 255, 255, 0.36) 8deg,
+          transparent 17deg,
+          transparent 28deg,
+          rgba(255, 255, 255, 0.22) 34deg,
+          transparent 42deg,
+          transparent 318deg,
+          rgba(255, 255, 255, 0.22) 326deg,
+          transparent 332deg,
+          transparent 343deg,
+          rgba(255, 255, 255, 0.36) 352deg,
+          transparent 360deg
+        );
+        filter: blur(6px);
+      }
+
+      .gw-day__bokeh {
+        position: absolute;
+        width: 3.4%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #fff3c9;
+        opacity: 0.55;
+      }
+
+      .gw-day__far img {
+        filter: drop-shadow(0 10px 10px rgba(70, 50, 140, 0.18)) blur(0.5px) saturate(0.9);
+      }
+
+      .gw-day__isle img {
+        filter: drop-shadow(0 16px 16px rgba(70, 50, 140, 0.26));
+      }
+
+      .gw-day__a {
+        left: -14%;
+        top: 5%;
+        width: 60%;
+      }
+
+      .gw-day__b {
+        right: -20%;
+        top: 17%;
+        width: 58%;
+      }
+
+      .gw-day__main {
+        left: 2%;
+        top: 37%;
+        width: 96%;
+      }
+
+      .gw-day__stoppy {
+        left: 49%;
+        top: 30%;
+        width: 30%;
+      }
+
+      .gw-day__stoppy img {
+        filter: drop-shadow(0 10px 10px rgba(196, 22, 47, 0.32));
+      }
+
+      .gw-day__c {
+        left: -24%;
+        bottom: -9%;
+        width: 76%;
+      }
+
+      .gw-day__d {
+        right: -30%;
+        bottom: 1%;
+        width: 68%;
+      }
+
+      .gw-day__prickle {
+        left: 14%;
+        bottom: 15%;
+        width: 13%;
+      }
+
+      .gw-day__prickle img {
+        filter: drop-shadow(0 6px 6px rgba(60, 30, 90, 0.3));
+      }
+
+      /* Night: Zombie Highrise's tower in the rain, from the same layers of the game's art as its page's hero, on a
+         16:9 stage as tall as the window and slid to keep the tower, Reyes and the helicopter in frame. */
+      .gw-night {
+        position: absolute;
+        inset: 0;
+        container-type: size;
+        background: #0b0922;
+      }
+
+      .gw-night__stage {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 177.78cqh;
+        aspect-ratio: 16 / 9;
+        transform: translateX(-66%);
+      }
+
+      .gw-night__layer,
+      .gw-night__layer > .scene__drift,
+      .gw-night__hover {
+        inset: 0;
+      }
+
+      .gw-night__layer > .scene__drift,
+      .gw-night__hover {
+        position: absolute;
+      }
+
+      .gw-night__stage img {
+        position: absolute;
+        display: block;
+        height: auto;
+      }
+
+      .gw-night__stage .gw-n-sky {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Places on the 2400 x 1350 stage, in percent (store/tools/web-art.sh in the games repo prints them). */
+      .gw-n-tower {
+        left: 44.583%;
+        top: 36.148%;
+        width: 26.417%;
+      }
+
+      .gw-n-heli {
+        left: 68.875%;
+        top: 20%;
+        width: 13.125%;
+      }
+
+      .gw-n-beam {
+        left: 61.125%;
+        top: 24.667%;
+        width: 22.125%;
+      }
+
+      .gw-n-heap,
+      .gw-n-lit {
+        left: 66.583%;
+        top: 40.148%;
+        width: 30.292%;
+      }
+
+      .gw-n-lit {
+        width: 30.417%;
+        opacity: 0;
+      }
+
+      .gw-n-reyes {
+        left: 58.542%;
+        top: 13.481%;
+        width: 11.292%;
+      }
+
+      .gw-n-fire {
+        left: 59.292%;
+        top: 20.815%;
+        width: 22.875%;
+      }
+
+      /* The helicopter hovers, its searchlight sweeps the heap, and Reyes fires short bursts. */
+      .gw-night__hover {
+        animation: gw-hover 6s ease-in-out infinite;
+      }
+
+      @keyframes gw-hover {
+        50% {
+          transform: translate3d(0, -0.6%, 0);
+        }
+      }
+
+      .gw-n-sweep {
+        transform-origin: 84% 15%;
+        animation: gw-sweep 7s ease-in-out infinite alternate;
+      }
+
+      @keyframes gw-sweep {
+        from {
+          transform: rotate(-3deg);
+        }
+        to {
+          transform: rotate(4deg);
+        }
+      }
+
+      .gw-n-burst {
+        opacity: 0;
+        animation: gw-burst 2.6s steps(1, end) infinite;
+      }
+
+      @keyframes gw-burst {
+        0%,
+        11%,
+        22% {
+          opacity: 1;
+        }
+        5%,
+        16%,
+        27%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .gw-night__fog {
+        position: absolute;
+        inset: auto 0 0;
+        height: 30%;
+        background: linear-gradient(to top, rgba(40, 18, 56, 0.6), rgba(40, 18, 56, 0));
+      }
+
+      /* Rain, falling forever, and lightning: two quick flashes every 11 seconds (never more than three in a second),
+         with the heap in colour while it lasts, as the game shows it. */
+      .gw-night__rain {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .gw-night__rain::before {
+        content: "";
+        position: absolute;
+        inset: -160px 0 0;
+        opacity: 0.75;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg stroke='%23c9d4ff' stroke-linecap='round' stroke-width='1.1'%3E%3Cline x1='22' y1='8' x2='19.6' y2='23' stroke-opacity='0.34'/%3E%3Cline x1='71' y1='40' x2='68.8' y2='54' stroke-opacity='0.26'/%3E%3Cline x1='128' y1='14' x2='125.6' y2='29' stroke-opacity='0.3'/%3E%3Cline x1='104' y1='86' x2='101.8' y2='100' stroke-opacity='0.36'/%3E%3Cline x1='40' y1='112' x2='37.6' y2='127' stroke-opacity='0.28'/%3E%3Cline x1='150' y1='120' x2='147.8' y2='134' stroke-opacity='0.32'/%3E%3Cline x1='9' y1='64' x2='7' y2='77' stroke-opacity='0.22'/%3E%3Cline x1='86' y1='138' x2='83.8' y2='152' stroke-opacity='0.3'/%3E%3Cline x1='58' y1='-6' x2='56' y2='7' stroke-opacity='0.3'/%3E%3Cline x1='58' y1='154' x2='56' y2='167' stroke-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+        animation: gw-rain 1.1s linear infinite;
+      }
+
+      @keyframes gw-rain {
+        to {
+          transform: translate3d(0, 160px, 0);
+        }
+      }
+
+      .gw-night__flash {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        opacity: 0;
+        pointer-events: none;
+        background: radial-gradient(110% 70% at 10% 0%, rgba(214, 222, 255, 0.8), rgba(150, 140, 255, 0.26) 55%, rgba(120, 100, 220, 0.06));
+      }
+
+      .motion .gw-night__flash {
+        animation: gw-flash 11s 4s linear infinite;
+      }
+
+      .motion .gw-n-lit {
+        animation: gw-lit 11s 4s linear infinite;
+      }
+
+      @keyframes gw-flash {
+        0% {
+          opacity: 0;
+        }
+        0.6% {
+          opacity: 0.5;
+        }
+        1.4% {
+          opacity: 0.08;
+        }
+        2.2% {
+          opacity: 0.62;
+        }
+        4% {
+          opacity: 0.18;
+        }
+        7%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes gw-lit {
+        0% {
+          opacity: 0;
+        }
+        0.6% {
+          opacity: 1;
+        }
+        1.4% {
+          opacity: 0.35;
+        }
+        2.2%,
+        5% {
+          opacity: 1;
+        }
+        9%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .gw__float,
+        .gw-night__hover,
+        .gw-n-sweep,
+        .gw-n-burst,
+        .gw-night__rain::before {
+          animation: none;
         }
 
-        .world:nth-child(2) img {
-          animation-delay: -3s;
-        }
-
-        .world:nth-child(3) img {
-          animation-delay: -6s;
-        }
-
-        .world:nth-child(4) img {
-          animation-delay: -1.5s;
-        }
-
-        .world:nth-child(5) img {
-          animation-delay: -4.5s;
+        .gw-n-burst {
+          opacity: 1;
         }
       }
 
@@ -845,7 +1250,7 @@
       /* ---------- Small screens ---------- */
       @media (max-width: 900px) {
         .venture__grid,
-        .games__head,
+        .games__grid,
         .services__grid {
           grid-template-columns: minmax(0, 1fr);
         }
@@ -865,14 +1270,11 @@
         }
       }
 
-      /* Phones show three of the worlds, a little larger. */
-      @media (max-width: 600px) {
-        .worlds {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .world:nth-child(n + 4) {
-          display: none;
+      /* Below the words, the two windows take the full width, up to a size that still fits a phone's screen. */
+      @media (max-width: 900px) {
+        .gw {
+          max-width: 560px;
+          margin: 8px auto 0;
         }
       }
 
@@ -925,7 +1327,7 @@
               </a>
               <a href="/games">
                 <img src="/assets/img/icons/games.webp" alt="" width="96" height="96" decoding="async" />
-                <span><b>Games</b><small>Original games for phones and tablets</small></span>
+                <span><b>Games</b><small>We build exciting games</small></span>
               </a>
             </div>
           </div>
@@ -938,7 +1340,7 @@
       </div>
     </header>
 
-    <div class="menu" id="site-menu" data-lenis-prevent>
+    <div class="menu" id="site-menu">
       <nav aria-label="Menu">
         <p class="menu__label" id="menu-products">Products</p>
         <ul class="menu__products" aria-labelledby="menu-products">
@@ -1071,25 +1473,80 @@
       </section>
 
       <section class="games" id="games" aria-labelledby="games-title">
-        <div class="wrap games__head">
-          <h2 id="games-title" data-split>We build exciting games</h2>
-          <div>
-            <p data-reveal>
-              They're original games for phones and tablets, with bright worlds, characters of their own and puzzles that make you
-              think.
-            </p>
+        <div class="wrap games__grid">
+          <div class="games__copy">
+            <h2 id="games-title" data-split>We build exciting games</h2>
+            <p data-reveal>Each one has a world and characters of its own.</p>
             <div class="actions" data-reveal data-delay="0.1">
               <a class="btn btn--light" href="/games" data-magnetic>See our games</a>
             </div>
           </div>
-        </div>
-        <div class="wrap">
-          <div class="worlds" aria-hidden="true" data-reveal data-delay="0.15">
-            <span class="world"><img src="/assets/img/stoppy/worlds/2-480.webp" alt="" width="480" height="434" loading="lazy" /></span>
-            <span class="world"><img src="/assets/img/stoppy/worlds/1-480.webp" alt="" width="480" height="387" loading="lazy" /></span>
-            <span class="world"><img src="/assets/img/stoppy/worlds/3-480.webp" alt="" width="480" height="430" loading="lazy" /></span>
-            <span class="world"><img src="/assets/img/stoppy/worlds/4-480.webp" alt="" width="480" height="441" loading="lazy" /></span>
-            <span class="world"><img src="/assets/img/stoppy/worlds/5-480.webp" alt="" width="480" height="374" loading="lazy" /></span>
+          <div class="gw" data-reveal data-delay="0.15">
+            <a class="gw__win gw__win--day" href="/games" tabindex="-1" aria-hidden="true">
+              <div class="gw-day" data-scene>
+                <div class="gw-day__rays"></div>
+                <span class="gw-day__bokeh" style="left: 18%; top: 12%"></span>
+                <span class="gw-day__bokeh" style="left: 74%; top: 8%; background: #d5f0ff"></span>
+                <span class="gw-day__bokeh" style="left: 86%; top: 31%; background: #ffd3e4"></span>
+                <div class="gw__layer gw-day__far gw-day__a" data-depth="0.3">
+                  <div class="scene__drift"><div class="gw__float" style="animation-delay: -2s"><img src="/assets/img/stoppy/worlds/2-480.webp" alt="" width="480" height="434" loading="lazy" /></div></div>
+                </div>
+                <div class="gw__layer gw-day__far gw-day__b" data-depth="0.35">
+                  <div class="scene__drift"><div class="gw__float" style="animation-delay: -5s"><img src="/assets/img/stoppy/worlds/3-480.webp" alt="" width="480" height="430" loading="lazy" /></div></div>
+                </div>
+                <div class="gw__layer gw-day__isle gw-day__main" data-depth="0.6">
+                  <div class="scene__drift"><div class="gw__float" style="animation-delay: 0s"><img src="/assets/img/stoppy/worlds/1.webp" alt="" width="1240" height="999" loading="lazy" /></div></div>
+                </div>
+                <div class="gw__layer gw-day__stoppy" data-depth="0.75">
+                  <div class="scene__drift"><div class="gw__float" style="animation-delay: 0s; animation-duration: 5s"><img src="/assets/img/stoppy/stoppy.svg" alt="" width="1024" height="1024" loading="lazy" /></div></div>
+                </div>
+                <div class="gw__layer gw-day__isle gw-day__c" data-depth="0.95">
+                  <div class="scene__drift"><div class="gw__float" style="animation-delay: -3.5s"><img src="/assets/img/stoppy/worlds/5-480.webp" alt="" width="480" height="374" loading="lazy" /></div></div>
+                </div>
+                <div class="gw__layer gw-day__isle gw-day__d" data-depth="1.05">
+                  <div class="scene__drift"><div class="gw__float" style="animation-delay: -1s"><img src="/assets/img/stoppy/worlds/4-480.webp" alt="" width="480" height="441" loading="lazy" /></div></div>
+                </div>
+                <div class="gw__layer gw-day__prickle" data-depth="1.1">
+                  <div class="scene__drift"><div class="gw__float" style="animation-delay: -2s; animation-duration: 6.5s"><img src="/assets/img/stoppy/prickle.webp" alt="" width="360" height="360" loading="lazy" /></div></div>
+                </div>
+              </div>
+            </a>
+            <span class="gw__beam" aria-hidden="true"></span>
+            <a class="gw__win gw__win--night" href="/games" tabindex="-1" aria-hidden="true">
+              <div class="gw-night" data-scene>
+                <div class="gw-night__stage">
+                  <div class="gw-night__layer" data-depth="0.08">
+                    <div class="scene__drift"><img class="gw-n-sky" src="/assets/img/zombie-highrise/hero/sky.webp" alt="" width="2400" height="1350" loading="lazy" /></div>
+                  </div>
+                  <div class="gw-night__layer" data-depth="0.45">
+                    <div class="scene__drift"><img class="gw-n-tower" src="/assets/img/zombie-highrise/hero/tower.webp" alt="" width="634" height="862" loading="lazy" /></div>
+                  </div>
+                  <div class="gw-night__layer" data-depth="0.25">
+                    <div class="scene__drift">
+                      <div class="gw-night__hover">
+                        <img class="gw-n-heli" src="/assets/img/zombie-highrise/hero/heli.webp" alt="" width="315" height="147" loading="lazy" />
+                        <img class="gw-n-beam gw-n-sweep" src="/assets/img/zombie-highrise/hero/beam.webp" alt="" width="531" height="608" loading="lazy" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="gw-night__layer" data-depth="0.6">
+                    <div class="scene__drift">
+                      <img class="gw-n-heap" src="/assets/img/zombie-highrise/hero/heap-dark.webp" alt="" width="727" height="808" loading="lazy" />
+                      <img class="gw-n-lit" src="/assets/img/zombie-highrise/hero/heap-lit.webp" alt="" width="730" height="808" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="gw-night__layer" data-depth="0.45">
+                    <div class="scene__drift">
+                      <img class="gw-n-reyes" src="/assets/img/zombie-highrise/hero/reyes.webp" alt="" width="271" height="387" loading="lazy" />
+                      <img class="gw-n-fire gw-n-burst" src="/assets/img/zombie-highrise/hero/fire.webp" alt="" width="549" height="565" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="gw-night__fog"></div>
+                </div>
+                <div class="gw-night__rain"></div>
+                <div class="gw-night__flash"></div>
+              </div>
+            </a>
           </div>
         </div>
       </section>
@@ -1184,9 +1641,9 @@
     <script src="/assets/js/vendor/gsap.min.js" defer></script>
     <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
     <script src="/assets/js/vendor/SplitText.min.js" defer></script>
-    <script src="/assets/js/vendor/lenis.min.js" defer></script>
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/home.js" defer></script>
+    <script src="/assets/js/scene.js" defer></script>
     <script type="module" src="/assets/js/gate.js"></script>
   </body>
 </html>

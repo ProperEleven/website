@@ -1,8 +1,9 @@
 /* Proper Eleven Technologies: shared page behaviour.
    - Pages show at once. The home page's intro (the gate, CSS in index.html) plays once per visit, and the hero's
      [data-split-open] and [data-reveal-open] rise as it opens. whenOpen() lets other scripts wait for it.
-   - Smooth wheel scrolling (Lenis) for mice and trackpads, the header that hides on the way down, the header's
-     Products panel and the small-screen menu. Touch screens keep the browser's own scrolling.
+   - The browser's own scrolling, with nothing between the wheel and the page (the owner, 4 December 2026: the
+     smooth-scrolling library made the mouse wheel feel "programmatically modified"), the header that hides on the
+     way down, the header's Products panel and the small-screen menu.
    - Reveals: [data-split] headings rise line by line, [data-reveal] blocks fade up, [data-words] statements
      light up word by word as you scroll, [data-parallax] layers drift. Anything already on screen when the page
      opens is simply there.
@@ -64,32 +65,12 @@
     }
   }
 
-  /* ---------- Smooth scrolling, for mice and trackpads ---------- */
+  /* ---------- Same-page links ---------- */
 
-  // Touch screens keep native scrolling: Lenis doesn't smooth touch, and its touch listeners would make every swipe
-  // wait for the page's scripts.
-  var lenis = null;
-  if (!reduce && finePointer && window.Lenis) {
-    lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 1 });
-    window.__lenis = lenis;
-    if (gsap && ST) {
-      lenis.on("scroll", ST.update);
-      gsap.ticker.add(function (time) {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      var raf = function (t) {
-        lenis.raf(t);
-        window.requestAnimationFrame(raf);
-      };
-      window.requestAnimationFrame(raf);
-    }
-  }
-
+  // The wheel, the trackpad and touch all scroll the page the browser's own way. Only a link to a part of the same
+  // page glides there, with the browser's smooth scrolling.
   function scrollToEl(el) {
-    if (lenis) lenis.scrollTo(el, { duration: 1.6, easing: function (t) { return t === 1 ? 1 : 1 - Math.pow(2, -10 * t); } });
-    else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   }
 
   /* ---------- Header ---------- */
@@ -164,19 +145,13 @@
     });
     window.addEventListener("resize", closeNav);
   }
-  if (lenis) {
-    lenis.on("scroll", function (l) {
-      onScroll(l.scroll);
-    });
-  } else {
-    window.addEventListener(
-      "scroll",
-      function () {
-        onScroll(window.scrollY);
-      },
-      { passive: true }
-    );
-  }
+  window.addEventListener(
+    "scroll",
+    function () {
+      onScroll(window.scrollY);
+    },
+    { passive: true }
+  );
   onScroll(window.scrollY);
 
   /* ---------- Small-screen menu ---------- */
@@ -193,10 +168,6 @@
     if (open) menu.removeAttribute("inert");
     else menu.setAttribute("inert", "");
     if (header) header.classList.remove("is-hidden");
-    if (lenis) {
-      if (open) lenis.stop();
-      else lenis.start();
-    }
     document.body.style.overflow = open ? "hidden" : "";
     if (open) {
       var first = menu.querySelector("a");
@@ -352,7 +323,7 @@
     });
   }
 
-  window.PET = { whenOpen: whenOpen, lenis: lenis, reduce: reduce, canAnimate: canAnimate };
+  window.PET = { whenOpen: whenOpen, reduce: reduce, canAnimate: canAnimate };
 
   showWhatsOnScreen();
   fontsReady().then(function () {

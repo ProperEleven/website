@@ -23,7 +23,7 @@
     <title>Games by Proper Eleven Technologies</title>
     <meta
       name="description"
-      content="Games by Proper Eleven Technologies: Stoppy, a 3D puzzle game for iPhone, iPad and Android, and Zombie Highrise, a zombie shooter coming soon to Android."
+      content="Proper Eleven Technologies makes Stoppy, a 3D puzzle game on the App Store and Google Play, and Zombie Highrise, a zombie shooter coming soon to both."
     />
     <link rel="canonical" href="https://propereleven.com/games" />
     <meta name="theme-color" content="#080a12" />
@@ -32,7 +32,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Proper Eleven Technologies" />
     <meta property="og:title" content="Games by Proper Eleven Technologies" />
-    <meta property="og:description" content="Our games are Stoppy, a 3D puzzle game for iPhone, iPad and Android, and Zombie Highrise, a zombie shooter coming soon to Android." />
+    <meta property="og:description" content="Our games are Stoppy, a 3D puzzle game on the App Store and Google Play, and Zombie Highrise, a zombie shooter coming soon to both stores." />
     <meta property="og:url" content="https://propereleven.com/games" />
     <meta property="og:image" content="https://propereleven.com/assets/img/stoppy/og.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -90,8 +90,20 @@
         padding-bottom: 0.6em;
       }
 
-      .g-feature {
+      /* The games side by side: each card is the game's world in a window, then what it is and where to get it. The
+         cards keep the same height, with their buttons on one line at the bottom. Narrow screens stack them. */
+      .g-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: clamp(64px, 8vw, 96px) clamp(24px, 3vw, 48px);
         padding-bottom: clamp(100px, 12vw, 170px);
+      }
+
+      .g-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
       }
 
       .g-window {
@@ -114,13 +126,14 @@
       }
 
       .g-scene {
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 5 / 4;
       }
 
       .g-scene__copy {
         position: absolute;
-        left: clamp(22px, 4vw, 60px);
-        bottom: clamp(22px, 4vw, 56px);
+        left: clamp(20px, 2.6vw, 40px);
+        right: clamp(20px, 2.6vw, 40px);
+        bottom: clamp(20px, 2.6vw, 38px);
         z-index: 5;
         color: #fff;
       }
@@ -128,7 +141,7 @@
       .g-name {
         font-family: "Fredoka", var(--text);
         font-weight: 700;
-        font-size: clamp(3.6rem, 1.4rem + 7.4vw, 9rem);
+        font-size: clamp(3.2rem, 1.6rem + 3.4vw, 5.8rem);
         line-height: 0.88;
         letter-spacing: -0.02em;
         text-shadow: 0 8px 40px rgba(40, 20, 90, 0.38);
@@ -136,20 +149,19 @@
 
       .g-sub {
         margin-top: 12px;
-        font: 600 clamp(1.05rem, 0.9rem + 0.6vw, 1.5rem) / 1.3 "Fredoka", var(--text);
+        font: 600 clamp(1.02rem, 0.92rem + 0.3vw, 1.3rem) / 1.3 "Fredoka", var(--text);
         text-shadow: 0 2px 18px rgba(40, 20, 90, 0.4);
       }
 
       .g-info {
-        display: grid;
-        grid-template-columns: minmax(0, 1.3fr) auto;
-        align-items: center;
-        gap: 28px clamp(32px, 6vw, 96px);
-        padding-top: clamp(28px, 4vw, 52px);
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding-top: clamp(26px, 3vw, 40px);
       }
 
       .g-desc {
-        max-width: 58ch;
+        max-width: 54ch;
         color: var(--ink-2);
         font-size: 1.125rem;
       }
@@ -170,21 +182,22 @@
         font-size: 0.9rem;
       }
 
-      /* The badges sit above the button, so this column stays narrow and the description keeps its width. */
+      /* The badges or the "coming soon" line, then the button, at the foot of the card. */
       .g-info .actions {
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 18px;
+        gap: 16px 18px;
+        margin-top: auto;
+        padding-top: 30px;
       }
 
       @media (max-width: 860px) {
-        .g-hero__row,
-        .g-info {
+        .g-hero__row {
           grid-template-columns: minmax(0, 1fr);
         }
+      }
 
-        .g-info .actions {
-          align-items: flex-start;
+      @media (max-width: 820px) {
+        .g-list {
+          grid-template-columns: minmax(0, 1fr);
         }
 
         .g-scene {
@@ -224,7 +237,7 @@
 
       .zhg__stage {
         position: absolute;
-        left: 55%;
+        left: 51%;
         top: 0;
         width: max(110cqw, 177.78cqh);
         aspect-ratio: 16 / 9;
@@ -372,7 +385,7 @@
       .zhg-name {
         font-family: "Saira Stencil One", var(--display);
         font-weight: 400;
-        font-size: clamp(3.1rem, 1.2rem + 6.2vw, 7.4rem);
+        font-size: clamp(2.7rem, 1.3rem + 2.9vw, 4.9rem);
         line-height: 0.92;
         letter-spacing: 0.01em;
         text-transform: uppercase;
@@ -393,11 +406,11 @@
 
       .zhg-sub {
         margin-top: 12px;
-        font: 600 clamp(1.02rem, 0.9rem + 0.5vw, 1.4rem) / 1.3 var(--text);
+        font: 600 clamp(1rem, 0.92rem + 0.28vw, 1.25rem) / 1.3 var(--text);
         text-shadow: 0 2px 18px rgba(7, 6, 26, 0.8);
       }
 
-      /* "Coming soon", with the store named in words: badges are only for apps already in a store. */
+      /* "Coming soon", with the stores named in words: badges are only for apps already in a store. */
       .g-soon {
         display: inline-flex;
         align-items: center;
@@ -459,7 +472,7 @@
               </a>
               <a href="/games" aria-current="page">
                 <img src="/assets/img/icons/games.webp" alt="" width="96" height="96" decoding="async" />
-                <span><b>Games</b><small>Original games for phones and tablets</small></span>
+                <span><b>Games</b><small>We build exciting games</small></span>
               </a>
             </div>
           </div>
@@ -472,7 +485,7 @@
       </div>
     </header>
 
-    <div class="menu" id="site-menu" data-lenis-prevent>
+    <div class="menu" id="site-menu">
       <nav aria-label="Menu">
         <p class="menu__label" id="menu-products">Products</p>
         <ul class="menu__products" aria-labelledby="menu-products">
@@ -494,151 +507,153 @@
         <div class="g-hero__row">
           <h1 class="g-title">Games</h1>
           <p class="lede">
-            We build exciting games for phones and tablets, each with a world and characters of its own.
+            We build exciting games, each with a world and characters of its own.
           </p>
         </div>
       </section>
 
-      <section class="g-feature wrap" aria-labelledby="stoppy-title">
-        <a class="g-window" href="/stoppy" aria-label="Stoppy: about the game">
-          <div class="scene g-scene" data-scene>
-            <div class="scene__stage">
-              <div class="scene__rays"></div>
-              <span class="scene__bokeh" style="left: 14%; top: 18%; width: 26px; height: 26px; background: #ffd3e4"></span>
-              <span class="scene__bokeh" style="left: 66%; top: 9%; width: 18px; height: 18px; background: #d5f0ff; animation-delay: -2s"></span>
-              <span class="scene__bokeh" style="left: 84%; top: 40%; width: 30px; height: 30px; background: #e3d8ff; animation-delay: -4s"></span>
-              <span class="scene__bokeh" style="left: 40%; top: 14%; width: 14px; height: 14px; background: #fff3c9; animation-delay: -1s"></span>
-              <div class="scene__layer scene__l-bounce scene__far" data-depth="0.35">
-                <div class="scene__drift"><div class="scene__float" style="animation-delay: -2s"><img src="/assets/img/stoppy/worlds/2.webp" alt="" width="1240" height="1121" /></div></div>
-              </div>
-              <div class="scene__layer scene__l-uptown scene__far" data-depth="0.4">
-                <div class="scene__drift"><div class="scene__float" style="animation-delay: -5s"><img src="/assets/img/stoppy/worlds/3.webp" alt="" width="1240" height="1111" /></div></div>
-              </div>
-              <div class="scene__layer scene__l-docks scene__island" data-depth="0.9">
-                <div class="scene__drift"><div class="scene__float" style="animation-delay: -1s"><img src="/assets/img/stoppy/worlds/4.webp" alt="" width="1240" height="1140" /></div></div>
-              </div>
-              <div class="scene__layer scene__l-park scene__island" data-depth="1">
-                <div class="scene__drift"><div class="scene__float" style="animation-delay: -3.5s"><img src="/assets/img/stoppy/worlds/5.webp" alt="" width="1240" height="967" /></div></div>
-              </div>
-              <div class="scene__layer scene__l-paint scene__island" data-depth="0.6">
-                <div class="scene__drift"><div class="scene__float"><img src="/assets/img/stoppy/worlds/1.webp" alt="" width="1240" height="999" /></div></div>
-              </div>
-              <div class="scene__layer scene__l-trail" data-depth="0.7">
-                <div class="scene__drift">
-                  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="520" y1="300" x2="990" y2="380">
-                        <stop offset="0" stop-color="#f23b4c" stop-opacity="0" />
-                        <stop offset="0.45" stop-color="#f23b4c" stop-opacity="0.45" />
-                        <stop offset="1" stop-color="#f6475a" stop-opacity="0.95" />
-                      </linearGradient>
-                    </defs>
-                    <g>
-                      <path d="M 520 298 C 690 262 850 270 958 300 L 996 446 C 860 404 700 330 522 306 Z" fill="url(#trail)" />
-                      <path d="M 600 292 C 740 274 860 280 946 306" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round" />
-                      <circle cx="640" cy="336" r="9" fill="#f23b4c" opacity="0.8" />
-                      <circle cx="760" cy="262" r="6" fill="#f23b4c" opacity="0.7" />
-                      <circle cx="560" cy="270" r="5" fill="#f23b4c" opacity="0.5" />
-                    </g>
-                  </svg>
+      <section class="g-list wrap" aria-label="Our games">
+        <article class="g-card" aria-labelledby="stoppy-title">
+          <a class="g-window" href="/stoppy" aria-label="Stoppy: about the game">
+            <div class="scene g-scene" data-scene>
+              <div class="scene__stage">
+                <div class="scene__rays"></div>
+                <span class="scene__bokeh" style="left: 14%; top: 18%; width: 26px; height: 26px; background: #ffd3e4"></span>
+                <span class="scene__bokeh" style="left: 66%; top: 9%; width: 18px; height: 18px; background: #d5f0ff; animation-delay: -2s"></span>
+                <span class="scene__bokeh" style="left: 84%; top: 40%; width: 30px; height: 30px; background: #e3d8ff; animation-delay: -4s"></span>
+                <span class="scene__bokeh" style="left: 40%; top: 14%; width: 14px; height: 14px; background: #fff3c9; animation-delay: -1s"></span>
+                <div class="scene__layer scene__l-bounce scene__far" data-depth="0.35">
+                  <div class="scene__drift"><div class="scene__float" style="animation-delay: -2s"><img src="/assets/img/stoppy/worlds/2.webp" alt="" width="1240" height="1121" /></div></div>
                 </div>
-              </div>
-              <div class="scene__layer scene__l-stoppy" data-depth="0.8">
-                <div class="scene__drift"><div class="scene__float" style="animation-duration: 5s"><img src="/assets/img/stoppy/stoppy.svg" alt="" width="1024" height="1024" /></div></div>
-              </div>
-              <div class="scene__layer scene__l-prickle" data-depth="1.1">
-                <div class="scene__drift"><div class="scene__float" style="animation-duration: 6.5s; animation-delay: -2s"><img src="/assets/img/stoppy/prickle.webp" alt="" width="360" height="360" /></div></div>
-              </div>
-            </div>
-            <div class="scene__scrim"></div>
-            <div class="g-scene__copy">
-              <h2 id="stoppy-title" class="g-name">Stoppy</h2>
-              <p class="g-sub">A 3D puzzle game for iPhone, iPad and Android</p>
-            </div>
-          </div>
-        </a>
-
-        <div class="g-info">
-          <div>
-            <p class="g-desc" data-reveal>
-              Swipe, and Stoppy rolls until something stops him, so you plan each route before you move. There are 50 levels in
-              five worlds, a new puzzle every day and challenges against the clock.
-            </p>
-            <ul class="g-facts" data-reveal data-delay="0.08">
-              <li>Free</li>
-              <li>Plays offline</li>
-              <li>For all ages</li>
-            </ul>
-          </div>
-          <div class="actions" data-reveal data-delay="0.15">
-            <div class="store-badges">
-              <a class="store-badge" href="https://apps.apple.com/app/id6832074174">
-                <img src="/assets/img/badges/app-store-black.svg" alt="Download Stoppy on the App Store" width="162" height="54" />
-              </a>
-              <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.propereleven.stoppy">
-                <img src="/assets/img/badges/google-play.svg" alt="Get Stoppy on Google Play" width="182" height="54" />
-              </a>
-            </div>
-            <a class="btn btn--light" href="/stoppy" data-magnetic>Explore Stoppy</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="g-feature wrap" aria-labelledby="zh-title">
-        <a class="g-window g-window--zh" href="/zombie-highrise" aria-label="Zombie Highrise: about the game">
-          <div class="scene g-scene zhg" data-scene>
-            <div class="zhg__stage">
-              <div class="zhg__layer" data-depth="0.08">
-                <div class="scene__drift"><img class="zhg-sky" src="/assets/img/zombie-highrise/hero/sky.webp" alt="" width="2400" height="1350" loading="lazy" /></div>
-              </div>
-              <div class="zhg__layer" data-depth="0.45">
-                <div class="scene__drift"><img class="zhg-tower" src="/assets/img/zombie-highrise/hero/tower.webp" alt="" width="634" height="862" loading="lazy" /></div>
-              </div>
-              <div class="zhg__layer" data-depth="0.25">
-                <div class="scene__drift">
-                  <div class="zhg__hover">
-                    <img class="zhg-beam zhg-sweep" src="/assets/img/zombie-highrise/hero/beam.webp" alt="" width="531" height="608" loading="lazy" />
-                    <img class="zhg-heli" src="/assets/img/zombie-highrise/hero/heli.webp" alt="" width="315" height="147" loading="lazy" />
+                <div class="scene__layer scene__l-uptown scene__far" data-depth="0.4">
+                  <div class="scene__drift"><div class="scene__float" style="animation-delay: -5s"><img src="/assets/img/stoppy/worlds/3.webp" alt="" width="1240" height="1111" /></div></div>
+                </div>
+                <div class="scene__layer scene__l-docks scene__island" data-depth="0.9">
+                  <div class="scene__drift"><div class="scene__float" style="animation-delay: -1s"><img src="/assets/img/stoppy/worlds/4.webp" alt="" width="1240" height="1140" /></div></div>
+                </div>
+                <div class="scene__layer scene__l-park scene__island" data-depth="1">
+                  <div class="scene__drift"><div class="scene__float" style="animation-delay: -3.5s"><img src="/assets/img/stoppy/worlds/5.webp" alt="" width="1240" height="967" /></div></div>
+                </div>
+                <div class="scene__layer scene__l-paint scene__island" data-depth="0.6">
+                  <div class="scene__drift"><div class="scene__float"><img src="/assets/img/stoppy/worlds/1.webp" alt="" width="1240" height="999" /></div></div>
+                </div>
+                <div class="scene__layer scene__l-trail" data-depth="0.7">
+                  <div class="scene__drift">
+                    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="520" y1="300" x2="990" y2="380">
+                          <stop offset="0" stop-color="#f23b4c" stop-opacity="0" />
+                          <stop offset="0.45" stop-color="#f23b4c" stop-opacity="0.45" />
+                          <stop offset="1" stop-color="#f6475a" stop-opacity="0.95" />
+                        </linearGradient>
+                      </defs>
+                      <g>
+                        <path d="M 520 298 C 690 262 850 270 958 300 L 996 446 C 860 404 700 330 522 306 Z" fill="url(#trail)" />
+                        <path d="M 600 292 C 740 274 860 280 946 306" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round" />
+                        <circle cx="640" cy="336" r="9" fill="#f23b4c" opacity="0.8" />
+                        <circle cx="760" cy="262" r="6" fill="#f23b4c" opacity="0.7" />
+                        <circle cx="560" cy="270" r="5" fill="#f23b4c" opacity="0.5" />
+                      </g>
+                    </svg>
                   </div>
                 </div>
-              </div>
-              <div class="zhg__layer" data-depth="0.6">
-                <div class="scene__drift"><img class="zhg-heap" src="/assets/img/zombie-highrise/hero/heap-dark.webp" alt="" width="727" height="808" loading="lazy" /></div>
-              </div>
-              <div class="zhg__layer" data-depth="0.45">
-                <div class="scene__drift">
-                  <img class="zhg-reyes" src="/assets/img/zombie-highrise/hero/reyes.webp" alt="" width="271" height="387" loading="lazy" />
-                  <img class="zhg-fire zhg-burst" src="/assets/img/zombie-highrise/hero/fire.webp" alt="" width="549" height="565" loading="lazy" />
+                <div class="scene__layer scene__l-stoppy" data-depth="0.8">
+                  <div class="scene__drift"><div class="scene__float" style="animation-duration: 5s"><img src="/assets/img/stoppy/stoppy.svg" alt="" width="1024" height="1024" /></div></div>
+                </div>
+                <div class="scene__layer scene__l-prickle" data-depth="1.1">
+                  <div class="scene__drift"><div class="scene__float" style="animation-duration: 6.5s; animation-delay: -2s"><img src="/assets/img/stoppy/prickle.webp" alt="" width="360" height="360" /></div></div>
                 </div>
               </div>
-              <div class="zhg-fog"></div>
+              <div class="scene__scrim"></div>
+              <div class="g-scene__copy">
+                <h2 id="stoppy-title" class="g-name">Stoppy</h2>
+                <p class="g-sub">A 3D puzzle game</p>
+              </div>
             </div>
-            <div class="zhg__scrim"></div>
-            <div class="g-scene__copy">
-              <h2 id="zh-title" class="zhg-name"><span>Zombie</span> Highrise</h2>
-              <p class="zhg-sub">A zombie shooter for Android phones</p>
-            </div>
-          </div>
-        </a>
+          </a>
 
-        <div class="g-info">
-          <div>
-            <p class="g-desc" data-reveal>
-              You play Reyes, a soldier with a rifle and a flashlight, and you fight your way up a dark 100-floor tower to the
-              helicopter on the roof. Each floor has a job to do and a crowd to get through, and a boss waits at the top of
-              every zone.
-            </p>
-            <ul class="g-facts" data-reveal data-delay="0.08">
-              <li>Free, with ads</li>
-              <li>Plays offline</li>
-              <li>For ages 13 and over</li>
-            </ul>
+          <div class="g-info">
+            <div>
+              <p class="g-desc" data-reveal>
+                Swipe, and Stoppy rolls until something stops him, so you plan each route before you move. There are 50 levels in
+                five worlds, a new puzzle every day and challenges against the clock.
+              </p>
+              <ul class="g-facts" data-reveal data-delay="0.08">
+                <li>Free</li>
+                <li>Plays offline</li>
+                <li>For all ages</li>
+              </ul>
+            </div>
+            <div class="actions" data-reveal data-delay="0.15">
+              <div class="store-badges">
+                <a class="store-badge" href="https://apps.apple.com/app/id6832074174">
+                  <img src="/assets/img/badges/app-store-black.svg" alt="Download Stoppy on the App Store" width="162" height="54" />
+                </a>
+                <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.propereleven.stoppy">
+                  <img src="/assets/img/badges/google-play.svg" alt="Get Stoppy on Google Play" width="182" height="54" />
+                </a>
+              </div>
+              <a class="btn btn--light" href="/stoppy" data-magnetic>Explore Stoppy</a>
+            </div>
           </div>
-          <div class="actions" data-reveal data-delay="0.15">
-            <p class="g-soon"><i aria-hidden="true"></i>Coming soon on Google Play</p>
-            <a class="btn btn--light" href="/zombie-highrise" data-magnetic>Explore Zombie Highrise</a>
+        </article>
+
+        <article class="g-card" aria-labelledby="zh-title">
+          <a class="g-window g-window--zh" href="/zombie-highrise" aria-label="Zombie Highrise: about the game">
+            <div class="scene g-scene zhg" data-scene>
+              <div class="zhg__stage">
+                <div class="zhg__layer" data-depth="0.08">
+                  <div class="scene__drift"><img class="zhg-sky" src="/assets/img/zombie-highrise/hero/sky.webp" alt="" width="2400" height="1350" loading="lazy" /></div>
+                </div>
+                <div class="zhg__layer" data-depth="0.45">
+                  <div class="scene__drift"><img class="zhg-tower" src="/assets/img/zombie-highrise/hero/tower.webp" alt="" width="634" height="862" loading="lazy" /></div>
+                </div>
+                <div class="zhg__layer" data-depth="0.25">
+                  <div class="scene__drift">
+                    <div class="zhg__hover">
+                      <img class="zhg-beam zhg-sweep" src="/assets/img/zombie-highrise/hero/beam.webp" alt="" width="531" height="608" loading="lazy" />
+                      <img class="zhg-heli" src="/assets/img/zombie-highrise/hero/heli.webp" alt="" width="315" height="147" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+                <div class="zhg__layer" data-depth="0.6">
+                  <div class="scene__drift"><img class="zhg-heap" src="/assets/img/zombie-highrise/hero/heap-dark.webp" alt="" width="727" height="808" loading="lazy" /></div>
+                </div>
+                <div class="zhg__layer" data-depth="0.45">
+                  <div class="scene__drift">
+                    <img class="zhg-reyes" src="/assets/img/zombie-highrise/hero/reyes.webp" alt="" width="271" height="387" loading="lazy" />
+                    <img class="zhg-fire zhg-burst" src="/assets/img/zombie-highrise/hero/fire.webp" alt="" width="549" height="565" loading="lazy" />
+                  </div>
+                </div>
+                <div class="zhg-fog"></div>
+              </div>
+              <div class="zhg__scrim"></div>
+              <div class="g-scene__copy">
+                <h2 id="zh-title" class="zhg-name"><span>Zombie</span> Highrise</h2>
+                <p class="zhg-sub">A zombie shooter</p>
+              </div>
+            </div>
+          </a>
+
+          <div class="g-info">
+            <div>
+              <p class="g-desc" data-reveal>
+                You play Reyes, a soldier with a rifle and a flashlight, and you fight your way up a dark 100-floor tower to the
+                helicopter on the roof. Each floor has a job to do and a crowd to get through, and a boss waits at the top of
+                every zone.
+              </p>
+              <ul class="g-facts" data-reveal data-delay="0.08">
+                <li>Free, with ads</li>
+                <li>Plays offline</li>
+                <li>For ages 13 and over</li>
+              </ul>
+            </div>
+            <div class="actions" data-reveal data-delay="0.15">
+              <p class="g-soon"><i aria-hidden="true"></i>Coming soon on the App Store and Google Play</p>
+              <a class="btn btn--light" href="/zombie-highrise" data-magnetic>Explore Zombie Highrise</a>
+            </div>
           </div>
-        </div>
+        </article>
       </section>
     </main>
 
@@ -679,7 +694,6 @@
     <script src="/assets/js/vendor/gsap.min.js" defer></script>
     <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
     <script src="/assets/js/vendor/SplitText.min.js" defer></script>
-    <script src="/assets/js/vendor/lenis.min.js" defer></script>
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/scene.js" defer></script>
   </body>

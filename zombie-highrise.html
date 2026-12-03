@@ -22,10 +22,10 @@
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5N42M72"></script>
     <!-- Every fact on this page comes from the game (zombie-run in the games repo: its code, store/play-listing.md and
          the privacy policy). Change the page when the game changes. -->
-    <title>Zombie Highrise: a zombie shooter game for Android</title>
+    <title>Zombie Highrise: a zombie shooter game in a 100-floor tower</title>
     <meta
       name="description"
-      content="Zombie Highrise is a zombie shooter game for Android, coming soon to Google Play. Fight your way up a dark 100-floor tower to the helicopter on the roof."
+      content="Zombie Highrise is a zombie shooter game coming soon to the App Store and Google Play. Fight your way up a dark 100-floor tower to the helicopter on the roof."
     />
     <link rel="canonical" href="https://propereleven.com/zombie-highrise" />
     <meta name="theme-color" content="#0b0922" />
@@ -33,10 +33,10 @@
     <link rel="apple-touch-icon" href="/assets/img/zombie-highrise/icon-256.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Proper Eleven Technologies" />
-    <meta property="og:title" content="Zombie Highrise: a zombie shooter game for Android" />
+    <meta property="og:title" content="Zombie Highrise: a zombie shooter game in a 100-floor tower" />
     <meta
       property="og:description"
-      content="Fight your way up a dark 100-floor tower full of zombies to the helicopter on the roof. Zombie Highrise is coming soon to Google Play."
+      content="Fight your way up a dark 100-floor tower full of zombies to the helicopter on the roof. Zombie Highrise is coming soon to the App Store and Google Play."
     />
     <meta property="og:url" content="https://propereleven.com/zombie-highrise" />
     <meta property="og:image" content="https://propereleven.com/assets/img/zombie-highrise/og.jpg" />
@@ -64,7 +64,7 @@
         "image": "https://propereleven.com/assets/img/zombie-highrise/og.jpg",
         "description": "A zombie shooter for one player: fight your way up a dark 100-floor tower to the helicopter on the roof.",
         "applicationCategory": "GameApplication",
-        "operatingSystem": "Android 10 or later",
+        "operatingSystem": "iOS, Android",
         "inLanguage": "en",
         "publisher": {
           "@type": "Organization",
@@ -548,6 +548,7 @@
         font-size: clamp(1.12rem, 0.98rem + 0.6vw, 1.45rem);
         line-height: 1.45;
         text-shadow: 0 2px 20px rgba(7, 6, 26, 0.8);
+        text-wrap: pretty;
       }
 
       .zh-cta {
@@ -703,8 +704,7 @@
         opacity: 0.75;
       }
 
-      .zh-frame img,
-      .zh-frame video {
+      .zh-frame img {
         display: block;
         width: 100%;
       }
@@ -882,277 +882,6 @@
         letter-spacing: 0.04em;
       }
 
-      /* ---------- Floors and stairwells ---------- */
-      .zh-play {
-        display: grid;
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-        align-items: center;
-        gap: clamp(48px, 7vw, 112px);
-      }
-
-      /* A phone on its side playing a floor, and one standing up in front of its corner playing a climb, with the
-         pause button under the first. */
-      .zh-play__media {
-        --side: 80%;
-        --up: 29%;
-        position: relative;
-        padding-bottom: 26%;
-      }
-
-      .zh-device {
-        position: relative;
-        padding: clamp(7px, 0.9vw, 11px);
-        border-radius: clamp(24px, 2.8vw, 38px);
-        background: linear-gradient(150deg, #2c2a4f, #141230 45%, #27234a);
-        box-shadow:
-          0 50px 100px -30px rgba(0, 0, 0, 0.8),
-          inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-      }
-
-      .zh-device__screen {
-        overflow: hidden;
-        border-radius: clamp(17px, 2vw, 28px);
-        background: #050414;
-      }
-
-      .zh-device__screen video {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-
-      .zh-device--side {
-        width: var(--side);
-      }
-
-      .zh-device--side video {
-        aspect-ratio: 16 / 9;
-      }
-
-      .zh-device--up {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        width: var(--up);
-        padding: clamp(5px, 0.6vw, 8px);
-        border-radius: clamp(20px, 2.4vw, 32px);
-      }
-
-      .zh-device--up .zh-device__screen {
-        border-radius: clamp(15px, 1.9vw, 25px);
-      }
-
-      .zh-device--up video {
-        aspect-ratio: 480 / 1038;
-      }
-
-      .zh-play__toggle {
-        margin-top: 24px;
-        min-height: 44px;
-        padding: 0 18px;
-        border: 1px solid rgba(238, 244, 255, 0.28);
-        background: transparent;
-        color: var(--z-ink);
-        font: 600 0.85rem var(--hud);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        cursor: pointer;
-        transition: background-color 0.3s, color 0.3s;
-      }
-
-      .zh-play__toggle:hover {
-        background: var(--z-ink);
-        color: var(--z-night);
-      }
-
-      /* ---------- The ten zones ---------- */
-      .zh-zones {
-        background:
-          radial-gradient(60% 40% at 50% 0%, rgba(84, 39, 102, 0.35), rgba(84, 39, 102, 0) 70%),
-          linear-gradient(180deg, var(--z-night) 0%, var(--z-night-2) 30%, var(--z-night-2) 70%, var(--z-night) 100%);
-      }
-
-      .zones__head {
-        max-width: 860px;
-      }
-
-      .zones__list {
-        position: relative;
-        display: grid;
-        gap: clamp(64px, 9vw, 128px);
-        margin: clamp(56px, 8vw, 110px) 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .zone {
-        position: relative;
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-        align-items: center;
-        gap: clamp(28px, 5vw, 88px);
-      }
-
-      .zone:nth-child(even) .zone__shot {
-        order: 2;
-      }
-
-      .zone__shot {
-        margin: 0;
-      }
-
-      .zone__shot img {
-        aspect-ratio: 1280 / 560;
-        object-fit: cover;
-      }
-
-      .zone__text {
-        position: relative;
-      }
-
-      /* The zone's number, large and hollow, behind its words. */
-      .zone__text::before {
-        content: attr(data-n);
-        position: absolute;
-        top: -0.42em;
-        left: -0.06em;
-        z-index: -1;
-        color: transparent;
-        font: 400 clamp(6rem, 4rem + 6vw, 10rem) / 1 var(--stencil);
-        -webkit-text-stroke: 1px rgba(127, 240, 255, 0.16);
-      }
-
-      .zone__floors {
-        color: var(--z-cyan);
-        font: 600 0.85rem/1 var(--hud);
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-      }
-
-      main .zone__floors {
-        color: var(--z-cyan);
-      }
-
-      .zone__name {
-        margin-top: 14px;
-        font: 400 clamp(1.9rem, 1.3rem + 1.8vw, 3.1rem) / 1 var(--stencil);
-        letter-spacing: 0.01em;
-        text-transform: uppercase;
-      }
-
-      .zone__text p:last-child {
-        margin-top: 16px;
-        max-width: 44ch;
-        font-size: 1.08rem;
-      }
-
-      /* An elevator's floor display in the right-hand margin, counting up as the zones go by (zombie-highrise.js).
-         Only on screens whose margin has room for it. */
-      .zones__meter {
-        display: none;
-      }
-
-      @media (min-width: 1280px) {
-        .zones__meter {
-          display: block;
-          position: fixed;
-          top: 50%;
-          right: calc((max(var(--gutter), (100% - var(--max)) / 2) - 48px) / 2);
-          z-index: 6;
-          transform: translateY(-50%);
-          pointer-events: none;
-        }
-      }
-
-      .meter {
-        display: grid;
-        justify-items: center;
-        gap: 6px;
-        width: 48px;
-        padding: 12px 0 10px;
-        border: 1px solid var(--z-line);
-        background: rgba(7, 6, 26, 0.86);
-        opacity: 0;
-        transform: translate3d(12px, 0, 0);
-        transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-      }
-
-      .meter.is-on {
-        opacity: 1;
-        transform: none;
-      }
-
-      .meter__num {
-        color: var(--z-cyan);
-        font: 400 1.55rem/1 var(--stencil);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .meter__label {
-        color: var(--z-ink-3);
-        font: 600 0.56rem/1 var(--hud);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .meter__up {
-        width: 0;
-        height: 0;
-        border-inline: 6px solid transparent;
-        border-bottom: 8px solid var(--z-cyan);
-      }
-
-      /* ---------- Gear and upgrades; controls ---------- */
-      .zh-split {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: center;
-        gap: clamp(48px, 7vw, 120px);
-      }
-
-      .zh-split--flip .zh-phones {
-        order: -1;
-      }
-
-      .zh-phones {
-        position: relative;
-        display: flex;
-        justify-content: center;
-        align-items: flex-end;
-        min-height: 300px;
-        perspective: 1400px;
-      }
-
-      .zh-phone {
-        width: min(46%, 300px);
-        padding: 8px;
-        border-radius: 38px;
-        background: linear-gradient(150deg, #2c2a4f, #141230 45%, #27234a);
-        box-shadow:
-          0 50px 90px -30px rgba(0, 0, 0, 0.85),
-          inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-        transition: transform 0.8s var(--ease-out);
-      }
-
-      .zh-phone img {
-        width: 100%;
-        aspect-ratio: 780 / 1688;
-        object-fit: cover;
-        border-radius: 30px;
-        background: #0b0922;
-      }
-
-      .zh-phone--back {
-        margin-right: -10%;
-        transform: translateY(-9%) rotate(-5deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      }
-
-      .zh-phone--front {
-        position: relative;
-        z-index: 1;
-        transform: rotate(3deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      }
-
       /* ---------- Good to know ---------- */
       .zh-facts {
         position: relative;
@@ -1241,10 +970,6 @@
         margin-top: 16px;
       }
 
-      .zh-get .zh-soon {
-        margin-top: 30px;
-      }
-
       .zh-get__links {
         display: flex;
         flex-wrap: wrap;
@@ -1263,28 +988,8 @@
 
       @media (max-width: 1000px) {
         .zh-intro,
-        .zh-dark,
-        .zh-play,
-        .zh-split {
+        .zh-dark {
           grid-template-columns: minmax(0, 1fr);
-        }
-
-        .zh-split--flip .zh-phones {
-          order: 0;
-        }
-
-        .zone {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
-        .zone:nth-child(even) .zone__shot {
-          order: 0;
-        }
-
-        /* lower, so it stays in the gap under the picture rather than over its frame */
-        .zone__text::before {
-          top: -0.2em;
-          font-size: 6.5rem;
         }
       }
 
@@ -1292,22 +997,6 @@
         .zh-facts dl {
           grid-template-columns: minmax(0, 1fr);
         }
-
-        .zh-phone {
-          border-radius: 30px;
-          padding: 6px;
-        }
-
-        .zh-phone img {
-          border-radius: 24px;
-        }
-
-        .zh-play__media {
-          --side: 100%;
-          --up: 44%;
-          padding-bottom: 52%;
-        }
-
       }
 
       /* Small phones: the hero's words take less room. */
@@ -1337,10 +1026,6 @@
 
         .zh-burst {
           opacity: 1;
-        }
-
-        .meter {
-          transition: none;
         }
       }
 
@@ -1377,7 +1062,7 @@
               </a>
               <a href="/games" aria-current="page">
                 <img src="/assets/img/icons/games.webp" alt="" width="96" height="96" decoding="async" />
-                <span><b>Games</b><small>Original games for phones and tablets</small></span>
+                <span><b>Games</b><small>We build exciting games</small></span>
               </a>
             </div>
           </div>
@@ -1390,7 +1075,7 @@
       </div>
     </header>
 
-    <div class="menu" id="site-menu" data-lenis-prevent>
+    <div class="menu" id="site-menu">
       <nav aria-label="Menu">
         <p class="menu__label" id="menu-products">Products</p>
         <ul class="menu__products" aria-labelledby="menu-products">
@@ -1469,15 +1154,15 @@
             </ol>
           </nav>
           <h1 id="zh-title" class="zh-title"><span class="zh-title__top">Zombie</span> <span class="zh-title__main">Highrise</span></h1>
-          <p class="zh-sub">A zombie shooter for phones. Fight your way up a dark 100-floor tower to the helicopter on the roof.</p>
+          <p class="zh-sub">Fight your way up a dark 100-floor tower full of zombies to the helicopter on the roof.</p>
           <div class="zh-cta">
-            <p class="zh-soon"><span class="zh-soon__dot" aria-hidden="true"></span>Coming soon on Google Play</p>
-            <a class="zh-btn" href="#play">See how it plays<span class="zh-btn__arrow" aria-hidden="true"></span></a>
+            <p class="zh-soon"><span class="zh-soon__dot" aria-hidden="true"></span>Coming soon on the App Store and Google Play</p>
+            <a class="zh-btn" href="#about">About the game<span class="zh-btn__arrow" aria-hidden="true"></span></a>
           </div>
         </div>
       </section>
 
-      <section class="zh-section wrap zh-intro" aria-labelledby="intro-title">
+      <section class="zh-section wrap zh-intro" id="about" aria-labelledby="intro-title">
         <div class="zh-text">
           <p class="zh-eyebrow" data-reveal>The game</p>
           <h2 id="intro-title" data-split>What is Zombie Highrise?</h2>
@@ -1539,260 +1224,6 @@
         </figure>
       </section>
 
-      <section class="zh-section wrap zh-play" id="play" aria-labelledby="play-title">
-        <div class="zh-text">
-          <p class="zh-eyebrow" data-reveal>How it plays</p>
-          <h2 id="play-title" data-split>How do you get to the roof?</h2>
-          <p class="zh-lead" data-reveal>
-            You get there floor by floor. Each floor has a job to do, and between the floors you fight your way up the stairwells.
-          </p>
-          <p data-reveal>
-            On a floor you fight through a row of rooms: find the keycard, hold a door while it's cut open, throw the breaker
-            or walk a survivor out.
-          </p>
-          <p data-reveal>
-            In the stairwells the horde pours down the stairs at you. It never stops coming, and a big enough crowd pushes you
-            back down, so keep climbing to the exit.
-          </p>
-          <p data-reveal>Every level has three stars: clear it, keep half your health, and beat the time.</p>
-        </div>
-        <div class="zh-play__media" data-reveal data-delay="0.1">
-          <div class="zh-device zh-device--side" data-play>
-            <div class="zh-device__screen">
-              <video
-                src="/assets/video/zombie-highrise-floor.mp4"
-                poster="/assets/img/zombie-highrise/floor-poster.webp"
-                width="960"
-                height="540"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                aria-label="Floor 78 being played: Reyes fights the foreman and his crew on the sky terrace until the foreman goes down."
-              ></video>
-            </div>
-          </div>
-          <div class="zh-device zh-device--up" data-play>
-            <div class="zh-device__screen">
-              <video
-                src="/assets/video/zombie-highrise-climb.mp4"
-                poster="/assets/img/zombie-highrise/climb-poster.webp"
-                width="480"
-                height="1038"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                aria-label="A climb being played: the horde pours down the stairwell as Reyes fights his way up to the exit."
-              ></video>
-            </div>
-          </div>
-          <button class="zh-play__toggle" type="button" data-play-toggle hidden>Pause videos</button>
-        </div>
-      </section>
-
-      <section class="zh-section zh-zones" aria-labelledby="zones-title">
-        <div class="wrap">
-          <div class="zones__head">
-            <p class="zh-eyebrow" data-reveal>The tower</p>
-            <h2 id="zones-title" data-split>What's on the way up?</h2>
-            <p class="zh-lead" data-reveal>
-              The tower has ten zones of ten floors each, and then the roof. Floors 10, 20, 30, 40 and 50 each have a boss. From
-              floor 51 on, every floor and every stairwell has one.
-            </p>
-          </div>
-          <div class="zones__meter" aria-hidden="true">
-            <div class="meter" data-meter hidden>
-              <span class="meter__up"></span>
-              <span class="meter__num" data-meter-num>1</span>
-              <span class="meter__label">Floor</span>
-            </div>
-          </div>
-          <ol class="zones__list">
-            <li class="zone" data-floor="1">
-              <figure class="zone__shot zh-frame" data-reveal>
-                <img src="/assets/img/zombie-highrise/zones/1.webp" alt="Reyes fires at the guard captain, who hides behind a riot shield on floor 10." width="1280" height="560" loading="lazy" />
-              </figure>
-              <div class="zone__text" data-n="01" data-reveal data-delay="0.1">
-                <p class="zone__floors">Floors 1 to 10</p>
-                <h3 class="zone__name">Lobby and mailroom</h3>
-                <p>
-                  Floors 2, 4, 6 and 8 hand you your first four pieces of gear, one at a time. Runners burst out of closets, and
-                  the guard captain holds floor 10 behind his riot shield.
-                </p>
-              </div>
-            </li>
-            <li class="zone" data-floor="11">
-              <figure class="zone__shot zh-frame" data-reveal>
-                <img src="/assets/img/zombie-highrise/zones/2.webp" alt="Reyes and a survivor stand by the exit as zombies close in and a crawler clings to the ceiling." width="1280" height="560" loading="lazy" />
-              </figure>
-              <div class="zone__text" data-n="02" data-reveal data-delay="0.1">
-                <p class="zone__floors">Floors 11 to 20</p>
-                <h3 class="zone__name">Open-plan offices</h3>
-                <p>
-                  Zombies drop out of the ceiling vents and leap over the cubicle walls. On floor 17 you ride a platform up the
-                  elevator shaft, and on floor 20 the giant crawler hangs from the ceiling.
-                </p>
-              </div>
-            </li>
-            <li class="zone" data-floor="21">
-              <figure class="zone__shot zh-frame" data-reveal>
-                <img src="/assets/img/zombie-highrise/zones/3.webp" alt="Reyes faces the head chef across the cafeteria on floor 30, with fires burning between the tables." width="1280" height="560" loading="lazy" />
-              </figure>
-              <div class="zone__text" data-n="03" data-reveal data-delay="0.1">
-                <p class="zone__floors">Floors 21 to 30</p>
-                <h3 class="zone__name">Call center and cafeteria</h3>
-                <p>Spitters slow you down with goo. On floor 30 the head chef rallies his crowd, and they all come at you faster.</p>
-              </div>
-            </li>
-            <li class="zone" data-floor="31">
-              <figure class="zone__shot zh-frame" data-reveal>
-                <img src="/assets/img/zombie-highrise/zones/4.webp" alt="The tangle, a knot of cables and bodies, hangs from the ceiling over Reyes in the data center." width="1280" height="560" loading="lazy" />
-              </figure>
-              <div class="zone__text" data-n="04" data-reveal data-delay="0.1">
-                <p class="zone__floors">Floors 31 to 40</p>
-                <h3 class="zone__name">Data center</h3>
-                <p>
-                  Zombie dogs hunt in the dark, and night vision helps you see them coming. On floor 40 the tangle, a knot of
-                  cables and bodies, creeps along the cable tray over your head.
-                </p>
-              </div>
-            </li>
-            <li class="zone" data-floor="41">
-              <figure class="zone__shot zh-frame" data-reveal>
-                <img src="/assets/img/zombie-highrise/zones/5.webp" alt="Zombies rush Reyes along a hotel floor while the night manager watches from his booth." width="1280" height="560" loading="lazy" />
-              </figure>
-              <div class="zone__text" data-n="05" data-reveal data-delay="0.1">
-                <p class="zone__floors">Floors 41 to 50</p>
-                <h3 class="zone__name">Hotel floors</h3>
-                <p>
-                  Screamers call the crowd to you, and zombies burst out of the guest rooms. On floor 50 the night manager
-                  screams through the speakers from his booth until you shoot them down.
-                </p>
-              </div>
-            </li>
-            <li class="zone" data-floor="51">
-              <figure class="zone__shot zh-frame" data-reveal>
-                <img src="/assets/img/zombie-highrise/zones/6.webp" alt="The zombie swim team splashes down the lap pool on floor 53." width="1280" height="560" loading="lazy" />
-              </figure>
-              <div class="zone__text" data-n="06" data-reveal data-delay="0.1">
-                <p class="zone__floors">Floors 51 to 60</p>
-                <h3 class="zone__name">Gym, spa and pool</h3>
-                <p>
-                  Every floor and every stairwell here has a boss, such as the swim team in the lap pool and the sauna man.
-                  Bloaters waddle in and burst when they die.
-                </p>
-              </div>
-            </li>
-            <li class="zone" data-floor="61">
-              <figure class="zone__shot zh-frame" data-reveal>
-                <img src="/assets/img/zombie-highrise/zones/7.webp" alt="Reyes fights the furnace man between the incinerators, with fires burning on the floor." width="1280" height="560" loading="lazy" />
-              </figure>
-              <div class="zone__text" data-n="07" data-reveal data-delay="0.1">
-                <p class="zone__floors">Floors 61 to 70</p>
-                <h3 class="zone__name">Research labs</h3>
-                <p>
-                  Riot zombies hide behind shields, and a lab gorilla throws zombies at you. On floor 65 Reyes is bitten, and you
-                  have to reach the antivirus on floor 70 before he turns.
-                </p>
-              </div>
-            </li>
-            <li class="zone" data-floor="71">
-              <figure class="zone__shot zh-frame" data-reveal>
-                <img src="/assets/img/zombie-highrise/zones/8.webp" alt="The foreman and his crew come at Reyes across the sky terrace, under the growth and a crane." width="1280" height="560" loading="lazy" />
-              </figure>
-              <div class="zone__text" data-n="08" data-reveal data-delay="0.1">
-                <p class="zone__floors">Floors 71 to 80</p>
-                <h3 class="zone__name">Executive floors</h3>
-                <p>
-                  The virus grows over the floors, and walls of growth block the way until you blow them open. Window cleaners
-                  swing in from outside, and the moon comes and goes behind the clouds.
-                </p>
-              </div>
-            </li>
-            <li class="zone" data-floor="81">
-              <figure class="zone__shot zh-frame" data-reveal>
-                <img src="/assets/img/zombie-highrise/zones/9.webp" alt="The news anchor raises his blade over Reyes in the newsroom, with a horde and mutants behind him." width="1280" height="560" loading="lazy" />
-              </figure>
-              <div class="zone__text" data-n="09" data-reveal data-delay="0.1">
-                <p class="zone__floors">Floors 81 to 90</p>
-                <h3 class="zone__name">The TV station</h3>
-                <p>
-                  The machine gun arrives here, in time for the hordes that pour in when BREAKING NEWS comes on. Mutants leap onto
-                  you, and on floor 90 you find the president.
-                </p>
-              </div>
-            </li>
-            <li class="zone" data-floor="91">
-              <figure class="zone__shot zh-frame" data-reveal>
-                <img src="/assets/img/zombie-highrise/zones/10.webp" alt="On the roof, the colossus looms behind the helicopter while Reyes fights off zombies and mutants." width="1280" height="560" loading="lazy" />
-              </figure>
-              <div class="zone__text" data-n="10" data-reveal data-delay="0.1">
-                <p class="zone__floors">Floors 91 to 100, and the roof</p>
-                <h3 class="zone__name">Penthouse and roof</h3>
-                <p>
-                  The president comes with you now. Leave him in a doorway while you clear the way, then call him to follow. On
-                  the roof you hold the helipad until the helicopter lands.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="zh-section wrap zh-split" aria-labelledby="gear-title">
-        <div class="zh-text">
-          <p class="zh-eyebrow" data-reveal>Gear and upgrades</p>
-          <h2 id="gear-title" data-split>What can Reyes take with him?</h2>
-          <p class="zh-lead" data-reveal>Reyes takes up to four pieces of gear into each level, and five from floor 60.</p>
-          <p data-reveal>
-            There are 11 to choose from: grenades, a shotgun, flares, medkits, a turret, a barricade, night vision, molotovs, a
-            decoy radio, a fire extinguisher and a machine gun. New pieces open as you climb.
-          </p>
-          <p data-reveal>Stars and side rooms give you supplies, and supplies buy upgrades, such as armour for more health or a faster rifle.</p>
-          <p data-reveal>Survivors hide on some floors. Find them and walk them out with you.</p>
-        </div>
-        <div class="zh-phones" data-reveal data-delay="0.1">
-          <div class="zh-phone zh-phone--back">
-            <img src="/assets/img/zombie-highrise/screens/upgrades.webp" alt="The upgrade screen, with supplies to spend on armour, the flashlight, the rifle and every piece of gear." width="600" height="1298" loading="lazy" />
-          </div>
-          <div class="zh-phone zh-phone--front">
-            <img src="/assets/img/zombie-highrise/screens/loadout.webp" alt="The loadout for floor 74: the brief to take down the bull, the threats on the floor, and Reyes's gear with a fifth slot to fill." width="600" height="1298" loading="lazy" />
-          </div>
-        </div>
-      </section>
-
-      <section class="zh-section wrap zh-split zh-split--flip" aria-labelledby="controls-title">
-        <div class="zh-text">
-          <p class="zh-eyebrow" data-reveal>On your phone</p>
-          <h2 id="controls-title" data-split>How does it play on a phone?</h2>
-          <p class="zh-lead" data-reveal>
-            It plays with two sticks on the screen. Move with the left stick. Hold the right stick to shoot the nearest
-            threat, or push it to aim yourself.
-          </p>
-          <p data-reveal>Play in portrait or landscape, and swap the sticks for left-handed play.</p>
-          <p data-reveal>
-            Tilt your phone on the home screen and the tower map, and the picture moves as if you were looking through a window.
-          </p>
-        </div>
-        <div class="zh-phones" data-reveal data-delay="0.1">
-          <div class="zh-phone zh-phone--back">
-            <img src="/assets/img/zombie-highrise/screens/tower.webp" alt="The tower map at the executive floors, with floor 71 ready to play and the floors above it still locked." width="600" height="1298" loading="lazy" />
-          </div>
-          <div class="zh-phone zh-phone--front">
-            <img
-              src="/assets/img/services/zombie-highrise.webp"
-              alt="The home screen: the tower at night in a lightning flash, with Reyes facing zombies on the street below."
-              width="780"
-              height="1688"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </section>
-
       <section class="wrap" aria-labelledby="facts-title">
         <div class="zh-facts zh-frame" data-reveal>
           <h2 id="facts-title">What should you know before you play?</h2>
@@ -1811,7 +1242,7 @@
             </div>
             <div>
               <dt>Saves</dt>
-              <dd>Three save slots, kept on your phone.</dd>
+              <dd>Three save slots.</dd>
             </div>
             <div>
               <dt>Sign-in</dt>
@@ -1820,10 +1251,6 @@
             <div>
               <dt>Age</dt>
               <dd>Made for players aged 13 and over.</dd>
-            </div>
-            <div>
-              <dt>Needs</dt>
-              <dd>Android 10 or later.</dd>
             </div>
             <div>
               <dt>Language</dt>
@@ -1837,8 +1264,7 @@
         <div class="wrap zh-get__in">
           <div class="zh-get__reyes" data-reveal><img src="/assets/img/zombie-highrise/hero/reyes.webp" alt="" width="271" height="387" loading="lazy" /></div>
           <h2 id="get-title" data-split>When can you play it?</h2>
-          <p data-reveal>Zombie Highrise is coming soon to Google Play for Android phones.</p>
-          <p class="zh-soon" data-reveal><span class="zh-soon__dot" aria-hidden="true"></span>Coming soon on Google Play</p>
+          <p data-reveal>Zombie Highrise is coming soon to the App&nbsp;Store and Google&nbsp;Play.</p>
           <p data-reveal>Questions or ideas? Write to <a href="mailto:support@propereleven.com">support@propereleven.com</a>.</p>
           <nav class="zh-get__links" aria-label="Zombie Highrise policies and more games" data-reveal>
             <a href="/zombie-highrise/privacy">Privacy policy</a>
@@ -1885,7 +1311,6 @@
     <script src="/assets/js/vendor/gsap.min.js" defer></script>
     <script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
     <script src="/assets/js/vendor/SplitText.min.js" defer></script>
-    <script src="/assets/js/vendor/lenis.min.js" defer></script>
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/scene.js" defer></script>
     <script src="/assets/js/zombie-highrise.js" defer></script>

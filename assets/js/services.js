@@ -1,8 +1,7 @@
-/* Services page: the build in the hero and the pictures beside each kind of work tilt with the pointer, and their pieces
-   drift with the scroll at their own depth ([data-depth]). The drift goes into each piece's `translate` through --dy,
-   so it adds to the piece's own CSS transform instead of replacing it. The ember line on "How a project works" draws
-   with the scroll, across on wide screens and down on narrow ones. Everything is in place from the first paint;
-   without GSAP, or with reduced motion, it stays still and the line is simply there. */
+/* Services page: the hero's stack tilts with the pointer, and its layers drift apart with the scroll at their own depth
+   ([data-depth]). The drift goes into each layer's `translate` through --dy, so it adds to the layer's own CSS
+   instead of replacing it. The ember line beside "How a project runs" draws down with the scroll. Everything is in
+   place from the first paint; without GSAP, or with reduced motion, it stays still and the line is simply there. */
 (function () {
   "use strict";
   var gsap = window.gsap;
@@ -29,19 +28,16 @@
     });
   }
 
-  function depthOf(el) {
-    return parseFloat(el.getAttribute("data-depth")) || 0.5;
-  }
-
-  // The hero starts where it is, then its pieces drift apart as it scrolls away.
-  var build = document.querySelector("[data-build]");
-  if (build) {
-    tilt(build, 8, 6);
+  // The stack starts closed up, then its layers spread as the hero scrolls away: the top one rises the most.
+  var stack = document.querySelector("[data-stack]");
+  if (stack) {
+    tilt(stack, 10, 8);
     if (ST) {
-      var hero = build.closest("section") || build;
-      build.querySelectorAll("[data-depth]").forEach(function (el) {
+      var hero = stack.closest("section") || stack;
+      stack.querySelectorAll("[data-depth]").forEach(function (el) {
+        var depth = parseFloat(el.getAttribute("data-depth")) || 0.5;
         gsap.to(el, {
-          "--dy": -90 * depthOf(el) + "px",
+          "--dy": -90 * depth + "px",
           ease: "none",
           scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
         });
@@ -49,40 +45,14 @@
     }
   }
 
-  // The steps' line draws as the steps come up: across above 900px, down below it, as the page's CSS lays the rail.
-  // matchMedia undoes each branch's tween when the screen crosses that width.
+  // The rail's line draws down as the steps come up.
   var timeline = document.querySelector("[data-timeline]");
-  var fill = timeline ? timeline.querySelector(".v-timeline__fill") : null;
-  if (fill && ST && gsap.matchMedia) {
-    var drawWith = function (prop) {
-      return function () {
-        var from = {};
-        var to = { ease: "none", scrollTrigger: { trigger: timeline, start: "top 85%", end: "bottom 60%", scrub: 0.6 } };
-        from[prop] = 0;
-        to[prop] = 1;
-        gsap.fromTo(fill, from, to);
-      };
-    };
-    var mm = gsap.matchMedia();
-    mm.add("(min-width: 901px)", drawWith("scaleX"));
-    mm.add("(max-width: 900px)", drawWith("scaleY"));
+  var fill = timeline ? timeline.querySelector(".v-flow__fill") : null;
+  if (fill && ST) {
+    gsap.fromTo(
+      fill,
+      { scaleY: 0 },
+      { scaleY: 1, ease: "none", scrollTrigger: { trigger: timeline, start: "top 80%", end: "bottom 65%", scrub: 0.6 } }
+    );
   }
-
-  // Further down, each picture's pieces pass at their own depth.
-  document.querySelectorAll("[data-media]").forEach(function (stage) {
-    tilt(stage, 8, 6);
-    if (!ST) return;
-    stage.querySelectorAll("[data-depth]").forEach(function (el) {
-      var depth = depthOf(el);
-      gsap.fromTo(
-        el,
-        { "--dy": 70 * depth + "px" },
-        {
-          "--dy": -70 * depth + "px",
-          ease: "none",
-          scrollTrigger: { trigger: stage, start: "top bottom", end: "bottom top", scrub: 0.8 },
-        }
-      );
-    });
-  });
 })();

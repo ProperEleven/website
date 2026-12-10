@@ -20,10 +20,10 @@
       dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
     </script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5N42M72"></script>
-    <title>App, web and game development | Proper Eleven Technologies</title>
+    <title>Custom software development | Proper Eleven Technologies</title>
     <meta
       name="description"
-      content="Proper Eleven Technologies builds iPhone and Android apps, websites and games for other companies. It made Sagazo, Anatomy of the Human Body and Stoppy."
+      content="Proper Eleven Technologies builds custom software for enterprises and government: portals, workflow systems, mobile apps, integrations, hosting and support."
     />
     <link rel="canonical" href="https://propereleven.com/services" />
     <meta name="theme-color" content="#080a12" />
@@ -31,8 +31,8 @@
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Proper Eleven Technologies" />
-    <meta property="og:title" content="Services by Proper Eleven Technologies" />
-    <meta property="og:description" content="We build apps, websites and games for other companies." />
+    <meta property="og:title" content="Custom software for enterprises and government" />
+    <meta property="og:description" content="We build software around the way your organisation works, and keep it running after launch." />
     <meta property="og:url" content="https://propereleven.com/services" />
     <meta property="og:image" content="https://propereleven.com/assets/img/services/og.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -55,15 +55,27 @@
       {
         "@context": "https://schema.org",
         "@type": "Service",
-        "name": "App, web and game development",
-        "serviceType": "Software development",
-        "description": "Apps for iPhone, iPad and Android, websites and web apps, and games, built for other companies.",
+        "name": "Custom software development",
+        "serviceType": "Custom software development",
+        "description": "Custom software for enterprises and government: citizen and customer portals, workflow and approval systems, mobile apps, integration with existing systems, data migration and reporting, and hosting and maintenance.",
         "url": "https://propereleven.com/services",
         "provider": {
           "@type": "Organization",
           "name": "Proper Eleven Technologies Private Limited",
           "url": "https://propereleven.com/",
           "email": "contact@propereleven.com"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "What we build",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Citizen and customer portals" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Workflow and approval systems" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile apps" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Integration with existing systems" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data migration and reporting" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hosting and maintenance" } }
+          ]
         }
       }
     </script>
@@ -78,10 +90,11 @@
       }
     </script>
     <style>
-      /* Services: night and ember, like the home page. The pictures are our own products, so every kind of work on the
-         page shows something we built and run. */
+      /* Services: night and ember, like the home page. The page is written for enterprises and government buyers, tenders
+         included (the owner, 10 December 2026), so it says what we build, how a project runs, the standards we follow and
+         the company's details, and doesn't show our own products. */
 
-      /* ---------- Hero: the words, and a build of our work in a browser and two phones ---------- */
+      /* ---------- Hero: the words, and a system's layers stacked apart with an ember beam through them ---------- */
       .v-hero {
         position: relative;
         isolation: isolate;
@@ -98,15 +111,17 @@
         inset: 0;
         z-index: -1;
         background:
-          radial-gradient(38% 46% at 74% 46%, rgba(255, 90, 31, 0.2), rgba(255, 90, 31, 0) 70%),
-          radial-gradient(30% 36% at 92% 12%, rgba(255, 197, 129, 0.1), rgba(255, 197, 129, 0) 70%),
+          radial-gradient(36% 48% at 72% 50%, rgba(255, 90, 31, 0.18), rgba(255, 90, 31, 0) 70%),
+          radial-gradient(30% 36% at 92% 12%, rgba(255, 197, 129, 0.08), rgba(255, 197, 129, 0) 70%),
           radial-gradient(60% 40% at 20% 110%, rgba(255, 90, 31, 0.1), rgba(255, 90, 31, 0) 70%);
+        -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
+        mask-image: linear-gradient(180deg, #000 72%, transparent);
         pointer-events: none;
       }
 
       .v-hero__grid {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
         gap: 56px clamp(32px, 5vw, 88px);
       }
@@ -144,13 +159,13 @@
 
       .v-title {
         max-width: 15ch;
-        font-size: clamp(2.7rem, 1.2rem + 4vw, 5.6rem);
+        font-size: clamp(2.6rem, 1.1rem + 3.5vw, 5.2rem);
         line-height: 0.98;
         letter-spacing: -0.014em;
       }
 
       .v-lede {
-        max-width: 38ch;
+        max-width: 40ch;
         margin-top: clamp(22px, 2.6vw, 32px);
       }
 
@@ -158,20 +173,23 @@
         margin-top: clamp(30px, 3.6vw, 44px);
       }
 
-      /* The build: a browser window with anatomyofthehumanbody.com and two phones, Sagazo and Stoppy, over a blueprint
-         grid. Each piece bobs in its own wrapper, so the script can tilt the whole stage without fighting CSS. */
-      .v-build {
+      /* The stack: four slabs, from the screens people use down to the data and the servers, drawn in SVG by
+         tools/services-stack.js. The beam behind them shows between the slabs and enters each one at its node. Each
+         layer bobs in its own wrapper, so services.js can tilt the stage and drift the layers without fighting CSS. */
+      .v-stack {
         position: relative;
-        aspect-ratio: 1 / 0.86;
+        width: min(100%, 560px, calc((100svh - 220px) / 1.06));
+        aspect-ratio: 1 / 1.06;
+        margin-left: auto;
         perspective: 1800px;
       }
 
       .v-grid {
         position: absolute;
-        inset: -12% -16%;
+        inset: -10% -16%;
         background-image:
-          linear-gradient(rgba(255, 138, 61, 0.09) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 138, 61, 0.09) 1px, transparent 1px);
+          linear-gradient(rgba(255, 138, 61, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 138, 61, 0.08) 1px, transparent 1px);
         background-size: 48px 48px;
         background-position: center;
         -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
@@ -179,150 +197,96 @@
         pointer-events: none;
       }
 
-      /* services.js moves --dy with the scroll; `translate` adds it to the piece's own transform. */
+      .v-defs {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+
+      /* services.js moves --dy with the scroll; `translate` adds it to the layer's own transform. */
       [data-depth] {
         translate: 0 var(--dy, 0px);
       }
 
+      .v-layer {
+        position: absolute;
+        left: 0;
+        width: 72%;
+      }
+
+      .v-layer svg {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+
+      .v-layer--1 {
+        top: 0;
+        z-index: 4;
+      }
+
+      .v-layer--2 {
+        top: 19%;
+        z-index: 3;
+      }
+
+      .v-layer--3 {
+        top: 38%;
+        z-index: 2;
+      }
+
+      .v-layer--4 {
+        top: 57%;
+        z-index: 1;
+      }
+
       .v-bob {
+        position: relative;
         animation: v-bob 8s ease-in-out infinite;
+      }
+
+      .v-layer--2 .v-bob {
+        animation-duration: 8.6s;
+        animation-delay: -2.2s;
+      }
+
+      .v-layer--3 .v-bob {
+        animation-duration: 9.2s;
+        animation-delay: -4.4s;
+      }
+
+      .v-layer--4 .v-bob {
+        animation-duration: 9.8s;
+        animation-delay: -6.6s;
       }
 
       @keyframes v-bob {
         50% {
-          transform: translate3d(0, -10px, 0);
+          transform: translate3d(0, -9px, 0);
         }
       }
 
-      .v-browser {
-        position: absolute;
-        top: 4%;
-        right: 0;
-        width: 90%;
-        overflow: hidden;
-        border-radius: 16px;
-        background: #fff;
-        box-shadow:
-          0 70px 140px -40px rgba(0, 0, 0, 0.8),
-          0 0 0 1px rgba(255, 255, 255, 0.1),
-          0 0 120px rgba(255, 90, 31, 0.12);
-        transform: rotateY(-14deg) rotateX(5deg) rotateZ(1deg);
-        transform-origin: 100% 50%;
-      }
-
-      .v-browser__bar {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        height: clamp(26px, 2.4vw, 34px);
-        padding: 0 12px;
-        background: #ece9e4;
-        border-bottom: 1px solid #ddd8d0;
-      }
-
-      .v-browser__bar i {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #d1ccc4;
-      }
-
-      .v-browser__bar span {
-        flex: 1;
-        max-width: 62%;
-        margin-left: 10px;
-        padding: 3px 12px;
-        overflow: hidden;
-        border-radius: 999px;
-        background: #fff;
-        color: #5c5852;
-        font: 500 clamp(0.6rem, 0.4rem + 0.35vw, 0.75rem) / 1.4 var(--text);
-        white-space: nowrap;
-        text-overflow: ellipsis;
-      }
-
-      .v-browser img {
-        width: 100%;
-      }
-
-      .v-phone {
-        position: absolute;
-        z-index: 2;
-        width: 27%;
-      }
-
-      .v-phone__body {
-        position: relative;
-        aspect-ratio: 390 / 844;
-        padding: 6%;
-        border-radius: 17% / 8%;
-        background: linear-gradient(150deg, #3a3c48, #101118 38%, #24252f 70%, #0b0c11);
-        box-shadow:
-          0 50px 90px -24px rgba(0, 0, 0, 0.85),
-          0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-      }
-
-      .v-phone__body::before {
-        content: "";
-        position: absolute;
-        top: 3.4%;
-        left: 50%;
-        z-index: 2;
-        width: 30%;
-        height: 3%;
-        margin-left: -15%;
-        border-radius: 999px;
-        background: #000;
-      }
-
-      .v-phone__body img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top;
-        border-radius: 13% / 6%;
-      }
-
-      .v-phone--a {
-        left: 0;
-        bottom: 0;
-        transform: rotate(-6deg);
-      }
-
-      .v-phone--b {
-        right: 7%;
-        bottom: -7%;
-        width: 23%;
-        transform: rotate(5deg);
-      }
-
-      .v-phone--b .v-bob {
-        animation-duration: 9.5s;
-        animation-delay: -3s;
-      }
-
+      /* Each layer's name sits on its right corner (the slab's node is at 55.6% of its picture's height). */
       .v-tag {
         position: absolute;
-        z-index: 3;
-      }
-
-      .v-tag .v-bob {
+        left: 86%;
+        top: 55.6%;
+        translate: 0 -50%;
         display: inline-flex;
         align-items: center;
         gap: 9px;
         padding: 10px 16px;
         border: 1px solid var(--line-2);
         border-radius: 999px;
-        background: rgba(10, 12, 20, 0.86);
-        box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.7);
+        background: rgba(10, 12, 20, 0.88);
+        box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.75);
         color: var(--ink);
         font: 500 0.85rem/1 var(--text);
         white-space: nowrap;
-        animation-duration: 7s;
-        animation-delay: -1.5s;
       }
 
-      .v-tag .v-bob::before {
+      .v-tag::before {
         content: "";
         width: 7px;
         height: 7px;
@@ -331,340 +295,230 @@
         box-shadow: 0 0 12px rgba(255, 90, 31, 0.9);
       }
 
-      .v-tag--a {
-        top: -3%;
-        left: 4%;
+      /* The beam runs down the slabs' centres, from the top layer's node; pulses of light travel down it. */
+      .v-beam {
+        position: absolute;
+        left: 36%;
+        top: 25.5%;
+        z-index: 0;
+        width: 14px;
+        height: 66%;
+        margin-left: -7px;
+        overflow: hidden;
       }
 
-      .v-tag--b {
-        left: 24%;
-        bottom: 10%;
+      .v-beam::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, #ffd9a8, #ff8a3d 55%, rgba(255, 90, 31, 0));
+        box-shadow: 0 0 16px 3px rgba(255, 90, 31, 0.6);
       }
 
-      .v-tag--b .v-bob {
-        animation-duration: 8.5s;
-        animation-delay: -5s;
+      .v-pulse {
+        position: absolute;
+        inset: 0;
+        animation: v-fall 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
       }
 
-      /* ---------- What we build ---------- */
-      /* The blueprint grids reach past the pictures; clip them at the page's edges. */
-      .v-what {
+      .v-pulse::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: -30px;
+        width: 4px;
+        height: 30px;
+        border-radius: 4px;
+        background: linear-gradient(180deg, rgba(255, 226, 189, 0), #ffe2bd);
+        box-shadow: 0 0 10px rgba(255, 197, 129, 0.9);
+      }
+
+      .v-pulse:nth-child(2) {
+        animation-delay: -1.2s;
+      }
+
+      .v-pulse:nth-child(3) {
+        animation-delay: -2.4s;
+      }
+
+      @keyframes v-fall {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(0, 100%, 0);
+        }
+      }
+
+      /* ---------- Sections ---------- */
+      .v-sec {
         padding-top: clamp(100px, 13vw, 190px);
-        overflow-x: clip;
       }
 
-      .v-what__head {
+      .v-head {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
         align-items: end;
         gap: 24px clamp(32px, 6vw, 96px);
-        padding-bottom: clamp(40px, 6vw, 80px);
-        border-bottom: 1px solid var(--line);
+        padding-bottom: clamp(36px, 5vw, 64px);
       }
 
-      .v-what__head h2 {
+      .v-head h2 {
         font-size: clamp(2.8rem, 1.3rem + 4.6vw, 6.4rem);
         line-height: 0.98;
         letter-spacing: -0.012em;
       }
 
-      .v-what__head p {
-        max-width: 40ch;
+      .v-head p {
+        max-width: 42ch;
         color: var(--ink-2);
         font-size: 1.125rem;
       }
 
-      .v-row {
+      /* ---------- What we build: a ruled grid, three across on wide screens ---------- */
+      .v-caps {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: center;
-        gap: 48px clamp(40px, 7vw, 120px);
-        padding-block: clamp(80px, 10vw, 150px);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .v-cap {
+        position: relative;
+        padding: clamp(32px, 3.4vw, 48px) clamp(24px, 2.8vw, 40px) clamp(40px, 4vw, 56px);
         border-bottom: 1px solid var(--line);
-        scroll-margin-top: calc(var(--header-h) - 40px);
+        scroll-margin-top: calc(var(--header-h) + 24px);
       }
 
-      .v-row:nth-of-type(even) .v-row__media {
-        order: -1;
+      .v-cap:not(:nth-child(3n + 1)) {
+        border-left: 1px solid var(--line);
       }
 
-      .v-row__num {
-        display: inline-flex;
+      .v-cap:nth-child(3n + 1) {
+        padding-left: 0;
+      }
+
+      .v-cap:nth-child(3n) {
+        padding-right: 0;
+      }
+
+      /* Ember light runs along the cell's top rule on hover. */
+      .v-cap::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -1px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--gold), var(--ember) 60%, rgba(255, 90, 31, 0));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.9s var(--ease-out);
+      }
+
+      .v-cap:hover::before {
+        transform: scaleX(1);
+      }
+
+      .v-cap__top {
+        display: flex;
         align-items: center;
-        gap: 12px;
-        margin-bottom: 22px;
+        justify-content: space-between;
+        margin-bottom: clamp(26px, 3vw, 42px);
+      }
+
+      .v-icon {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        flex: none;
+        border: 1px solid var(--line-2);
+        border-radius: 50%;
+        color: var(--ember-2);
+        transition: background-color 0.45s, border-color 0.45s, color 0.45s;
+      }
+
+      .v-icon svg {
+        width: 46%;
+        height: 46%;
+      }
+
+      .v-cap:hover .v-icon {
+        background: var(--ember);
+        border-color: var(--ember);
+        color: #1a0a04;
+      }
+
+      .v-num {
         color: var(--ember-ink);
         font: 600 0.8rem/1 var(--text);
         letter-spacing: 0.16em;
       }
 
-      .v-row__num::before {
-        content: "";
-        width: 5px;
-        height: 18px;
-        border-radius: 1px;
-        background: linear-gradient(180deg, var(--gold), var(--ember) 50%, #e8430f);
-        box-shadow: 0 0 12px rgba(255, 90, 31, 0.6);
+      .v-cap h3 {
+        font-size: clamp(1.45rem, 1.05rem + 1vw, 1.95rem);
+        line-height: 1.12;
       }
 
-      .v-row h3 {
-        font-size: clamp(2.1rem, 1.2rem + 2.6vw, 3.9rem);
-        line-height: 1.02;
-        letter-spacing: -0.012em;
-      }
-
-      .v-row__lede {
-        margin-top: 22px;
-        max-width: 46ch;
+      .v-cap p {
+        margin-top: 14px;
+        max-width: 40ch;
         color: var(--ink-2);
-        font-size: 1.125rem;
       }
 
-      .v-proof {
-        margin: 30px 0 0;
-        padding: 0;
-        list-style: none;
-        max-width: 52ch;
-      }
-
-      .v-proof li {
+      /* ---------- How a project runs: the steps down a rail whose ember line draws with the scroll ---------- */
+      .v-flow {
+        --rail: clamp(34px, 4vw, 56px);
         position: relative;
-        padding: 16px 0 16px 30px;
-        border-top: 1px solid var(--line);
-        color: #d9d3ca;
+        padding-left: var(--rail);
       }
 
-      .v-proof li::before {
-        content: "";
+      .v-flow__rail,
+      .v-flow__fill {
         position: absolute;
-        left: 2px;
-        top: 26px;
-        width: 12px;
-        height: 1px;
-        background: var(--ember-2);
-      }
-
-      .v-proof a {
-        color: var(--ink);
-        border-bottom: 1px solid var(--line-2);
-        transition: border-color 0.3s, color 0.3s;
-      }
-
-      .v-proof a:hover {
-        color: var(--gold);
-        border-color: var(--ember-2);
-      }
-
-      .v-tools {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 26px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .v-tools li {
-        padding: 7px 14px;
-        border: 1px solid var(--line-2);
-        border-radius: 999px;
-        color: var(--ink-2);
-        font-size: 0.86rem;
-        line-height: 1.3;
-      }
-
-      .v-tools__label {
-        margin-top: 28px;
-        color: var(--ink-3);
-        font: 600 0.72rem/1 var(--text);
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .v-tools__label + .v-tools {
-        margin-top: 12px;
-      }
-
-      /* The pictures beside each kind of work. Each sits on a stage that tilts with the pointer; the pieces inside bob
-         and drift with the scroll at their own depth (services.js). */
-      .v-media {
-        position: relative;
-        aspect-ratio: 1 / 0.92;
-        perspective: 1600px;
-      }
-
-      /* Apps: Anatomy of the Human Body and Stoppy, side by side. */
-      .m-apps .v-phone {
-        bottom: auto;
-        top: 50%;
-        width: 39%;
-      }
-
-      .m-apps .v-phone--a {
-        left: 10%;
-        transform: translateY(-54%) rotate(-7deg);
-      }
-
-      .m-apps .v-phone--b {
-        right: 9%;
-        width: 35%;
-        transform: translateY(-42%) rotate(6deg);
-      }
-
-      .m-apps .v-tag--b {
-        left: 0;
-        bottom: 6%;
-      }
-
-      /* Websites: sagazo.com in a browser window. */
-      .m-web .v-browser {
-        top: 14%;
-        right: 4%;
-        width: 92%;
-        transform: rotateY(12deg) rotateX(4deg) rotateZ(-1deg);
-        transform-origin: 0 50%;
-      }
-
-      /* Games: Stoppy's worlds float in his sky. */
-      .v-sky {
-        position: absolute;
-        inset: 6% 2%;
-        overflow: hidden;
-        border-radius: clamp(22px, 3vw, 36px);
-        background:
-          radial-gradient(60% 50% at 50% 0%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%),
-          linear-gradient(180deg, #7cc4f5, #b9e2fb 55%, #d9cdf7);
-        box-shadow:
-          0 60px 140px -50px rgba(120, 160, 255, 0.45),
-          0 0 0 1px rgba(255, 255, 255, 0.1);
-      }
-
-      .v-world {
-        position: absolute;
-      }
-
-      .v-world img {
-        width: 100%;
-      }
-
-      .v-world--1 {
-        left: 6%;
-        top: 30%;
-        width: 52%;
-      }
-
-      .v-world--2 {
-        right: -4%;
-        top: 8%;
-        width: 40%;
-      }
-
-      .v-world--2 .v-bob {
-        animation-delay: -4s;
-      }
-
-      .v-world--stoppy {
-        right: 14%;
-        bottom: 10%;
-        width: 22%;
-      }
-
-      .v-world--stoppy .v-bob {
-        animation-duration: 5s;
-      }
-
-      .v-world--prickle {
-        left: 10%;
-        top: 8%;
-        width: 12%;
-      }
-
-      .v-world--prickle .v-bob {
-        animation-duration: 6.5s;
-        animation-delay: -2s;
-      }
-
-      /* Zombie Highrise's home screen stands in front of the sky's right edge. */
-      .m-games .v-sky {
-        inset: 4% 20% 10% 0;
-      }
-
-      .m-games .v-phone--zh {
-        z-index: 2;
-        top: auto;
-        right: 0;
+        left: 4px;
+        top: 0;
         bottom: 0;
-        width: 34%;
-        transform: rotate(5deg);
-      }
-
-      .m-games .v-phone--zh .v-bob {
-        animation-delay: -2.5s;
-      }
-
-      /* The game draws its title at the very top of the screen, so this phone shows no camera notch over it. */
-      .m-games .v-phone--zh .v-phone__body::before {
-        display: none;
-      }
-
-      .m-games .v-tag--b {
-        left: 0;
-        bottom: 0;
-      }
-
-      /* ---------- How a project works: four steps on a rail whose ember line draws with the scroll ---------- */
-      .v-how {
-        padding-top: clamp(100px, 13vw, 190px);
-      }
-
-      .v-how h2 {
-        font-size: clamp(2.8rem, 1.3rem + 4.6vw, 6.4rem);
-        line-height: 0.98;
-        letter-spacing: -0.012em;
-      }
-
-      .v-timeline {
-        position: relative;
-        margin-top: clamp(48px, 6vw, 88px);
-        padding-top: 44px;
-      }
-
-      .v-timeline__rail,
-      .v-timeline__fill {
-        position: absolute;
-        top: 4px;
-        left: 0;
-        right: 0;
-        height: 1px;
+        width: 1px;
         background: var(--line-2);
       }
 
       /* services.js draws this line with the scroll; without it, the line is simply there. */
-      .v-timeline__fill {
-        background: linear-gradient(90deg, var(--gold), var(--ember-2) 50%, var(--ember));
+      .v-flow__fill {
+        background: linear-gradient(180deg, var(--gold), var(--ember-2) 50%, var(--ember));
         box-shadow: 0 0 14px rgba(255, 90, 31, 0.55);
-        transform-origin: left;
+        transform-origin: top;
       }
 
       .v-steps {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 40px clamp(24px, 3vw, 48px);
         margin: 0;
         padding: 0;
         list-style: none;
+        border-top: 1px solid var(--line);
       }
 
       .v-step {
         position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+        align-items: start;
+        gap: 12px clamp(24px, 4vw, 64px);
+        padding-block: clamp(28px, 3.2vw, 44px);
+        border-bottom: 1px solid var(--line);
       }
 
       /* Each step's light on the rail. */
       .v-step::before {
         content: "";
         position: absolute;
-        top: -44px;
-        left: 0;
+        left: calc(-1 * var(--rail));
+        top: calc(clamp(28px, 3.2vw, 44px) + 1px);
         width: 9px;
         height: 9px;
         border-radius: 50%;
@@ -672,33 +526,161 @@
         box-shadow: 0 0 0 5px var(--night-1), 0 0 16px rgba(255, 90, 31, 0.9);
       }
 
-      .v-step__num {
+      .v-step .v-num {
         display: block;
-        margin-bottom: 16px;
-        color: var(--ember-ink);
-        font: 600 0.8rem/1 var(--text);
-        letter-spacing: 0.16em;
+        margin-bottom: 14px;
       }
 
       .v-step h3 {
-        font-size: clamp(1.35rem, 1rem + 1vw, 1.8rem);
-        line-height: 1.15;
-      }
-
-      /* Side by side, the headings keep two lines each, so the four paragraphs start on one line. */
-      @media (min-width: 901px) {
-        .v-step h3 {
-          min-height: 2.3em;
-        }
+        font-size: clamp(1.4rem, 1rem + 1.1vw, 2rem);
+        line-height: 1.12;
       }
 
       .v-step p {
-        margin-top: 12px;
-        max-width: 34ch;
+        padding-top: 28px;
+      }
+
+      .v-step p {
+        max-width: 54ch;
         color: var(--ink-2);
       }
 
-      /* ---------- Start a project ---------- */
+      /* ---------- Standards we follow: tiles, two across ---------- */
+      .v-std {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(14px, 1.8vw, 24px);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .v-std > li {
+        position: relative;
+        padding: clamp(28px, 3.4vw, 48px);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: linear-gradient(180deg, rgba(243, 238, 230, 0.035), rgba(243, 238, 230, 0.008));
+        transition: border-color 0.5s var(--ease-out);
+      }
+
+      /* A thin line of ember light along each tile's top edge, brighter on hover. */
+      .v-std > li::after {
+        content: "";
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        top: 0;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(255, 90, 31, 0), var(--ember-2), rgba(255, 90, 31, 0));
+        opacity: 0.45;
+        transition: opacity 0.5s;
+      }
+
+      .v-std > li:hover {
+        border-color: rgba(255, 138, 61, 0.32);
+      }
+
+      .v-std > li:hover::after {
+        opacity: 1;
+      }
+
+      .v-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .v-chips span {
+        padding: 7px 13px;
+        border: 1px solid rgba(255, 138, 61, 0.34);
+        border-radius: 999px;
+        color: var(--gold);
+        font: 600 0.78rem/1.2 var(--text);
+        letter-spacing: 0.04em;
+      }
+
+      .v-std h3 {
+        font-size: clamp(1.5rem, 1.1rem + 1vw, 2.1rem);
+        line-height: 1.1;
+      }
+
+      .v-std h3 + p {
+        margin-top: 14px;
+        max-width: 58ch;
+        color: var(--ink-2);
+      }
+
+      /* ---------- Tools and company details: two ruled lists side by side ---------- */
+      .v-ref {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: clamp(40px, 7vw, 120px);
+      }
+
+      .v-ref > div {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        align-content: start;
+      }
+
+      .v-ref .v-dl {
+        grid-row: 3;
+      }
+
+      .v-ref h2 {
+        font-size: clamp(2.1rem, 1.2rem + 2.6vw, 3.8rem);
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .v-ref__intro {
+        margin-top: 18px;
+        max-width: 44ch;
+        color: var(--ink-2);
+      }
+
+      .v-dl {
+        margin: clamp(28px, 3vw, 40px) 0 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .v-dl > div {
+        display: grid;
+        grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+        gap: 6px 28px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .v-dl dt {
+        padding-top: 3px;
+        color: var(--ink-3);
+        font: 600 0.75rem/1.5 var(--text);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .v-dl dd {
+        margin: 0;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
+
+      .v-dl a {
+        border-bottom: 1px solid var(--line-2);
+        transition: color 0.3s, border-color 0.3s;
+      }
+
+      .v-dl a:hover {
+        color: var(--gold);
+        border-color: var(--ember-2);
+      }
+
+      /* ---------- Discuss a project ---------- */
       .v-cta {
         position: relative;
         isolation: isolate;
@@ -766,27 +748,14 @@
         font-size: 1.125rem;
       }
 
-      .v-note {
-        max-width: 90ch;
-        margin-top: clamp(64px, 9vw, 120px);
-        padding-top: 28px;
-        border-top: 1px solid var(--line);
-        color: var(--ink-3);
-        font-size: 0.8rem;
-        line-height: 1.5;
-      }
-
-      .v-note a {
-        color: var(--ink-2);
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 0.2em;
-      }
-
-      /* Touch screens keep the pictures still. */
+      /* Touch screens keep the stack still. */
       @media (pointer: coarse) {
         .v-bob {
           animation: none;
+        }
+
+        .v-pulse {
+          display: none;
         }
       }
 
@@ -795,9 +764,33 @@
         .v-bob {
           animation: none;
         }
+
+        .v-pulse {
+          display: none;
+        }
       }
 
-      /* ---------- Small screens ---------- */
+      /* ---------- Smaller screens ---------- */
+      @media (max-width: 1100px) {
+        .v-caps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .v-cap:nth-child(n) {
+          border-left: 0;
+          padding-inline: clamp(24px, 2.8vw, 40px);
+        }
+
+        .v-cap:nth-child(2n) {
+          border-left: 1px solid var(--line);
+          padding-right: 0;
+        }
+
+        .v-cap:nth-child(2n + 1) {
+          padding-left: 0;
+        }
+      }
+
       @media (max-width: 900px) {
         .v-hero {
           min-height: 0;
@@ -805,81 +798,63 @@
         }
 
         .v-hero__grid,
-        .v-what__head,
-        .v-row {
+        .v-head,
+        .v-ref {
           grid-template-columns: minmax(0, 1fr);
         }
 
-        .v-row:nth-of-type(even) .v-row__media {
-          order: 0;
+        .v-ref {
+          row-gap: 0;
         }
 
-        .v-build {
-          width: min(100%, 560px);
-          margin: 24px auto 0;
+        .v-ref > div + div {
+          margin-top: 72px;
         }
 
-        .v-build .v-tag--a {
-          top: 0;
+        .v-stack {
+          width: min(100%, 520px);
+          margin: 16px auto 0;
         }
 
-        .v-media {
-          width: min(100%, 560px);
-          margin-inline: auto;
-        }
-
-        /* The rail stands up on the left, and the steps follow it down. */
-        .v-timeline {
-          padding: 0 0 0 34px;
-        }
-
-        .v-timeline__rail,
-        .v-timeline__fill {
-          top: 6px;
-          bottom: 6px;
-          left: 4px;
-          right: auto;
-          width: 1px;
-          height: auto;
-        }
-
-        .v-timeline__fill {
-          background: linear-gradient(180deg, var(--gold), var(--ember-2) 50%, var(--ember));
-          transform-origin: top;
-        }
-
-        .v-steps {
+        .v-step {
           grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
         }
 
-        .v-step::before {
-          top: 2px;
-          left: -34px;
+        .v-step p {
+          padding-top: 0;
         }
       }
 
-      @media (max-width: 520px) {
-        .v-build {
-          margin-top: 8px;
-          margin-bottom: 24px;
+      @media (max-width: 700px) {
+        .v-std {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .v-caps {
+          grid-template-columns: minmax(0, 1fr);
         }
 
-        .v-tag .v-bob {
-          padding: 8px 13px;
-          font-size: 0.76rem;
+        .v-cap:nth-child(n) {
+          border-left: 0;
+          padding-inline: 0;
         }
 
-        .v-tag--a {
-          left: 0;
+        .v-dl > div {
+          grid-template-columns: minmax(0, 1fr);
         }
+      }
 
-        .v-tag--b {
-          left: 18%;
-          bottom: 4%;
-        }
-
-        .v-phone--b {
-          right: 2%;
+      /* On a phone the names sit inside the stage's right edge, over the slabs' corners. */
+      @media (max-width: 560px) {
+        .v-tag {
+          left: auto;
+          right: -37%;
+          padding: 8px 12px;
+          gap: 7px;
+          font-size: 0.74rem;
         }
       }
     </style>
@@ -949,204 +924,231 @@
                 <li aria-current="page">Services</li>
               </ol>
             </nav>
-            <h1 id="v-title" class="v-title">We build apps, websites and games for other companies</h1>
+            <h1 id="v-title" class="v-title">Custom software for enterprises and government</h1>
             <p class="lede v-lede">
-              Every example on this page is one of our own products. Most of them are live, so you can try our work before you
-              write to us.
+              We build software around the way your organisation works, and keep it running after launch.
             </p>
             <div class="actions">
-              <a class="btn btn--light" href="mailto:contact@propereleven.com?subject=A%20project" data-magnetic>Tell us about your project</a>
-              <a class="btn btn--ghost" href="#what-we-build" data-magnetic>See what we build</a>
+              <a class="btn btn--light" href="mailto:contact@propereleven.com?subject=Project%20enquiry" data-magnetic>Discuss a project</a>
+              <a class="btn btn--ghost" href="#what-we-build" data-magnetic>What we build</a>
             </div>
           </div>
-          <div class="v-build" data-build aria-hidden="true">
+          <div class="v-stack" data-stack aria-hidden="true">
             <div class="v-grid"></div>
-            <div class="v-browser">
-              <div class="v-browser__bar"><i></i><i></i><i></i><span>anatomyofthehumanbody.com</span></div>
-              <img src="/assets/img/services/anatomy-web.webp" alt="" width="1280" height="780" fetchpriority="high" />
-            </div>
-            <div class="v-phone v-phone--a" data-depth="0.6">
+            <!-- stack:defs --><svg class="v-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="v-top">
+      <stop offset="0" stop-color="#1c2131" stop-opacity=".3"/>
+      <stop offset=".32" stop-color="#1c2131" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#0e111a" stop-opacity=".88"/>
+    </radialGradient>
+    <linearGradient id="v-shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3f55" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="v-edge" gradientUnits="userSpaceOnUse" x1="-180" y1="0" x2="180" y2="0">
+      <stop offset="0" stop-color="#ffc581"/>
+      <stop offset=".5" stop-color="#ff8a3d"/>
+      <stop offset="1" stop-color="#ff5a1f"/>
+    </linearGradient>
+    <linearGradient id="v-lit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc581"/>
+      <stop offset="1" stop-color="#ff5a1f"/>
+    </linearGradient>
+    <radialGradient id="v-glow">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+    </radialGradient>
+    <g id="v-slab"><polygon points="-180,0 0,90 0,102 -180,12" fill="#0b0d15" fill-opacity=".94"/><polygon points="0,90 180,0 180,12 0,102" fill="#131623" fill-opacity=".94"/><polyline points="-180,12 0,102 180,12" fill="none" stroke="rgba(255,90,31,.35)" stroke-width="1"/><polygon points="0,-90 180,0 0,90 -180,0" fill="url(#v-top)"/><polygon points="0,-90 180,0 0,90 -180,0" fill="url(#v-shade)"/><path d="M22.5 -78.8L-157.5 11.3M-22.5 -78.8L157.5 11.3M45 -67.5L-135 22.5M-45 -67.5L135 22.5M67.5 -56.3L-112.5 33.8M-67.5 -56.3L112.5 33.8M90 -45L-90 45M-90 -45L90 45M112.5 -33.8L-67.5 56.3M-112.5 -33.8L67.5 56.3M135 -22.5L-45 67.5M-135 -22.5L45 67.5M157.5 -11.3L-22.5 78.8M-157.5 -11.3L22.5 78.8" stroke="rgba(255,138,61,.09)" stroke-width=".8"/><polyline points="-180,0 0,-90 180,0" fill="none" stroke="rgba(255,196,160,.3)" stroke-width="1.1" stroke-linejoin="round"/><polyline points="-180,0 0,90 180,0" fill="none" stroke="url(#v-edge)" stroke-width="6" stroke-opacity=".16" stroke-linejoin="round"/><polyline points="-180,0 0,90 180,0" fill="none" stroke="url(#v-edge)" stroke-width="1.4" stroke-linejoin="round"/><path d="M0 90L0 102" stroke="url(#v-edge)" stroke-width="1.2" stroke-opacity=".7"/><path d="M-180 0L-180 12" stroke="rgba(255,196,160,.3)" stroke-width="1"/><path d="M180 0L180 12" stroke="rgba(255,90,31,.4)" stroke-width="1"/><ellipse rx="34" ry="17" fill="url(#v-glow)"/><ellipse rx="15" ry="7.5" fill="none" stroke="#ff8a3d" stroke-width="1.2"/><ellipse rx="4.6" ry="2.3" fill="#ffc581"/></g>
+  </defs>
+</svg><!-- /stack:defs -->
+            <div class="v-beam"><i class="v-pulse"></i><i class="v-pulse"></i><i class="v-pulse"></i></div>
+            <div class="v-layer v-layer--1" data-depth="1.2">
               <div class="v-bob">
-                <div class="v-phone__body"><img src="/assets/img/sagazo/screen-seller.webp" alt="" width="780" height="1688" /></div>
+                <!-- stack:1 --><svg viewBox="-200 -150 400 270" aria-hidden="true" focusable="false"><use href="#v-slab"/><polygon points="-16,-70 106,-9 106,-75 -16,-136" fill="#0c0f18" fill-opacity=".94" stroke="rgba(255,176,128,.6)" stroke-width="1.1" stroke-linejoin="round"/><path d="M-16 -125L106 -64" stroke="rgba(255,176,128,.45)" stroke-width="1"/><circle cx="-9" cy="-127" r="1.5" fill="rgba(243,238,230,.45)"/><circle cx="-3" cy="-124" r="1.5" fill="rgba(243,238,230,.45)"/><circle cx="3" cy="-121" r="1.5" fill="rgba(243,238,230,.45)"/><path d="M-6 -108L46 -82" stroke="rgba(243,238,230,.42)" stroke-width="2.2" stroke-linecap="round"/><path d="M-6 -100L62 -66" stroke="rgba(243,238,230,.26)" stroke-width="2.2" stroke-linecap="round"/><path d="M-6 -92L36 -71" stroke="rgba(243,238,230,.26)" stroke-width="2.2" stroke-linecap="round"/><polygon points="-6,-73 24,-58 24,-66 -6,-81" fill="url(#v-lit)"/><polygon points="68,-37 97,-22.5 97,-59.5 68,-74" fill="rgba(255,138,61,.08)" stroke="rgba(255,176,128,.4)" stroke-width="1"/><polygon points="44,34 70,21 70,-33 44,-20" fill="#0c0f18" fill-opacity=".96" stroke="rgba(255,176,128,.7)" stroke-width="1.1" stroke-linejoin="round"/><path d="M53 -19.5L61 -23.5" stroke="rgba(243,238,230,.5)" stroke-width="1.6" stroke-linecap="round"/><path d="M49 -7.5L64 -15" stroke="rgba(243,238,230,.42)" stroke-width="2.2" stroke-linecap="round"/><path d="M49 -0.5L61 -6.5" stroke="rgba(243,238,230,.26)" stroke-width="2" stroke-linecap="round"/><path d="M49 6.5L63 -0.5" stroke="rgba(243,238,230,.26)" stroke-width="2" stroke-linecap="round"/><polygon points="49,25.5 65,17.5 65,11.5 49,19.5" fill="url(#v-lit)"/></svg><!-- /stack:1 -->
+                <span class="v-tag">Portals and apps</span>
               </div>
             </div>
-            <div class="v-phone v-phone--b" data-depth="1">
+            <div class="v-layer v-layer--2" data-depth="0.8">
               <div class="v-bob">
-                <div class="v-phone__body"><img src="/assets/img/stoppy/screens/daily.webp" alt="" width="600" height="1301" /></div>
+                <!-- stack:2 --><svg viewBox="-200 -150 400 270" aria-hidden="true" focusable="false"><use href="#v-slab"/><circle cx="80" cy="-26" r="2" fill="#ff8a3d"/><path d="M88 -22.5L136 1.5" stroke="rgba(243,238,230,.3)" stroke-width="2" stroke-linecap="round"/><circle cx="66" cy="-19" r="2" fill="rgba(243,238,230,.4)"/><path d="M74 -15.5L110 2.5" stroke="rgba(243,238,230,.3)" stroke-width="2" stroke-linecap="round"/><circle cx="52" cy="-12" r="2" fill="rgba(243,238,230,.4)"/><path d="M60 -8.5L108 15.5" stroke="rgba(243,238,230,.3)" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="-5" r="2" fill="rgba(243,238,230,.4)"/><path d="M46 -1.5L94 22.5" stroke="rgba(243,238,230,.3)" stroke-width="2" stroke-linecap="round"/><polygon points="-152,-6 -128,6 -128,-1 -152,-13" fill="#0d1018" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-104,-6 -128,6 -128,-1 -104,-13" fill="#151926" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-128,-25 -104,-13 -128,-1 -152,-13" fill="#1b2030" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><path d="M-113 -2L-100 4.5" stroke="rgba(255,138,61,.75)" stroke-width="1.3" stroke-linecap="round"/><polyline points="-103,-1 -100,4.5 -111,3" fill="none" stroke="rgba(255,138,61,.75)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="-110,15 -86,27 -86,20 -110,8" fill="#0d1018" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-62,15 -86,27 -86,20 -62,8" fill="#151926" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-86,-4 -62,8 -86,20 -110,8" fill="#1b2030" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><path d="M-71 19L-58 25.5" stroke="rgba(255,138,61,.75)" stroke-width="1.3" stroke-linecap="round"/><polyline points="-61,20 -58,25.5 -69,24" fill="none" stroke="rgba(255,138,61,.75)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="-68,36 -44,48 -44,41 -68,29" fill="#0d1018" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-20,36 -44,48 -44,41 -20,29" fill="#151926" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-44,17 -20,29 -44,41 -68,29" fill="url(#v-lit)" stroke="#ffc581" stroke-width="1" stroke-linejoin="round"/><polyline points="-50,27 -50,31 -33,29.5" fill="none" stroke="#160904" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><!-- /stack:2 -->
+                <span class="v-tag">Workflows and approvals</span>
               </div>
             </div>
-            <div class="v-tag v-tag--a" data-depth="0.8"><div class="v-bob">Websites and web apps</div></div>
-            <div class="v-tag v-tag--b" data-depth="1.2"><div class="v-bob">iPhone, iPad and Android</div></div>
+            <div class="v-layer v-layer--3" data-depth="0.45">
+              <div class="v-bob">
+                <!-- stack:3 --><svg viewBox="-200 -150 400 270" aria-hidden="true" focusable="false"><use href="#v-slab"/><path d="M12.8 -6.9L51.2 -26.1" stroke="rgba(255,138,61,.75)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M12.8 5.9L51.2 25.1" stroke="rgba(255,138,61,.75)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M-12.8 -6.9L-51.2 -26.1" stroke="rgba(255,138,61,.75)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M-12.8 5.9L-51.2 25.1" stroke="rgba(255,138,61,.75)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="3 5"/><polygon points="44,-32 64,-22 64,-31 44,-41" fill="#0d1018" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="84,-32 64,-22 64,-31 84,-41" fill="#151926" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="64,-51 84,-41 64,-31 44,-41" fill="#1b2030" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="44,32 64,42 64,33 44,23" fill="#0d1018" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="84,32 64,42 64,33 84,23" fill="#151926" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="64,13 84,23 64,33 44,23" fill="url(#v-lit)" stroke="#ffc581" stroke-width="1" stroke-linejoin="round"/><polygon points="-84,-32 -64,-22 -64,-31 -84,-41" fill="#0d1018" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-44,-32 -64,-22 -64,-31 -44,-41" fill="#151926" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-64,-51 -44,-41 -64,-31 -84,-41" fill="#1b2030" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-84,32 -64,42 -64,33 -84,23" fill="#0d1018" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-44,32 -64,42 -64,33 -44,23" fill="#151926" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="-64,13 -44,23 -64,33 -84,23" fill="url(#v-lit)" stroke="#ffc581" stroke-width="1" stroke-linejoin="round"/></svg><!-- /stack:3 -->
+                <span class="v-tag">Integrations</span>
+              </div>
+            </div>
+            <div class="v-layer v-layer--4" data-depth="0.15">
+              <div class="v-bob">
+                <!-- stack:4 --><svg viewBox="-200 -150 400 270" aria-hidden="true" focusable="false"><use href="#v-slab"/><polygon points="70,-5 112,16 112,2 70,-19" fill="#0d1018" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="136,4 112,16 112,2 136,-10" fill="#151926" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="94,-31 136,-10 112,2 70,-19" fill="#1b2030" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="70,-21 112,0 112,-14 70,-35" fill="#0d1018" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="136,-12 112,0 112,-14 136,-26" fill="#151926" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><polygon points="94,-47 136,-26 112,-14 70,-35" fill="#1b2030" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><path d="M80 -7L104 5" stroke="rgba(243,238,230,.35)" stroke-width="1.6" stroke-linecap="round"/><path d="M80 -23L104 -11" stroke="rgba(243,238,230,.35)" stroke-width="1.6" stroke-linecap="round"/><circle cx="119" cy="5.5" r="1.8" fill="#ff8a3d"/><circle cx="119" cy="-10.5" r="1.8" fill="#ffc581"/><path d="M-127.6 -10V-34A15.6 7.8 0 0 1 -96.4 -34V-10A15.6 7.8 0 0 1 -127.6 -10Z" fill="#10131d" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><path d="M-127.6 -18A15.6 7.8 0 0 0 -96.4 -18" fill="none" stroke="rgba(255,176,128,.35)" stroke-width="1"/><path d="M-127.6 -26A15.6 7.8 0 0 0 -96.4 -26" fill="none" stroke="rgba(255,176,128,.35)" stroke-width="1"/><ellipse cx="-112" cy="-34" rx="15.6" ry="7.8" fill="#1d2232" stroke="rgba(255,176,128,.55)" stroke-width="1"/><path d="M-111.6 10V-14A15.6 7.8 0 0 1 -80.4 -14V10A15.6 7.8 0 0 1 -111.6 10Z" fill="#10131d" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><path d="M-111.6 2A15.6 7.8 0 0 0 -80.4 2" fill="none" stroke="rgba(255,176,128,.35)" stroke-width="1"/><path d="M-111.6 -6A15.6 7.8 0 0 0 -80.4 -6" fill="none" stroke="rgba(255,176,128,.35)" stroke-width="1"/><ellipse cx="-96" cy="-14" rx="15.6" ry="7.8" fill="url(#v-lit)" stroke="#ffc581" stroke-width="1"/><path d="M-91.6 30V6A15.6 7.8 0 0 1 -60.4 6V30A15.6 7.8 0 0 1 -91.6 30Z" fill="#10131d" stroke="rgba(255,176,128,.5)" stroke-width="1" stroke-linejoin="round"/><path d="M-91.6 22A15.6 7.8 0 0 0 -60.4 22" fill="none" stroke="rgba(255,176,128,.35)" stroke-width="1"/><path d="M-91.6 14A15.6 7.8 0 0 0 -60.4 14" fill="none" stroke="rgba(255,176,128,.35)" stroke-width="1"/><ellipse cx="-76" cy="6" rx="15.6" ry="7.8" fill="#1d2232" stroke="rgba(255,176,128,.55)" stroke-width="1"/></svg><!-- /stack:4 -->
+                <span class="v-tag">Data and hosting</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="v-what" id="what-we-build" aria-labelledby="what-title">
+      <section class="v-sec" id="what-we-build" aria-labelledby="what-title">
         <div class="wrap">
-          <div class="v-what__head">
+          <div class="v-head">
             <h2 id="what-title" data-split>What we build</h2>
-            <p data-reveal>Each kind of work comes with the products we built and the tools we used.</p>
+            <p data-reveal>We design each system around one client's processes and rules. A project can include any of the work below.</p>
           </div>
-
-          <article class="v-row" id="apps" aria-labelledby="apps-title">
-            <div class="v-row__copy">
-              <p class="v-row__num" data-reveal aria-hidden="true">01</p>
-              <h3 id="apps-title" data-split>Apps for iPhone, iPad and Android</h3>
-              <p class="v-row__lede" data-reveal>
-                We build native iPhone apps in Swift, and apps that run on iPhone and Android from the same code with React Native
-                or Capacitor. We also take each app through the App Store's and Google Play's review.
-              </p>
-              <ul class="v-proof" data-reveal>
-                <li>
-                  <a href="/stoppy">Stoppy</a>, our 3D puzzle game, is on the App Store and Google Play.
-                </li>
-                <li>
-                  <a href="/anatomy">Anatomy of the Human Body</a> is a native iPhone app with a whole human body in 3D. It's
-                  coming soon to the App Store.
-                </li>
-              </ul>
-              <p class="v-tools__label" data-reveal aria-hidden="true">Tools</p>
-              <ul class="v-tools" data-reveal aria-label="Tools for apps">
-                <li>Swift</li>
-                <li>SwiftUI</li>
-                <li>RealityKit</li>
-                <li>React Native</li>
-                <li>Capacitor</li>
-              </ul>
-            </div>
-            <div class="v-row__media">
-              <div class="v-media m-apps" data-media aria-hidden="true">
-                <div class="v-grid"></div>
-                <div class="v-phone v-phone--a" data-depth="0.5">
-                  <div class="v-bob">
-                    <div class="v-phone__body"><img src="/assets/img/anatomy/screen-explore.webp" alt="" width="780" height="1696" loading="lazy" /></div>
-                  </div>
-                </div>
-                <div class="v-phone v-phone--b" data-depth="0.9">
-                  <div class="v-bob">
-                    <div class="v-phone__body"><img src="/assets/img/stoppy/screens/challenge.webp" alt="" width="600" height="1301" loading="lazy" /></div>
-                  </div>
-                </div>
-                <div class="v-tag v-tag--b" data-depth="1.2"><div class="v-bob">iPhone, iPad and Android</div></div>
+          <ul class="v-caps">
+            <li class="v-cap" id="portals" data-reveal>
+              <div class="v-cap__top">
+                <span class="v-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="16" rx="2.6" /><path d="M2.8 8.8h18.4M6.3 6.4h.01M8.8 6.4h.01M7 12.6h10M7 16h6" /></svg>
+                </span>
+                <span class="v-num" aria-hidden="true">01</span>
               </div>
-            </div>
-          </article>
-
-          <article class="v-row" id="web" aria-labelledby="web-title">
-            <div class="v-row__copy">
-              <p class="v-row__num" data-reveal aria-hidden="true">02</p>
-              <h3 id="web-title" data-split>Websites and web apps</h3>
-              <p class="v-row__lede" data-reveal>
-                We build company websites, and web apps with sign-in, feeds, shops and chat.
+              <h3>Citizen and customer portals</h3>
+              <p>
+                Websites where people apply for a service, upload documents, pay fees and track their request until it's done.
+                They work on phones and computers, in English and Indian languages.
               </p>
-              <ul class="v-proof" data-reveal>
-                <li>
-                  <a href="/sagazo">Sagazo</a> is a social commerce app where India shares and shops, with a feed, shops from
-                  verified sellers and Circles with group chat.
-                </li>
-                <li>
-                  <a href="https://anatomyofthehumanbody.com">anatomyofthehumanbody.com</a> is a free anatomy reference. Its
-                  pages explain the parts of the body in plain words, each with a 3D view and the sources for its facts.
-                </li>
-              </ul>
-              <p class="v-tools__label" data-reveal aria-hidden="true">Tools</p>
-              <ul class="v-tools" data-reveal aria-label="Tools for websites and web apps">
-                <li>Elixir</li>
-                <li>Phoenix</li>
-                <li>PostgreSQL</li>
-                <li>GraphQL</li>
-                <li>Astro</li>
-                <li>TypeScript</li>
-              </ul>
-            </div>
-            <div class="v-row__media">
-              <div class="v-media m-web" data-media aria-hidden="true">
-                <div class="v-grid"></div>
-                <div class="v-browser" data-depth="0.4">
-                  <div class="v-browser__bar"><i></i><i></i><i></i><span>sagazo.com/become-a-seller</span></div>
-                  <img src="/assets/img/services/sagazo-web.webp" alt="" width="1280" height="780" loading="lazy" />
-                </div>
+            </li>
+            <li class="v-cap" id="workflow" data-reveal data-delay="0.06">
+              <div class="v-cap__top">
+                <span class="v-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="9.3" width="5.4" height="5.4" rx="1.4" /><rect x="15.8" y="3.6" width="5.4" height="5.4" rx="1.4" /><rect x="15.8" y="15" width="5.4" height="5.4" rx="1.4" /><path d="M8.2 12h3.3M11.5 6.3v11.4M11.5 6.3h4.3M11.5 17.7h4.3" /></svg>
+                </span>
+                <span class="v-num" aria-hidden="true">02</span>
               </div>
-            </div>
-          </article>
-
-
-          <article class="v-row" id="games" aria-labelledby="games-title">
-            <div class="v-row__copy">
-              <p class="v-row__num" data-reveal aria-hidden="true">03</p>
-              <h3 id="games-title" data-split>Games</h3>
-              <p class="v-row__lede" data-reveal>
-                We design games and write their code.
+              <h3>Workflow and approval systems</h3>
+              <p>
+                Software that replaces paper files and spreadsheets. Each case moves from desk to desk for checks and approval,
+                with a deadline at each step. The system records who did what and when.
               </p>
-              <ul class="v-proof" data-reveal>
-                <li>
-                  <a href="/stoppy">Stoppy</a> has 50 levels in five worlds, a new puzzle every day, challenges against the
-                  clock and 25 awards to win.
-                </li>
-                <li>
-                  <a href="/zombie-highrise">Zombie Highrise</a>, our next game, is coming soon to the App Store and Google Play.
-                  You fight your way up a dark 100-floor tower full of zombies to the helicopter on the roof.
-                </li>
-              </ul>
-              <p class="v-tools__label" data-reveal aria-hidden="true">Tools</p>
-              <ul class="v-tools" data-reveal aria-label="Tools for games">
-                <li>TypeScript</li>
-                <li>Three.js</li>
-                <li>Capacitor</li>
-                <li>Godot</li>
-              </ul>
-            </div>
-            <div class="v-row__media">
-              <div class="v-media m-games" data-media aria-hidden="true">
-                <div class="v-phone v-phone--zh" data-depth="0.9">
-                  <div class="v-bob">
-                    <div class="v-phone__body"><img src="/assets/img/services/zombie-highrise.webp" alt="" width="780" height="1688" loading="lazy" /></div>
-                  </div>
-                </div>
-                <div class="v-sky" data-depth="0.3">
-                  <div class="v-world v-world--2"><div class="v-bob"><img src="/assets/img/stoppy/worlds/3-480.webp" alt="" width="480" height="430" loading="lazy" /></div></div>
-                  <div class="v-world v-world--1"><div class="v-bob"><img src="/assets/img/stoppy/worlds/1-480.webp" alt="" width="480" height="387" loading="lazy" /></div></div>
-                  <div class="v-world v-world--prickle"><div class="v-bob"><img src="/assets/img/stoppy/prickle.webp" alt="" width="360" height="360" loading="lazy" /></div></div>
-                  <div class="v-world v-world--stoppy"><div class="v-bob"><img src="/assets/img/stoppy/stoppy.svg" alt="" width="1024" height="1024" loading="lazy" /></div></div>
-                </div>
-                <div class="v-tag v-tag--b" data-depth="1.2"><div class="v-bob">50 levels in five worlds</div></div>
+            </li>
+            <li class="v-cap" id="mobile" data-reveal data-delay="0.12">
+              <div class="v-cap__top">
+                <span class="v-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" /><path d="M10.8 18.4h2.4" /></svg>
+                </span>
+                <span class="v-num" aria-hidden="true">03</span>
               </div>
-            </div>
-          </article>
+              <h3>Mobile apps</h3>
+              <p>
+                Apps for iPhone, iPad and Android, for the public or for staff in the field. Field apps can work without a
+                network: staff take photos with their location, and the app sends them once the phone is back online.
+              </p>
+            </li>
+            <li class="v-cap" id="integration" data-reveal>
+              <div class="v-cap__top">
+                <span class="v-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="6" r="2.6" /><circle cx="18" cy="18" r="2.6" /><path d="M8.4 10.8l7.2-3.6M8.4 13.2l7.2 3.6" /></svg>
+                </span>
+                <span class="v-num" aria-hidden="true">04</span>
+              </div>
+              <h3>Integration with existing systems</h3>
+              <p>
+                New software has to work with what you already run. We connect it to your databases, payment gateways, SMS and
+                email services and other software through APIs, the interfaces that let two systems exchange data.
+              </p>
+            </li>
+            <li class="v-cap" id="data" data-reveal data-delay="0.06">
+              <div class="v-cap__top">
+                <span class="v-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.6" rx="7.4" ry="2.8" /><path d="M4.6 5.6v12.8c0 1.55 3.3 2.8 7.4 2.8s7.4-1.25 7.4-2.8V5.6M4.6 12c0 1.55 3.3 2.8 7.4 2.8s7.4-1.25 7.4-2.8" /></svg>
+                </span>
+                <span class="v-num" aria-hidden="true">05</span>
+              </div>
+              <h3>Data migration and reporting</h3>
+              <p>
+                We move records from old software and spreadsheets into the new system and check them on the way. Dashboards and
+                reports then show the figures managers ask for, such as pending applications by district.
+              </p>
+            </li>
+            <li class="v-cap" id="hosting" data-reveal data-delay="0.12">
+              <div class="v-cap__top">
+                <span class="v-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="2" /><rect x="3" y="13.5" width="18" height="7" rx="2" /><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6" /></svg>
+                </span>
+                <span class="v-num" aria-hidden="true">06</span>
+              </div>
+              <h3>Hosting and maintenance</h3>
+              <p>
+                We set up the servers on your premises or on a cloud you choose. Once the software is live, we watch it for
+                errors and downtime and apply security updates. Backups run on a schedule we agree with you.
+              </p>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section class="v-how" id="how-we-work" aria-labelledby="how-title">
+      <section class="v-sec" id="process" aria-labelledby="process-title">
         <div class="wrap">
-          <h2 id="how-title" data-split>How a project works</h2>
-          <div class="v-timeline" data-timeline>
-            <span class="v-timeline__rail" aria-hidden="true"></span>
-            <span class="v-timeline__fill" aria-hidden="true"></span>
+          <div class="v-head">
+            <h2 id="process-title" data-split>How a project runs</h2>
+            <p data-reveal>Each stage ends with something your team can review and sign off.</p>
+          </div>
+          <div class="v-flow" data-timeline>
+            <span class="v-flow__rail" aria-hidden="true"></span>
+            <span class="v-flow__fill" aria-hidden="true"></span>
             <ol class="v-steps">
               <li class="v-step" data-reveal>
-                <span class="v-step__num" aria-hidden="true">01</span>
-                <h3>You tell us what you need</h3>
-                <p>Write to us about the problem, who it's for and when you need it.</p>
-              </li>
-              <li class="v-step" data-reveal data-delay="0.08">
-                <span class="v-step__num" aria-hidden="true">02</span>
-                <h3>We send a plan and a price</h3>
+                <div>
+                  <span class="v-num" aria-hidden="true">01</span>
+                  <h3>Proposal</h3>
+                </div>
                 <p>
-                  We reply with our questions, then a written plan: what we'll build, in what order, how long it will take and
-                  what it will cost.
+                  Send us your requirements or the tender documents. We reply with our questions, then a written proposal with
+                  the scope, the stages, the schedule and the cost.
                 </p>
               </li>
-              <li class="v-step" data-reveal data-delay="0.16">
-                <span class="v-step__num" aria-hidden="true">03</span>
-                <h3>You see it as we build it</h3>
-                <p>We design the screens first. Then you try working versions as we build, so you can change course early.</p>
-              </li>
-              <li class="v-step" data-reveal data-delay="0.24">
-                <span class="v-step__num" aria-hidden="true">04</span>
-                <h3>We launch it</h3>
+              <li class="v-step" data-reveal>
+                <div>
+                  <span class="v-num" aria-hidden="true">02</span>
+                  <h3>Requirements</h3>
+                </div>
                 <p>
-                  We publish it on the web, the App Store or Google Play. After the launch, we can keep fixing and improving it,
-                  or hand it over to your team.
+                  Once the work is agreed, we study the current process with the people who do it and write down each
+                  requirement. Your team signs off this document before the build starts.
+                </p>
+              </li>
+              <li class="v-step" data-reveal>
+                <div>
+                  <span class="v-num" aria-hidden="true">03</span>
+                  <h3>Design and build</h3>
+                </div>
+                <p>
+                  We design the screens first, then build in stages. After each stage, your team uses a working version and
+                  tells us what to change.
+                </p>
+              </li>
+              <li class="v-step" data-reveal>
+                <div>
+                  <span class="v-num" aria-hidden="true">04</span>
+                  <h3>Testing and acceptance</h3>
+                </div>
+                <p>
+                  We test each feature as we build it, then test the whole system for security and for the number of users you
+                  expect. Your team checks it against the signed-off requirements before it goes live.
+                </p>
+              </li>
+              <li class="v-step" data-reveal>
+                <div>
+                  <span class="v-num" aria-hidden="true">05</span>
+                  <h3>Launch and handover</h3>
+                </div>
+                <p>
+                  We install the software where you choose and move your existing records into it. Then we train your staff.
+                  You receive the source code, the design and test documents, manuals for users and administrators, and access
+                  to every system.
+                </p>
+              </li>
+              <li class="v-step" data-reveal>
+                <div>
+                  <span class="v-num" aria-hidden="true">06</span>
+                  <h3>Support</h3>
+                </div>
+                <p>
+                  After launch, we keep fixing and improving the software under an annual maintenance contract, or hand it over
+                  to your own team.
                 </p>
               </li>
             </ol>
@@ -1154,19 +1156,107 @@
         </div>
       </section>
 
+      <section class="v-sec" id="standards" aria-labelledby="standards-title">
+        <div class="wrap">
+          <div class="v-head">
+            <h2 id="standards-title" data-split>Standards we follow</h2>
+            <p data-reveal>We build to these standards on every project. A tender or contract can add its own.</p>
+          </div>
+          <ul class="v-std">
+            <li data-reveal>
+              <p class="v-chips"><span>WCAG 2.1 AA</span><span>GIGW 3.0</span></p>
+              <h3>Accessibility</h3>
+              <p>
+                We build to the Web Content Accessibility Guidelines (WCAG 2.1) at level AA, so people who rely on a screen
+                reader or a keyboard can use the software. Government work also follows GIGW 3.0, the Guidelines for Indian
+                Government Websites and Apps.
+              </p>
+            </li>
+            <li data-reveal data-delay="0.08">
+              <p class="v-chips"><span>OWASP Top 10</span><span>Security audit</span></p>
+              <h3>Security</h3>
+              <p>
+                We build against the OWASP Top 10, a public list of the most serious security risks in web software. As GIGW 3.0
+                asks, a government site has a security audit before it goes live. The auditor can be one empanelled by CERT-In,
+                the Indian Computer Emergency Response Team, and we fix what the audit finds.
+              </p>
+            </li>
+            <li data-reveal>
+              <p class="v-chips"><span>DPDP Act, 2023</span></p>
+              <h3>Personal data</h3>
+              <p>
+                We build in what the Digital Personal Data Protection Act, 2023 asks of you. The software collects only the
+                data each purpose needs, with notice and consent, and lets people see, correct and erase it.
+              </p>
+            </li>
+            <li data-reveal data-delay="0.08">
+              <p class="v-chips"><span>Data in India</span></p>
+              <h3>Hosting in India</h3>
+              <p>
+                The software runs where your rules allow: on your own servers, or in the Indian data centres of a cloud provider
+                empanelled by MeitY, the Ministry of Electronics and Information Technology. Government projects can also use
+                the National Informatics Centre's cloud.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="v-sec" aria-label="Tools and company details">
+        <div class="wrap v-ref">
+          <div id="tools">
+            <h2 data-split>Tools we build with</h2>
+            <dl class="v-dl" data-reveal>
+              <div>
+                <dt>Web</dt>
+                <dd>Elixir and Phoenix, TypeScript and Astro</dd>
+              </div>
+              <div>
+                <dt>Mobile</dt>
+                <dd>Swift and SwiftUI for iPhone and iPad, Kotlin and Jetpack Compose for Android, and React Native for both</dd>
+              </div>
+              <div>
+                <dt>Data</dt>
+                <dd>PostgreSQL, with PostGIS for maps and locations, and GraphQL APIs</dd>
+              </div>
+              <div>
+                <dt>Servers</dt>
+                <dd>Linux and Docker</dd>
+              </div>
+            </dl>
+          </div>
+          <div id="company">
+            <h2 data-split>Company details</h2>
+            <p class="v-ref__intro" data-reveal>Use these details in tender documents and vendor registration forms.</p>
+            <dl class="v-dl" data-reveal>
+              <div>
+                <dt>Registered name</dt>
+                <dd>Proper Eleven Technologies Private Limited</dd>
+              </div>
+              <div>
+                <dt>Corporate identity number (CIN)</dt>
+                <dd>U68200AP2023PTC112749</dd>
+              </div>
+              <div>
+                <dt>Registered in</dt>
+                <dd>Andhra Pradesh, India</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:contact@propereleven.com">contact@propereleven.com</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
       <section class="v-cta" id="start" aria-labelledby="start-title">
         <div class="wrap">
-          <h2 id="start-title" data-split>Tell us about your project</h2>
-          <a class="v-mail" href="mailto:contact@propereleven.com?subject=A%20project" data-reveal>contact@propereleven.com</a>
-          <p class="v-cta__text" data-reveal>A short email is enough to start. We'll reply with our questions.</p>
-          <p class="v-note" data-reveal>
-            The 3D body is our own. We built it from
-            <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © The Database Center for Life
-            Science, and the heart, brain, kidneys, eyes and spinal cord of the
-            <a href="https://humanatlas.io/3d-reference-library">HuBMAP CCF 3D Reference Object Library</a> (Browne, Schlehlein,
-            Herr, Quardokus, Bueckle and Börner, 2024), both licensed under
-            <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. We fitted the parts
-            together, simplified their surfaces and coloured each tissue.
+          <h2 id="start-title" data-split>Discuss a project</h2>
+          <a class="v-mail" href="mailto:contact@propereleven.com?subject=Project%20enquiry" data-reveal>contact@propereleven.com</a>
+          <p class="v-cta__text" data-reveal>
+            Send a short description of the work, or the documents for a tender or a request for proposal. We'll reply with our
+            questions.
           </p>
         </div>
       </section>

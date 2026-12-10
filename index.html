@@ -966,7 +966,8 @@
         }
       }
 
-      /* ---------- Services: the heading, and a ruled list of what we build on a faint ember grid ---------- */
+      /* ---------- Services: the heading, and a ruled list of what we build for enterprises and government, each row a
+         link to its part of /services, on a faint ember grid ---------- */
       .services {
         position: relative;
         isolation: isolate;
@@ -996,7 +997,7 @@
       }
 
       .services h2 {
-        font-size: clamp(2.6rem, 1.3rem + 3.6vw, 5rem);
+        font-size: clamp(2.4rem, 1.2rem + 3vw, 4.4rem);
         line-height: 0.98;
         letter-spacing: -0.012em;
       }
@@ -1554,37 +1555,46 @@
       <section class="services" id="services" aria-labelledby="services-title">
         <div class="wrap services__grid">
           <div class="services__intro">
-            <h2 id="services-title" data-split>What we build for other companies</h2>
-            <p data-reveal>We take on the same kinds of work we do for our own products.</p>
+            <h2 id="services-title" data-split>Software for enterprises and government</h2>
+            <p data-reveal>We build custom software around the way your organisation works.</p>
             <div class="actions" data-reveal data-delay="0.1">
               <a class="btn btn--light" href="/services" data-magnetic>See our services</a>
             </div>
           </div>
           <ul class="services__list" aria-label="What we build">
             <li data-reveal>
-              <a href="/services#apps">
+              <a href="/services#portals">
                 <span class="services__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" /><path d="M10.8 18.4h2.4" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="16" rx="2.6" /><path d="M2.8 8.8h18.4M6.3 6.4h.01M8.8 6.4h.01M7 12.6h10M7 16h6" /></svg>
                 </span>
-                <span class="services__name">Apps for phones and tablets</span>
+                <span class="services__name">Citizen and customer portals</span>
                 <span class="services__go" aria-hidden="true">→</span>
               </a>
             </li>
             <li data-reveal data-delay="0.06">
-              <a href="/services#web">
+              <a href="/services#workflow">
                 <span class="services__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4" width="18.4" height="16" rx="2.6" /><path d="M2.8 8.8h18.4M6.3 6.4h.01M8.8 6.4h.01" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="9.3" width="5.4" height="5.4" rx="1.4" /><rect x="15.8" y="3.6" width="5.4" height="5.4" rx="1.4" /><rect x="15.8" y="15" width="5.4" height="5.4" rx="1.4" /><path d="M8.2 12h3.3M11.5 6.3v11.4M11.5 6.3h4.3M11.5 17.7h4.3" /></svg>
                 </span>
-                <span class="services__name">Websites and web apps</span>
+                <span class="services__name">Workflow and approval systems</span>
                 <span class="services__go" aria-hidden="true">→</span>
               </a>
             </li>
             <li data-reveal data-delay="0.12">
-              <a href="/services#games">
+              <a href="/services#mobile">
                 <span class="services__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 7.5h8.8a4.6 4.6 0 0 1 4.5 5.6l-.8 3.5a2.4 2.4 0 0 1-4.1 1.1l-2.2-2.2h-3.6L8 17.7a2.4 2.4 0 0 1-4.1-1.1l-.8-3.5a4.6 4.6 0 0 1 4.5-5.6Z" /><path d="M8.2 10.6v3.2M6.6 12.2h3.2M15.6 11.6h.01M17.4 13.4h.01" /></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" /><path d="M10.8 18.4h2.4" /></svg>
                 </span>
-                <span class="services__name">Games</span>
+                <span class="services__name">Mobile apps</span>
+                <span class="services__go" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li data-reveal data-delay="0.18">
+              <a href="/services#integration">
+                <span class="services__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="6" r="2.6" /><circle cx="18" cy="18" r="2.6" /><path d="M8.4 10.8l7.2-3.6M8.4 13.2l7.2 3.6" /></svg>
+                </span>
+                <span class="services__name">Systems integration</span>
                 <span class="services__go" aria-hidden="true">→</span>
               </a>
             </li>
@@ -1596,7 +1606,7 @@
         <h2 id="contact-title" data-split>Get in touch</h2>
         <a class="contact__mail" href="mailto:contact@propereleven.com" data-reveal>contact@propereleven.com</a>
         <p data-reveal>
-          Write to us about a project for your company, or read about <a href="/services">our software services</a> first.
+          Write to us about a project for your organisation, or read about <a href="/services">our software services</a> first.
           For help with one of our games, write to <a href="mailto:support@propereleven.com">support@propereleven.com</a>. For
           Sagazo, visit <a href="https://sagazo.com">sagazo.com</a>, and for Anatomy of the Human Body,
           <a href="https://anatomyofthehumanbody.com">anatomyofthehumanbody.com</a>.

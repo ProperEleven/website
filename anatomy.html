@@ -729,6 +729,18 @@
         margin-top: 28px;
       }
 
+      .a-embed {
+        margin: clamp(48px, 6vw, 72px) 0 0;
+      }
+
+      .a-embed iframe {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 16px;
+      }
+
       .a-parts {
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -983,6 +995,10 @@
         .a-works {
           grid-template-columns: minmax(0, 1fr);
         }
+
+        .a-embed iframe {
+          aspect-ratio: 4 / 3;
+        }
       }
 
       @media (max-width: 600px) {
@@ -1229,15 +1245,20 @@
             <h2 id="web-title" data-split>Free on the web, part by part</h2>
             <div>
               <p data-reveal>
-                Every part page on anatomyofthehumanbody.com is free to read, in full. Over 200 parts are there so far, from
-                the shoulder to the hand, the hip to the toes and across the chest, each with a 3D view and the sources behind
-                it.
+                Every part page on anatomyofthehumanbody.com is free to read, in full. There are over 500 now, from the head to
+                the toes, each with its sources and nearly all with a 3D view. Try one below: turn the heart and tap any part to
+                see its name.
               </p>
               <div class="actions" data-reveal>
                 <a class="a-btn a-btn--teal" href="https://anatomyofthehumanbody.com" data-magnetic>Visit anatomyofthehumanbody.com <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </div>
+          <!-- The heart's 3D model from the website, as other sites embed it (anatomyofthehumanbody.com/embed/models/heart/;
+               that project's docs/site-plan.md, "Embedding", 11 December 2026). It shows a picture until it's tapped. -->
+          <figure class="a-embed" data-reveal>
+            <iframe src="https://anatomyofthehumanbody.com/embed/models/heart/" title="Heart 3D model" allow="fullscreen" loading="lazy"></iframe>
+          </figure>
           <ul class="a-parts">
             <li data-reveal>
               <a href="https://anatomyofthehumanbody.com/chest/heart/heart-chambers/"><span class="a-parts__plate"><img src="/assets/img/anatomy/part-heart-chambers.webp" alt="The four chambers of the heart lit up in our 3D body, seen from the front." width="480" height="600" loading="lazy" /></span><b>Chambers of the heart</b></a>

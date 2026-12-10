@@ -23,7 +23,7 @@
     <title>Custom software development | Proper Eleven Technologies</title>
     <meta
       name="description"
-      content="Proper Eleven Technologies builds custom software for enterprises and government: portals, workflow systems, mobile apps, integrations, hosting and support."
+      content="Proper Eleven Technologies builds custom software for enterprises: portals, workflow systems, mobile apps, integrations, cloud hosting and support."
     />
     <link rel="canonical" href="https://propereleven.com/services" />
     <meta name="theme-color" content="#080a12" />
@@ -31,7 +31,7 @@
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Proper Eleven Technologies" />
-    <meta property="og:title" content="Custom software for enterprises and government" />
+    <meta property="og:title" content="Custom software for enterprises" />
     <meta property="og:description" content="We build software around the way your organisation works, and keep it running after launch." />
     <meta property="og:url" content="https://propereleven.com/services" />
     <meta property="og:image" content="https://propereleven.com/assets/img/services/og.jpg" />
@@ -57,7 +57,7 @@
         "@type": "Service",
         "name": "Custom software development",
         "serviceType": "Custom software development",
-        "description": "Custom software for enterprises and government: citizen and customer portals, workflow and approval systems, mobile apps, integration with existing systems, data migration and reporting, and hosting and maintenance.",
+        "description": "Custom software for enterprises: citizen and customer portals, workflow and approval systems, mobile apps, integration with existing systems, data migration and reporting, and cloud hosting and maintenance.",
         "url": "https://propereleven.com/services",
         "provider": {
           "@type": "Organization",
@@ -74,7 +74,7 @@
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile apps" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Integration with existing systems" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data migration and reporting" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hosting and maintenance" } }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud hosting and maintenance" } }
           ]
         }
       }
@@ -90,9 +90,9 @@
       }
     </script>
     <style>
-      /* Services: night and ember, like the home page. The page is written for enterprises and government buyers, tenders
-         included (the owner, 10 December 2026), so it says what we build, how a project runs, the standards we follow and
-         the company's details, and doesn't show our own products. */
+      /* Services: night and ember, like the home page. The page is written for enterprises in any country, with government
+         tenders in mind (the owner, 10 December 2026), so it says what we build, how a project runs, the standards we
+         follow and the company's details, and doesn't show our own products. */
 
       /* ---------- Hero: the words, and a system's layers stacked apart with an ember beam through them ---------- */
       .v-hero {
@@ -545,10 +545,10 @@
         color: var(--ink-2);
       }
 
-      /* ---------- Standards we follow: tiles, two across ---------- */
+      /* ---------- Standards we follow: tiles, three across ---------- */
       .v-std {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: clamp(14px, 1.8vw, 24px);
         margin: 0;
         padding: 0;
@@ -605,6 +605,10 @@
       .v-std h3 {
         font-size: clamp(1.5rem, 1.1rem + 1vw, 2.1rem);
         line-height: 1.1;
+      }
+
+      .nowrap {
+        white-space: nowrap;
       }
 
       .v-std h3 + p {
@@ -772,6 +776,14 @@
 
       /* ---------- Smaller screens ---------- */
       @media (max-width: 1100px) {
+        .v-std {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .v-std > li:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
+        }
+
         .v-caps {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -924,7 +936,7 @@
                 <li aria-current="page">Services</li>
               </ol>
             </nav>
-            <h1 id="v-title" class="v-title">Custom software for enterprises and government</h1>
+            <h1 id="v-title" class="v-title">Custom software for enterprises</h1>
             <p class="lede v-lede">
               We build software around the way your organisation works, and keep it running after launch.
             </p>
@@ -1008,7 +1020,7 @@
               <h3>Citizen and customer portals</h3>
               <p>
                 Websites where people apply for a service, upload documents, pay fees and track their request until it's done.
-                They work on phones and computers, in English and Indian languages.
+                They work on phones and computers, in English and other languages.
               </p>
             </li>
             <li class="v-cap" id="workflow" data-reveal data-delay="0.06">
@@ -1060,7 +1072,7 @@
               <h3>Data migration and reporting</h3>
               <p>
                 We move records from old software and spreadsheets into the new system and check them on the way. Dashboards and
-                reports then show the figures managers ask for, such as pending applications by district.
+                reports then show the figures managers ask for, such as pending applications by region.
               </p>
             </li>
             <li class="v-cap" id="hosting" data-reveal data-delay="0.12">
@@ -1070,10 +1082,10 @@
                 </span>
                 <span class="v-num" aria-hidden="true">06</span>
               </div>
-              <h3>Hosting and maintenance</h3>
+              <h3>Cloud hosting and maintenance</h3>
               <p>
-                We set up the servers on your premises or on a cloud you choose. Once the software is live, we watch it for
-                errors and downtime and apply security updates. Backups run on a schedule we agree with you.
+                We set up the software on the cloud provider you choose. Once it's live, we watch it for errors and downtime
+                and apply security updates. Backups run on a schedule we agree with you.
               </p>
             </li>
           </ul>
@@ -1136,7 +1148,7 @@
                   <h3>Launch and handover</h3>
                 </div>
                 <p>
-                  We install the software where you choose and move your existing records into it. Then we train your staff.
+                  We set up the software on the cloud you choose and move your existing records into it. Then we train your staff.
                   You receive the source code, the design and test documents, manuals for users and administrators, and access
                   to every system.
                 </p>
@@ -1168,34 +1180,27 @@
               <h3>Accessibility</h3>
               <p>
                 We build to the Web Content Accessibility Guidelines (WCAG 2.1) at level AA, so people who rely on a screen
-                reader or a keyboard can use the software. Government work also follows GIGW 3.0, the Guidelines for Indian
-                Government Websites and Apps.
+                reader or a keyboard can use the software. For Indian government work, we also follow GIGW 3.0, the Guidelines
+                for Indian Government Websites and Apps.
               </p>
             </li>
             <li data-reveal data-delay="0.08">
               <p class="v-chips"><span>OWASP Top 10</span><span>Security audit</span></p>
               <h3>Security</h3>
               <p>
-                We build against the OWASP Top 10, a public list of the most serious security risks in web software. As GIGW 3.0
-                asks, a government site has a security audit before it goes live. The auditor can be one empanelled by CERT-In,
-                the Indian Computer Emergency Response Team, and we fix what the audit finds.
+                We build against the OWASP Top 10, a public list of the most serious security risks in web software. Before
+                launch, an independent auditor can test the software, and we fix what the audit finds. GIGW 3.0 asks for this
+                audit on Indian government sites, for example by an auditor empanelled by <span class="nowrap">CERT-In</span>, the Indian Computer
+                Emergency Response Team.
               </p>
             </li>
-            <li data-reveal>
-              <p class="v-chips"><span>DPDP Act, 2023</span></p>
+            <li data-reveal data-delay="0.16">
+              <p class="v-chips"><span>GDPR</span><span>DPDP Act, 2023</span></p>
               <h3>Personal data</h3>
               <p>
-                We build in what the Digital Personal Data Protection Act, 2023 asks of you. The software collects only the
-                data each purpose needs, with notice and consent, and lets people see, correct and erase it.
-              </p>
-            </li>
-            <li data-reveal data-delay="0.08">
-              <p class="v-chips"><span>Data in India</span></p>
-              <h3>Hosting in India</h3>
-              <p>
-                The software runs where your rules allow: on your own servers, or in the Indian data centres of a cloud provider
-                empanelled by MeitY, the Ministry of Electronics and Information Technology. Government projects can also use
-                the National Informatics Centre's cloud.
+                We build in what data protection law asks of you, such as the EU's General Data Protection Regulation (GDPR) or
+                India's Digital Personal Data Protection Act, 2023. The software collects only the data each purpose needs and
+                tells people what it collects and why. They can see, correct and erase their data.
               </p>
             </li>
           </ul>
@@ -1220,7 +1225,7 @@
                 <dd>PostgreSQL, with PostGIS for maps and locations, and GraphQL APIs</dd>
               </div>
               <div>
-                <dt>Servers</dt>
+                <dt>Cloud</dt>
                 <dd>Linux and Docker</dd>
               </div>
             </dl>

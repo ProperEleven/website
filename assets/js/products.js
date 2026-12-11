@@ -1,4 +1,4 @@
-/* Home page motion that only this page needs: the Sagazo and Anatomy phones and their floating cards. */
+/* Products page motion that only this page needs: the Sagazo and Anatomy phones and their floating cards. */
 (function () {
   "use strict";
   var gsap = window.gsap;

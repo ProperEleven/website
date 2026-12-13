@@ -27,7 +27,8 @@ website/
 │   ├── support.html        # /stoppy/support: the Support URL in App Store Connect
 │   └── get.html            # /stoppy/get: the one link for bios, sends each phone to its store (see below)
 ├── zombie-highrise/
-│   └── privacy.html        # /zombie-highrise/privacy: Zombie Highrise's privacy policy, the link in AdMob's consent message (see "Words on the site"). Its breadcrumb is Games / Zombie Highrise (since 4 December 2026)
+│   ├── privacy.html        # /zombie-highrise/privacy: Zombie Highrise's privacy policy, the link in AdMob's consent message (see "Words on the site"). Its breadcrumb is Games / Zombie Highrise (since 4 December 2026)
+│   └── support.html        # /zombie-highrise/support: the Support URL in App Store Connect (14 December 2026), like Stoppy's
 ├── assets/
 │   ├── css/site.css        # The design system: tokens, type, header, menu, buttons, reveals, footer, documents
 │   ├── css/scene.css       # Stoppy's layered world (games and Stoppy pages)

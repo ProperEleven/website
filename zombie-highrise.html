@@ -25,7 +25,7 @@
     <title>Zombie Highrise: a zombie shooter game in a 100-floor tower</title>
     <meta
       name="description"
-      content="Zombie Highrise is a free zombie shooter on Google Play, coming soon to the App Store. Fight your way up a dark 100-floor tower to the helicopter on the roof."
+      content="Zombie Highrise is a free zombie shooter on the App Store and Google Play. Fight your way up a dark 100-floor tower to the helicopter on the roof."
     />
     <link rel="canonical" href="https://propereleven.com/zombie-highrise" />
     <meta name="theme-color" content="#0b0922" />
@@ -36,7 +36,7 @@
     <meta property="og:title" content="Zombie Highrise: a zombie shooter game in a 100-floor tower" />
     <meta
       property="og:description"
-      content="Fight your way up a dark 100-floor tower full of zombies to the helicopter on the roof. Zombie Highrise is free on Google Play and coming soon to the App Store."
+      content="Fight your way up a dark 100-floor tower full of zombies to the helicopter on the roof. Zombie Highrise is free on the App Store and Google Play."
     />
     <meta property="og:url" content="https://propereleven.com/zombie-highrise" />
     <meta property="og:image" content="https://propereleven.com/assets/img/zombie-highrise/og.jpg" />
@@ -64,9 +64,12 @@
         "image": "https://propereleven.com/assets/img/zombie-highrise/og.jpg",
         "description": "A zombie shooter for one player: fight your way up a dark 100-floor tower to the helicopter on the roof.",
         "applicationCategory": "GameApplication",
-        "operatingSystem": "Android",
+        "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later, Android 10 or later",
         "inLanguage": "en",
-        "installUrl": "https://play.google.com/store/apps/details?id=com.propereleven.zombiehighrise",
+        "installUrl": [
+          "https://apps.apple.com/app/id6845237482",
+          "https://play.google.com/store/apps/details?id=com.propereleven.zombiehighrise"
+        ],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": {
           "@type": "Organization",
@@ -561,42 +564,9 @@
         margin-top: clamp(22px, 3.2vh, 34px);
       }
 
-      /* The hero's Google Play badge is as tall as the button beside it. */
+      /* The hero's store badges are as tall as the button beside them. */
       .zh-cta .store-badge img {
         height: 54px;
-      }
-
-      /* "Coming soon on the App Store", in words under the Google Play badge: a store's badge shows only once the
-         game is in that store. */
-      .zh-soon {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 16px;
-        color: var(--z-ink);
-        font: 600 0.84rem var(--hud);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        text-shadow: 0 2px 14px rgba(7, 6, 26, 0.85);
-      }
-
-      .zh-soon__dot {
-        position: relative;
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--z-cyan);
-        box-shadow: 0 0 12px var(--z-cyan);
-      }
-
-      .motion .zh-soon__dot {
-        animation: zh-blink 2.4s ease-in-out infinite;
-      }
-
-      @keyframes zh-blink {
-        50% {
-          opacity: 0.3;
-        }
       }
 
       .zh-btn {
@@ -1012,7 +982,7 @@
       /* Small phones: the hero's words take less room. */
       @media (max-width: 420px) {
         .zh-cta .store-badge img {
-          height: 48px;
+          height: 46px;
         }
 
         .zh-btn {
@@ -1166,12 +1136,16 @@
           <h1 id="zh-title" class="zh-title"><span class="zh-title__top">Zombie</span> <span class="zh-title__main">Highrise</span></h1>
           <p class="zh-sub">Fight your way up a dark 100-floor tower full of zombies to the helicopter on the roof.</p>
           <div class="zh-cta">
-            <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.propereleven.zombiehighrise">
-              <img src="/assets/img/badges/google-play.svg" alt="Get Zombie Highrise on Google Play" width="182" height="54" />
-            </a>
+            <div class="store-badges">
+              <a class="store-badge" href="https://apps.apple.com/app/id6845237482">
+                <img src="/assets/img/badges/app-store-black.svg" alt="Download Zombie Highrise on the App Store" width="162" height="54" />
+              </a>
+              <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.propereleven.zombiehighrise">
+                <img src="/assets/img/badges/google-play.svg" alt="Get Zombie Highrise on Google Play" width="182" height="54" />
+              </a>
+            </div>
             <a class="zh-btn" href="#about">About the game<span class="zh-btn__arrow" aria-hidden="true"></span></a>
           </div>
-          <p class="zh-soon"><span class="zh-soon__dot" aria-hidden="true"></span>Coming soon on the App Store</p>
         </div>
       </section>
 
@@ -1247,7 +1221,7 @@
             </div>
             <div>
               <dt>Ads</dt>
-              <dd>None during a level, and none until you've cleared floor 5.</dd>
+              <dd>None during a level, and none until you've cleared floor 5. In the App Store version, a one-time Remove Ads purchase turns them off for good.</dd>
             </div>
             <div>
               <dt>Internet</dt>
@@ -1266,6 +1240,10 @@
               <dd>Made for players aged 13 and over.</dd>
             </div>
             <div>
+              <dt>Needs</dt>
+              <dd>iOS 17, iPadOS 17 or Android 10, or&nbsp;later. An iPad also needs an A12 chip or newer.</dd>
+            </div>
+            <div>
               <dt>Language</dt>
               <dd>English.</dd>
             </div>
@@ -1277,8 +1255,11 @@
         <div class="wrap zh-get__in">
           <div class="zh-get__reyes" data-reveal><img src="/assets/img/zombie-highrise/hero/reyes.webp" alt="" width="271" height="387" loading="lazy" /></div>
           <h2 id="get-title" data-split>Where can you play it?</h2>
-          <p data-reveal>Zombie Highrise is free on Google&nbsp;Play, and it's coming soon to the App&nbsp;Store.</p>
+          <p data-reveal>Zombie Highrise is free on the App&nbsp;Store and Google&nbsp;Play.</p>
           <div class="store-badges" data-reveal>
+            <a class="store-badge" href="https://apps.apple.com/app/id6845237482">
+              <img src="/assets/img/badges/app-store-black.svg" alt="Download Zombie Highrise on the App Store" width="162" height="54" loading="lazy" />
+            </a>
             <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.propereleven.zombiehighrise">
               <img src="/assets/img/badges/google-play.svg" alt="Get Zombie Highrise on Google Play" width="182" height="54" loading="lazy" />
             </a>

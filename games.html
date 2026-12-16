@@ -23,7 +23,7 @@
     <title>Games by Proper Eleven Technologies</title>
     <meta
       name="description"
-      content="Proper Eleven Technologies makes Stoppy, a 3D puzzle game on the App Store and Google Play, and Zombie Highrise, a zombie shooter on Google Play."
+      content="Proper Eleven Technologies makes Stoppy, a 3D puzzle game, and Zombie Highrise, a zombie shooter. Both are free on the App Store and Google Play."
     />
     <link rel="canonical" href="https://propereleven.com/games" />
     <meta name="theme-color" content="#080a12" />
@@ -32,7 +32,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Proper Eleven Technologies" />
     <meta property="og:title" content="Games by Proper Eleven Technologies" />
-    <meta property="og:description" content="Our games are Stoppy, a 3D puzzle game on the App Store and Google Play, and Zombie Highrise, a zombie shooter on Google Play, coming soon to the App Store." />
+    <meta property="og:description" content="Our games are Stoppy, a 3D puzzle game, and Zombie Highrise, a zombie shooter. Both are free on the App Store and Google Play." />
     <meta property="og:url" content="https://propereleven.com/games" />
     <meta property="og:image" content="https://propereleven.com/assets/img/stoppy/og.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -182,7 +182,7 @@
         font-size: 0.9rem;
       }
 
-      /* The badges or the "coming soon" line, then the button, at the foot of the card. */
+      /* The badges, then the button, at the foot of the card. */
       .g-info .actions {
         gap: 16px 18px;
         margin-top: auto;
@@ -410,30 +410,6 @@
         text-shadow: 0 2px 18px rgba(7, 6, 26, 0.8);
       }
 
-      /* A store the game isn't in yet, named in words beside the badge of the store it's in: a store's badge shows
-         only once the game is in that store. */
-      .g-soon {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        min-height: 54px;
-        margin: 0;
-        padding: 0 24px 0 20px;
-        border: 1px solid var(--line-2);
-        border-radius: 999px;
-        color: var(--ink);
-        font-weight: 600;
-        font-size: 0.98rem;
-      }
-
-      .g-soon i {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #7ff0ff;
-        box-shadow: 0 0 12px #7ff0ff;
-      }
-
       @media (prefers-reduced-motion: reduce) {
         .zhg__hover,
         .zhg-sweep,
@@ -655,10 +631,12 @@
             </div>
             <div class="actions" data-reveal data-delay="0.15">
               <div class="store-badges">
+                <a class="store-badge" href="https://apps.apple.com/app/id6845237482">
+                  <img src="/assets/img/badges/app-store-black.svg" alt="Download Zombie Highrise on the App Store" width="162" height="54" />
+                </a>
                 <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.propereleven.zombiehighrise">
                   <img src="/assets/img/badges/google-play.svg" alt="Get Zombie Highrise on Google Play" width="182" height="54" />
                 </a>
-                <p class="g-soon"><i aria-hidden="true"></i>Coming soon on the App Store</p>
               </div>
               <a class="btn btn--light" href="/zombie-highrise" data-magnetic>Explore Zombie Highrise</a>
             </div>

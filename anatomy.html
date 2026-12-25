@@ -23,7 +23,7 @@
     <title>Anatomy of the Human Body: explore the body in 3D</title>
     <meta
       name="description"
-      content="Anatomy of the Human Body is a 3D human body you can turn, peel back and tap, with its parts explained in plain words. It's on the web and the App Store."
+      content="Anatomy of the Human Body is a 3D human body you can turn, peel back and tap, with its parts explained in plain words. It's free to download on the App Store."
     />
     <link rel="canonical" href="https://propereleven.com/anatomy" />
     <meta name="apple-itunes-app" content="app-id=6840531962" />
@@ -35,10 +35,10 @@
     <meta property="og:title" content="Anatomy of the Human Body: explore the body in 3D" />
     <meta
       property="og:description"
-      content="Turn, peel back and tap a 3D human body, with its parts explained in plain words. It's free on the web, and the iPhone app is free to download."
+      content="Turn, peel back and tap a 3D human body, with its parts explained in plain words. The iPhone app is free to download on the App Store."
     />
     <meta property="og:url" content="https://propereleven.com/anatomy" />
-    <meta property="og:image" content="https://propereleven.com/assets/img/anatomy/og.jpg?v=2" />
+    <meta property="og:image" content="https://propereleven.com/assets/img/anatomy/og.jpg?v=3" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -178,13 +178,17 @@
         background: var(--a-ink);
       }
 
-      .a-btn--mint {
-        background: var(--a-mint);
-        color: #03211c;
+      /* Quieter than the App Store badge beside it. */
+      .a-btn--line {
+        box-shadow: inset 0 0 0 1.5px rgba(14, 26, 31, 0.22);
       }
 
-      .a-btn--mint::before {
-        background: #fff;
+      .a-btn--line::before {
+        background: var(--a-ink);
+      }
+
+      .a-btn--line:hover {
+        color: #fff;
       }
 
       /* The App Store badge is as tall as the button beside it, on phones too, since it stands alone. */
@@ -678,11 +682,6 @@
         line-height: 1.6;
       }
 
-      .a-learn__pro a {
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-      }
-
       .a-features {
         display: grid;
         gap: 26px;
@@ -736,15 +735,15 @@
         transform: translate(-4%, -44%) rotate(6deg);
       }
 
-      /* Free on the web */
-      .a-web__head {
+      /* The heart to try */
+      .a-try__head {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: end;
         gap: 24px clamp(40px, 7vw, 120px);
       }
 
-      .a-web__head .actions {
+      .a-try__head .actions {
         margin-top: 28px;
       }
 
@@ -972,6 +971,11 @@
         font-size: 0.98rem;
       }
 
+      .a-made a {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
       /* ---------- Small screens ---------- */
       @media (max-width: 1100px) {
         .a-parts {
@@ -983,7 +987,7 @@
         .a-hero__grid,
         .a-split,
         .a-learn__grid,
-        .a-web__head {
+        .a-try__head {
           grid-template-columns: minmax(0, 1fr);
         }
 
@@ -1147,7 +1151,7 @@
               <a class="store-badge" href="https://apps.apple.com/app/id6840531962">
                 <img src="/assets/img/badges/app-store-black.svg" alt="Download Anatomy of the Human Body on the App Store" width="168" height="56" />
               </a>
-              <a class="a-btn a-btn--teal" href="https://anatomyofthehumanbody.com" data-magnetic>Explore it free on the web <span aria-hidden="true">↗</span></a>
+              <a class="a-btn a-btn--line" href="#layers" data-magnetic>About the app <span aria-hidden="true">↓</span></a>
             </div>
             <p class="a-soon"><i aria-hidden="true"></i>Coming soon on Google Play</p>
           </div>
@@ -1162,7 +1166,7 @@
               <div class="a-bob" style="animation-delay: -2s"><div class="a-pill"><span class="a-pill__tick">✓</span>Checked against its sources</div></div>
             </div>
             <div class="a-float a-float--free">
-              <div class="a-bob" style="animation-delay: -4s"><div class="a-pill a-pill--sun">Free on the web</div></div>
+              <div class="a-bob" style="animation-delay: -4s"><div class="a-pill a-pill--sun">Free to download</div></div>
             </div>
           </div>
         </div>
@@ -1226,8 +1230,7 @@
           <div>
             <h2 id="learn-title" data-split>Learn it, then test yourself</h2>
             <p class="a-learn__pro" data-reveal>
-              In the app, these come with Anatomy Pro, which you pay for. The website has
-              <a href="https://anatomyofthehumanbody.com/quizzes/">free anatomy quizzes</a> too.
+              These come with Anatomy Pro. New subscribers can try it free for a week on the yearly plan.
             </p>
             <ul class="a-features">
               <li data-reveal>
@@ -1259,18 +1262,17 @@
         </div>
       </section>
 
-      <section class="a-section" id="web" aria-labelledby="web-title">
+      <section class="a-section" id="heart" aria-labelledby="heart-title">
         <div class="wrap">
-          <div class="a-web__head">
-            <h2 id="web-title" data-split>Free on the web, part by part</h2>
+          <div class="a-try__head">
+            <h2 id="heart-title" data-split>Try the heart in 3D</h2>
             <div>
               <p data-reveal>
-                Every part page on anatomyofthehumanbody.com is free to read, in full. There are over 500 now, from the head to
-                the toes, each with its sources and nearly all with a 3D view. Try one below: turn the heart and tap any part to
-                see its name.
+                Turn the heart and tap any part to see its name. The app does this with the whole body, and Anatomy Pro adds
+                more than 60 separate 3D models, such as the lungs and the hand.
               </p>
               <div class="actions" data-reveal>
-                <a class="a-btn a-btn--teal" href="https://anatomyofthehumanbody.com" data-magnetic>Visit anatomyofthehumanbody.com <span aria-hidden="true">↗</span></a>
+                <a class="a-btn a-btn--teal" href="https://apps.apple.com/app/id6840531962" data-magnetic>Get the iPhone app <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </div>
@@ -1307,8 +1309,8 @@
           <div>
             <h2 id="sources-title" data-split>Every fact checked against its sources</h2>
             <p data-reveal>
-              Every fact on a page is checked against published works before the page goes up, and each page lists the works
-              it draws on, with links, so you can read them too.
+              Every fact on a part's page is checked against published works first. Each page lists the works it draws on,
+              with links, so you can read them too.
             </p>
           </div>
           <ul class="a-works" data-reveal>
@@ -1340,16 +1342,15 @@
           <img class="a-cta__icon" src="/assets/img/anatomy/icon.webp" alt="" width="256" height="256" loading="lazy" data-reveal />
           <h2 id="cta-title" data-split>Get the app on your iPhone</h2>
           <p data-reveal>
-            Exploring the body and reading about every part are free. Anatomy Pro adds the quizzes, the flashcards, the daily
-            goal and 3D models of single organs and regions. You can pay by the month, by the year or once for life, and the
-            yearly plan starts with a free week for new subscribers.
+            The app is free to download, with the whole body to explore and a page to read on every part. Anatomy Pro adds the
+            quizzes, the flashcards, the daily goal and 3D models of single organs and regions. You can pay by the month, by
+            the year or once for life, and the yearly plan starts with a free week for new subscribers.
           </p>
-          <p data-reveal>The app is free to download and needs iOS 26.1 or later.</p>
+          <p data-reveal>It needs iOS 26.1 or later.</p>
           <div class="actions" data-reveal>
             <a class="store-badge" href="https://apps.apple.com/app/id6840531962">
               <img src="/assets/img/badges/app-store-black.svg" alt="Download Anatomy of the Human Body on the App Store" width="168" height="56" loading="lazy" />
             </a>
-            <a class="a-btn a-btn--mint" href="https://anatomyofthehumanbody.com" data-magnetic>Explore it on the web <span aria-hidden="true">↗</span></a>
           </div>
           <p class="a-soon" data-reveal><i aria-hidden="true"></i>Coming soon on Google Play</p>
           <div class="a-follow" data-reveal>
@@ -1359,7 +1360,10 @@
               <li><a href="https://x.com/3dhumananatomy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" /></svg>X</a></li>
             </ul>
           </div>
-          <p class="a-made" data-reveal>Anatomy of the Human Body is made by Proper Eleven Technologies Private Limited, India.</p>
+          <p class="a-made" data-reveal>
+            Anatomy of the Human Body is made by Proper Eleven Technologies Private Limited, India. Its website is
+            <a href="https://anatomyofthehumanbody.com">anatomyofthehumanbody.com</a>.
+          </p>
         </div>
       </section>
     </main>

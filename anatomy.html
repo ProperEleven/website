@@ -23,9 +23,10 @@
     <title>Anatomy of the Human Body: explore the body in 3D</title>
     <meta
       name="description"
-      content="Anatomy of the Human Body, from Proper Eleven Technologies, is a 3D human body you can turn, peel back and tap, with its parts explained in plain words."
+      content="Anatomy of the Human Body is a 3D human body you can turn, peel back and tap, with its parts explained in plain words. It's on the web and the App Store."
     />
     <link rel="canonical" href="https://propereleven.com/anatomy" />
+    <meta name="apple-itunes-app" content="app-id=6840531962" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
@@ -34,10 +35,10 @@
     <meta property="og:title" content="Anatomy of the Human Body: explore the body in 3D" />
     <meta
       property="og:description"
-      content="Turn, peel back and tap a 3D human body, with its parts explained in plain words. It's free on the web and coming soon to the App Store and Google Play."
+      content="Turn, peel back and tap a 3D human body, with its parts explained in plain words. It's free on the web, and the iPhone app is free to download."
     />
     <meta property="og:url" content="https://propereleven.com/anatomy" />
-    <meta property="og:image" content="https://propereleven.com/assets/img/anatomy/og.jpg" />
+    <meta property="og:image" content="https://propereleven.com/assets/img/anatomy/og.jpg?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -62,6 +63,27 @@
         "url": "https://anatomyofthehumanbody.com/",
         "description": "The human body in 3D, one part at a time: bones, muscles, organs, nerves and blood vessels, explained in plain words and checked against their sources.",
         "inLanguage": "en-GB",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Proper Eleven Technologies Private Limited",
+          "url": "https://propereleven.com/"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Anatomy of the Human Body 3D",
+        "alternateName": "Anatomy of the Human Body",
+        "url": "https://propereleven.com/anatomy",
+        "image": "https://propereleven.com/assets/img/anatomy/og.jpg",
+        "description": "The human body in 3D: turn it, peel it back layer by layer and tap any part to read about it in plain words.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "iOS 26.1 or later",
+        "inLanguage": "en",
+        "installUrl": "https://apps.apple.com/app/id6840531962",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": {
           "@type": "Organization",
           "name": "Proper Eleven Technologies Private Limited",
@@ -165,43 +187,28 @@
         background: #fff;
       }
 
-      /* "Coming soon": the stores named in words, not their badges, which are only for apps already in the store. */
-      .a-stores {
+      /* The App Store badge is as tall as the button beside it, on phones too, since it stands alone. */
+      .a-hero .store-badge img,
+      .a-cta .store-badge img {
+        height: 56px;
+      }
+
+      /* "Coming soon on Google Play", in words: a store's badge shows only once the app is in that store. */
+      .a-soon {
         display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+        color: var(--a-muted);
+        font: 600 0.95rem/1.4 var(--a-text);
       }
 
-      .a-store {
-        display: inline-flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: 56px;
-        padding: 8px 22px 9px;
-        border-radius: 14px;
-        background: var(--a-ink);
-        color: #fff;
-        line-height: 1.15;
-      }
-
-      .a-store small {
-        font: 700 0.66rem/1.2 var(--a-text);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--a-mint);
-      }
-
-      .a-store b {
-        font: 700 1.2rem/1.15 var(--a-text);
-        letter-spacing: -0.01em;
-      }
-
-      .a-stores--light .a-store {
-        background: rgba(255, 255, 255, 0.08);
-        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      .a-soon i {
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--a-teal);
       }
 
       /* ---------- Hero ---------- */
@@ -302,11 +309,8 @@
         margin-top: 34px;
       }
 
-      .a-hero .a-stores {
-        margin-top: 16px;
-      }
-
       .a-phones {
+        --phone: clamp(200px, 17vw, 260px);
         position: relative;
         height: clamp(520px, 52vw, 720px);
       }
@@ -324,7 +328,7 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: clamp(200px, 17vw, 260px);
+        width: var(--phone);
         aspect-ratio: 780 / 1696;
         padding: 9px;
         border-radius: 44px;
@@ -388,9 +392,11 @@
         top: 10%;
       }
 
+      /* On the front phone's top edge, clear of the buttons on its screen. That phone is centred, and half its height is
+         1.087 times its width. */
       .a-float--checked {
         right: 0;
-        top: 18%;
+        top: calc(50% - 1.087 * var(--phone) - 38px);
       }
 
       .a-float--free {
@@ -631,9 +637,10 @@
         top: 14%;
       }
 
+      /* On the phone's corner, clear of the page's words. */
       .a-solo .a-float--card {
-        left: 4%;
-        bottom: 12%;
+        left: -4%;
+        bottom: 2%;
       }
 
       /* Learn it, then test yourself: the website's dark band, with its mint. */
@@ -662,6 +669,18 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
         gap: clamp(40px, 7vw, 120px);
+      }
+
+      .a-learn__pro {
+        margin-top: 22px;
+        color: var(--a-mint);
+        font-size: 1.15rem;
+        line-height: 1.6;
+      }
+
+      .a-learn__pro a {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
 
       .a-features {
@@ -836,7 +855,7 @@
         text-underline-offset: 0.2em;
       }
 
-      /* The app, coming soon */
+      /* The app, on the App Store */
       .a-cta {
         position: relative;
         overflow: clip;
@@ -881,14 +900,18 @@
         line-height: 1.6;
       }
 
-      .a-cta .a-stores {
+      .a-cta .actions {
         justify-content: center;
         margin-top: 36px;
       }
 
-      .a-cta .actions {
-        justify-content: center;
-        margin-top: 20px;
+      .a-cta .a-soon {
+        margin-top: 18px;
+        font-size: 0.98rem;
+      }
+
+      .a-cta .a-soon i {
+        background: var(--a-mint);
       }
 
       /* Its Instagram and X accounts (27 November 2026), each with its network's own mark: Instagram's multicolour glyph
@@ -969,11 +992,8 @@
         }
 
         .a-phones {
+          --phone: clamp(180px, 46vw, 230px);
           height: clamp(460px, 120vw, 600px);
-        }
-
-        .a-phone {
-          width: clamp(180px, 46vw, 230px);
         }
 
         .a-phone--l {
@@ -1017,7 +1037,6 @@
 
         .a-float--checked {
           right: -2%;
-          top: 4%;
         }
 
         .a-float--parts {
@@ -1032,14 +1051,6 @@
         .a-pill {
           padding: 10px 14px;
           font-size: 0.82rem;
-        }
-
-        .a-store {
-          padding: 8px 14px 9px;
-        }
-
-        .a-store b {
-          font-size: 1.05rem;
         }
       }
 
@@ -1133,16 +1144,16 @@
               read about it in plain words.
             </p>
             <div class="actions">
+              <a class="store-badge" href="https://apps.apple.com/app/id6840531962">
+                <img src="/assets/img/badges/app-store-black.svg" alt="Download Anatomy of the Human Body on the App Store" width="168" height="56" />
+              </a>
               <a class="a-btn a-btn--teal" href="https://anatomyofthehumanbody.com" data-magnetic>Explore it free on the web <span aria-hidden="true">↗</span></a>
             </div>
-            <ul class="a-stores" aria-label="The app">
-              <li class="a-store"><small>Coming soon on the</small><b>App Store</b></li>
-              <li class="a-store"><small>Coming soon on</small><b>Google Play</b></li>
-            </ul>
+            <p class="a-soon"><i aria-hidden="true"></i>Coming soon on Google Play</p>
           </div>
           <div class="a-phones" data-phones aria-hidden="true">
             <div class="a-phone-wrap"><div class="a-phone a-phone--l"><img src="/assets/img/anatomy/screen-deltoid.webp" alt="" width="780" height="1696" /></div></div>
-            <div class="a-phone-wrap"><div class="a-phone a-phone--r"><img src="/assets/img/anatomy/screen-skeleton.webp" alt="" width="780" height="1696" /></div></div>
+            <div class="a-phone-wrap"><div class="a-phone a-phone--r"><img src="/assets/img/anatomy/screen-heart.webp" alt="" width="780" height="1696" /></div></div>
             <div class="a-phone-wrap a-phone-wrap--front"><div class="a-phone a-phone--c"><img src="/assets/img/anatomy/screen-explore.webp" alt="" width="780" height="1696" /></div></div>
             <div class="a-float a-float--parts">
               <div class="a-bob"><div class="a-chip"><b>2,000+</b>parts in 3D</div></div>
@@ -1165,7 +1176,7 @@
               The depth dial takes the body from the skin to the nerves in eight layers. Stop at any of them and turn the body
               to see what lies under what.
             </p>
-            <p data-reveal>One tap shows a whole system: the skeleton, the muscles, the organs, the nerves or the blood vessels.</p>
+            <p data-reveal>You can also switch each layer on or off, to see only the bones and the nerves, for example.</p>
           </div>
           <figure class="a-peel" data-peel data-reveal>
             <div class="a-peel__stage">
@@ -1187,7 +1198,7 @@
       <section class="a-section" id="parts" aria-labelledby="parts-title">
         <div class="wrap a-split a-split--rev">
           <div class="a-solo" aria-hidden="true">
-            <div class="a-phone" data-tilt><img src="/assets/img/anatomy/screen-deltoid.webp" alt="" width="780" height="1696" loading="lazy" /></div>
+            <div class="a-phone" data-tilt><img src="/assets/img/anatomy/screen-page.webp" alt="" width="780" height="1696" loading="lazy" /></div>
             <div class="a-float a-float--pages">
               <div class="a-bob"><div class="a-chip"><b>800+</b>part pages</div></div>
             </div>
@@ -1203,7 +1214,8 @@
             </p>
             <p data-reveal>
               A muscle's card says where it attaches, which nerve supplies it and how well you know it. Pull the card up for
-              the full page, in plain words. Every part in the app has a page, more than 800 in all.
+              the full page, in plain words. Every part in the app has a page, more than 800 in all, and they're all free to
+              read.
             </p>
           </div>
         </div>
@@ -1213,16 +1225,20 @@
         <div class="wrap a-learn__grid">
           <div>
             <h2 id="learn-title" data-split>Learn it, then test yourself</h2>
+            <p class="a-learn__pro" data-reveal>
+              In the app, these come with Anatomy Pro, which you pay for. The website has
+              <a href="https://anatomyofthehumanbody.com/quizzes/">free anatomy quizzes</a> too.
+            </p>
             <ul class="a-features">
               <li data-reveal>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
-                <h3>Find it and Name it</h3>
-                <p>Quiz yourself on the 3D body itself, with points, a speed bonus and a hint when you need one.</p>
+                <h3>Quizzes on the 3D body</h3>
+                <p>Find a part on the body, name the part that lights up, or answer a question such as which nerve supplies the deltoid. Quick answers earn more points, and there's a hint when you need one.</p>
               </li>
               <li data-reveal data-delay="0.06">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></svg>
                 <h3>Today's quiz</h3>
-                <p>Each day brings ten everyday parts to find, which takes about two minutes.</p>
+                <p>You get ten questions each day, about parts most people know by name. They take about three minutes.</p>
               </li>
               <li data-reveal data-delay="0.12">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="14" height="14" rx="2.5" /><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v10.5" /></svg>
@@ -1237,7 +1253,7 @@
             </ul>
           </div>
           <div class="a-duo" aria-hidden="true">
-            <div class="a-phone a-phone--l"><img src="/assets/img/anatomy/screen-nameit.webp" alt="" width="780" height="1696" loading="lazy" /></div>
+            <div class="a-phone a-phone--l"><img src="/assets/img/anatomy/screen-quiz.webp" alt="" width="780" height="1696" loading="lazy" /></div>
             <div class="a-phone a-phone--r"><img src="/assets/img/anatomy/screen-cards.webp" alt="" width="780" height="1696" loading="lazy" /></div>
           </div>
         </div>
@@ -1308,11 +1324,13 @@
           <p class="a-credit" data-reveal>
             The 3D body is our own. We built it from
             <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">BodyParts3D</a>, © The Database Center for Life
-            Science, and the heart, brain, kidneys, eyes and spinal cord of the
-            <a href="https://humanatlas.io/3d-reference-library">HuBMAP CCF 3D Reference Object Library</a> (Browne, Schlehlein,
-            Herr, Quardokus, Bueckle and Börner, 2024), both licensed under
+            Science, the <a href="https://humanatlas.io/3d-reference-library">HuBMAP CCF 3D Reference Object Library</a> (Browne,
+            Schlehlein, Herr, Quardokus, Bueckle and Börner, 2024), the
+            <a href="https://zenodo.org/records/1473724">OpenEar library</a> (Sieber and others, 2019) and the
+            <a href="https://zenodo.org/records/13893419">NasalSeg dataset</a> (Zhang and others, 2024), all licensed under
             <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. We fitted the parts
-            together, simplified their surfaces and coloured each tissue.
+            together, simplified their surfaces and coloured each tissue. Our website lists
+            <a href="https://anatomyofthehumanbody.com/about/#sources">which parts came from each source</a>.
           </p>
         </div>
       </section>
@@ -1320,18 +1338,20 @@
       <section class="a-cta" id="app" aria-labelledby="cta-title">
         <div class="wrap">
           <img class="a-cta__icon" src="/assets/img/anatomy/icon.webp" alt="" width="256" height="256" loading="lazy" data-reveal />
-          <h2 id="cta-title" data-split>The app is coming soon</h2>
+          <h2 id="cta-title" data-split>Get the app on your iPhone</h2>
           <p data-reveal>
-            Anatomy of the Human Body is coming to the App Store and Google Play. Until then, you can explore the body for free
-            on the web.
+            Exploring the body and reading about every part are free. Anatomy Pro adds the quizzes, the flashcards, the daily
+            goal and 3D models of single organs and regions. You can pay by the month, by the year or once for life, and the
+            yearly plan starts with a free week for new subscribers.
           </p>
-          <ul class="a-stores a-stores--light" aria-label="The app" data-reveal>
-            <li class="a-store"><small>Coming soon on the</small><b>App Store</b></li>
-            <li class="a-store"><small>Coming soon on</small><b>Google Play</b></li>
-          </ul>
+          <p data-reveal>The app is free to download and needs iOS 26.1 or later.</p>
           <div class="actions" data-reveal>
+            <a class="store-badge" href="https://apps.apple.com/app/id6840531962">
+              <img src="/assets/img/badges/app-store-black.svg" alt="Download Anatomy of the Human Body on the App Store" width="168" height="56" loading="lazy" />
+            </a>
             <a class="a-btn a-btn--mint" href="https://anatomyofthehumanbody.com" data-magnetic>Explore it on the web <span aria-hidden="true">↗</span></a>
           </div>
+          <p class="a-soon" data-reveal><i aria-hidden="true"></i>Coming soon on Google Play</p>
           <div class="a-follow" data-reveal>
             <p id="follow-title">Follow Anatomy of the Human Body</p>
             <ul aria-labelledby="follow-title">

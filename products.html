@@ -327,6 +327,15 @@
         margin-top: 40px;
       }
 
+      /* Anatomy of the Human Body's App Store badge, over its buttons. */
+      .venture .store-badges {
+        margin-top: 32px;
+      }
+
+      .venture .store-badges + .actions {
+        margin-top: 24px;
+      }
+
       .stage {
         position: relative;
         height: clamp(560px, 60vw, 780px);
@@ -1402,7 +1411,12 @@
               It's a whole human body in 3D that you can turn, peel back and tap, with each part explained in plain words and
               checked against its sources.
             </p>
-            <p data-reveal>The website is free, and the app is coming soon to the App Store and Google Play.</p>
+            <p data-reveal>The website is free. The app is free to download on iPhone, and it's coming soon to Google Play.</p>
+            <div class="store-badges" data-reveal>
+              <a class="store-badge" href="https://apps.apple.com/app/id6840531962">
+                <img src="/assets/img/badges/app-store-black.svg" alt="Download Anatomy of the Human Body on the App Store" width="162" height="54" loading="lazy" />
+              </a>
+            </div>
             <div class="actions" data-reveal>
               <a class="btn btn--light" href="https://anatomyofthehumanbody.com" data-magnetic>Visit anatomyofthehumanbody.com <span class="btn__ext" aria-hidden="true">↗</span></a>
               <a class="btn btn--ghost" href="/anatomy" data-magnetic>More about Anatomy</a>

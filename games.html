@@ -23,7 +23,7 @@
     <title>Games by Proper Eleven Technologies</title>
     <meta
       name="description"
-      content="Proper Eleven Technologies makes Stoppy, Zombie Highrise and a website of free games such as Chess, Checkers, Ludo, Snakes and Ladders, Backgammon and Carrom."
+      content="Play free games in your browser on Proper Eleven Games: racing, card games, puzzles and classics such as Chess, Ludo, Solitaire and Checkers."
     />
     <link rel="canonical" href="https://propereleven.com/games" />
     <meta name="theme-color" content="#080a12" />
@@ -32,11 +32,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Proper Eleven Technologies" />
     <meta property="og:title" content="Games by Proper Eleven Technologies" />
-    <meta property="og:description" content="We make Stoppy, Zombie Highrise and a website of free games such as Chess, Checkers, Ludo, Snakes and Ladders, Backgammon and Carrom." />
+    <meta property="og:description" content="Play free games in your browser on Proper Eleven Games: racing, card games, puzzles and classics such as Chess, Ludo, Solitaire and Checkers." />
     <meta property="og:url" content="https://propereleven.com/games" />
-    <meta property="og:image" content="https://propereleven.com/assets/img/stoppy/og.jpg" />
+    <meta property="og:image" content="https://propereleven.com/assets/img/proper-eleven-games/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Game boards and racing games laid out as a floor of tiles, beside the words Proper Eleven Games" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
@@ -47,130 +48,53 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Schibsted+Grotesk:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/assets/css/site.css" />
-    <link rel="stylesheet" href="/assets/css/scene.css" />
     <style>
-      .g-hero {
+      /* The banner: our games website, seen as a floor of thick tiles, each the board or the view of a game there, with the
+         mark's ember light between them (one flat layout turned in CSS 3D). The words stand beside it, and under it on a
+         phone. The page's night comes up at the foot, and the games start there. */
+      .g-top {
         position: relative;
         isolation: isolate;
-        padding-top: calc(var(--header-h) + clamp(56px, 9vw, 150px));
-        padding-bottom: clamp(36px, 5vw, 72px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: end;
+        min-height: min(84svh, 780px);
+        padding: calc(var(--header-h) + 40px) 0 clamp(52px, 6vw, 88px);
+        overflow: clip;
       }
 
-      .g-hero::before {
-        content: "";
-        position: absolute;
-        inset: -10% 0 -40%;
-        z-index: -1;
-        background:
-          radial-gradient(32% 42% at 74% 38%, rgba(120, 170, 255, 0.18), rgba(120, 170, 255, 0) 70%),
-          radial-gradient(26% 34% at 88% 16%, rgba(255, 150, 205, 0.13), rgba(255, 150, 205, 0) 70%),
-          radial-gradient(34% 44% at 16% 76%, rgba(255, 90, 31, 0.12), rgba(255, 90, 31, 0) 70%);
+      .g-top__copy {
+        position: relative;
         pointer-events: none;
       }
 
-      .g-hero__row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
-        align-items: end;
-        gap: 28px clamp(32px, 6vw, 96px);
+      .g-top__copy a {
+        pointer-events: auto;
       }
 
       .g-title {
-        font-size: clamp(4.6rem, 1.5rem + 13vw, 15rem);
-        line-height: 0.86;
+        font-size: clamp(3rem, 1.4rem + 5.2vw, 6.8rem);
+        line-height: 0.92;
         letter-spacing: -0.02em;
+        text-shadow: 0 6px 50px rgba(6, 7, 13, 0.7);
       }
 
-      .g-hero .lede {
-        max-width: 36ch;
-        padding-bottom: 0.6em;
-      }
-
-      /* The games side by side: each card is the game's world in a window, then what it is and where to get it. The
-         cards keep the same height, with their buttons on one line at the bottom. Narrow screens stack them. */
-      .g-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: stretch;
-        gap: clamp(64px, 8vw, 96px) clamp(24px, 3vw, 48px);
-        padding-bottom: clamp(100px, 12vw, 170px);
-      }
-
-      .g-card {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-      }
-
-      .g-window {
-        position: relative;
-        display: block;
-        overflow: hidden;
-        border-radius: clamp(20px, 3vw, 40px);
-        box-shadow:
-          0 70px 160px -50px rgba(120, 160, 255, 0.4),
-          0 0 0 1px rgba(255, 255, 255, 0.08);
-        transform: translateZ(0);
-        transition: transform 1s var(--ease-out), box-shadow 1s var(--ease-out);
-      }
-
-      .g-window:hover {
-        transform: scale(1.006);
-        box-shadow:
-          0 80px 180px -50px rgba(120, 160, 255, 0.55),
-          0 0 0 1px rgba(255, 255, 255, 0.14);
-      }
-
-      .g-scene {
-        aspect-ratio: 5 / 4;
-      }
-
-      .g-scene__copy {
-        position: absolute;
-        left: clamp(20px, 2.6vw, 40px);
-        right: clamp(20px, 2.6vw, 40px);
-        bottom: clamp(20px, 2.6vw, 38px);
-        z-index: 5;
-        color: #fff;
-      }
-
-      .g-name {
-        font-family: "Fredoka", var(--text);
-        font-weight: 700;
-        font-size: clamp(3.2rem, 1.6rem + 3.4vw, 5.8rem);
-        line-height: 0.88;
-        letter-spacing: -0.02em;
-        text-shadow: 0 8px 40px rgba(40, 20, 90, 0.38);
-      }
-
-      .g-sub {
-        margin-top: 12px;
-        font: 600 clamp(1.02rem, 0.92rem + 0.3vw, 1.3rem) / 1.3 "Fredoka", var(--text);
-        text-shadow: 0 2px 18px rgba(40, 20, 90, 0.4);
-      }
-
-      .g-info {
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-        padding-top: clamp(26px, 3vw, 40px);
-      }
-
-      .g-desc {
-        max-width: 54ch;
-        color: var(--ink-2);
-        font-size: 1.125rem;
+      .g-top .lede {
+        max-width: 37ch;
+        margin-top: clamp(18px, 2vw, 28px);
+        color: var(--ink);
+        text-shadow: 0 2px 24px rgba(6, 7, 13, 0.9);
       }
 
       .g-facts {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin: 22px 0 0;
+        margin: clamp(18px, 2vw, 26px) 0 0;
         padding: 0;
         list-style: none;
       }
@@ -179,282 +103,23 @@
         padding: 8px 15px;
         border: 1px solid var(--line-2);
         border-radius: 999px;
+        background: rgba(8, 10, 18, 0.6);
         font-size: 0.9rem;
       }
 
-      /* The badges, then the button, at the foot of the card. */
-      .g-info .actions {
-        gap: 16px 18px;
-        margin-top: auto;
-        padding-top: 30px;
-      }
-
-      @media (max-width: 860px) {
-        .g-hero__row {
-          grid-template-columns: minmax(0, 1fr);
-        }
-      }
-
-      @media (max-width: 820px) {
-        .g-list {
-          grid-template-columns: minmax(0, 1fr);
-        }
-
-        .g-scene {
-          aspect-ratio: 4 / 5;
-        }
-      }
-
-      /* Zombie Highrise: the tower at night, from the same layers of the game's own art as its page's hero
-         (zombie-highrise.html). Each layer covers the whole 16:9 stage, so the art keeps its place as scene.js moves
-         the layers: Reyes, his fire and the tower share a depth, so he stays on the roof. Tall boxes (phones) slide the
-         stage left to keep the tower and Reyes in frame. */
-      @font-face {
-        font-family: "Saira Stencil One";
-        src: url("/assets/fonts/SairaStencilOne-Regular.woff2") format("woff2");
-        font-weight: 400;
-        font-display: swap;
-      }
-
-      .g-window--zh {
-        box-shadow:
-          0 70px 160px -50px rgba(127, 240, 255, 0.26),
-          0 0 0 1px rgba(255, 255, 255, 0.08);
-      }
-
-      .g-window--zh:hover {
-        box-shadow:
-          0 80px 180px -50px rgba(127, 240, 255, 0.38),
-          0 0 0 1px rgba(255, 255, 255, 0.14);
-      }
-
-      .zhg {
-        position: relative;
-        overflow: hidden;
-        container-type: size;
-        background: #0b0922;
-      }
-
-      .zhg__stage {
-        position: absolute;
-        left: 51%;
-        top: 0;
-        width: max(110cqw, 177.78cqh);
-        aspect-ratio: 16 / 9;
-        transform: translateX(-50%);
-      }
-
-      @container (max-aspect-ratio: 1 / 1) {
-        .zhg__stage {
-          left: 0;
-          width: 177.78cqh;
-          transform: translateX(-46%);
-        }
-      }
-
-      .zhg__layer,
-      .zhg__layer > .scene__drift,
-      .zhg__hover {
-        position: absolute;
-        inset: 0;
-      }
-
-      .zhg__layer {
-        will-change: transform;
-      }
-
-      .zhg__stage img {
-        position: absolute;
-        display: block;
-        height: auto;
-      }
-
-      .zhg__stage .zhg-sky {
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      /* Places on the 2400 x 1350 stage, in percent (store/tools/web-art.sh in the games repo prints them). */
-      .zhg-tower {
-        left: 44.583%;
-        top: 36.148%;
-        width: 26.417%;
-      }
-
-      .zhg-heli {
-        left: 68.875%;
-        top: 20%;
-        width: 13.125%;
-      }
-
-      .zhg-beam {
-        left: 61.125%;
-        top: 24.667%;
-        width: 22.125%;
-      }
-
-      .zhg-heap {
-        left: 66.583%;
-        top: 40.148%;
-        width: 30.292%;
-      }
-
-      .zhg-reyes {
-        left: 58.542%;
-        top: 13.481%;
-        width: 11.292%;
-      }
-
-      .zhg-fire {
-        left: 59.292%;
-        top: 20.815%;
-        width: 22.875%;
-      }
-
-      /* The helicopter hovers, its searchlight sweeps the heap, and Reyes fires short bursts. */
-      .zhg__hover {
-        animation: zhg-hover 6s ease-in-out infinite;
-      }
-
-      @keyframes zhg-hover {
-        50% {
-          transform: translate3d(0, -0.6%, 0);
-        }
-      }
-
-      .zhg-sweep {
-        transform-origin: 84% 15%;
-        animation: zhg-sweep 7s ease-in-out infinite alternate;
-      }
-
-      @keyframes zhg-sweep {
-        from {
-          transform: rotate(-3deg);
-        }
-        to {
-          transform: rotate(4deg);
-        }
-      }
-
-      .zhg-burst {
-        opacity: 0;
-        animation: zhg-burst 2.6s steps(1, end) infinite;
-      }
-
-      @keyframes zhg-burst {
-        0% {
-          opacity: 1;
-        }
-        5% {
-          opacity: 0;
-        }
-        11% {
-          opacity: 1;
-        }
-        16% {
-          opacity: 0;
-        }
-        22% {
-          opacity: 1;
-        }
-        27% {
-          opacity: 0;
-        }
-      }
-
-      .zhg-fog {
-        position: absolute;
-        inset: auto 0 0;
-        height: 30%;
-        background: linear-gradient(to top, rgba(40, 18, 56, 0.55), rgba(40, 18, 56, 0));
-      }
-
-      .zhg__scrim {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        pointer-events: none;
-        background:
-          linear-gradient(to top, rgba(7, 6, 26, 0.92) 0%, rgba(7, 6, 26, 0.5) 28%, rgba(7, 6, 26, 0) 54%),
-          linear-gradient(to right, rgba(7, 6, 26, 0.45), rgba(7, 6, 26, 0) 46%);
-      }
-
-      /* The name as the game draws it: HIGHRISE in the stencil face, ZOMBIE small and spaced out above it, in cyan. */
-      .zhg-name {
-        font-family: "Saira Stencil One", var(--display);
-        font-weight: 400;
-        font-size: clamp(2.7rem, 1.3rem + 2.9vw, 4.9rem);
-        line-height: 0.92;
-        letter-spacing: 0.01em;
-        text-transform: uppercase;
-        color: #eef8ff;
-        text-shadow:
-          0 0.068em 0 rgba(2, 4, 10, 0.8),
-          0 0 0.45em rgba(127, 240, 255, 0.22);
-      }
-
-      .zhg-name span {
-        display: block;
-        margin-bottom: 0.08em;
-        color: #7ff0ff;
-        font-size: 0.477em;
-        letter-spacing: 0.38em;
-        text-shadow: 0 0.095em 0 rgba(2, 4, 10, 0.8);
-      }
-
-      .zhg-sub {
-        margin-top: 12px;
-        font: 600 clamp(1rem, 0.92rem + 0.28vw, 1.25rem) / 1.3 var(--text);
-        text-shadow: 0 2px 18px rgba(7, 6, 26, 0.8);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .zhg__hover,
-        .zhg-sweep,
-        .zhg-burst {
-          animation: none;
-        }
-
-        .zhg-burst {
-          opacity: 1;
-        }
-      }
-
-      /* Proper Eleven Games, our games website: a card across both columns, since it's many games in one. Its window looks
-         down on a floor of tiles, each one the board or the view of a game on the site, with the ember light of the mark
-         coming up between them. The floor is one flat layout turned in 3D; the tiles rise and sink on it. */
-      .g-card--wide {
-        grid-column: 1 / -1;
-      }
-
-      /* Under the window, the words on the left and the button at the foot on the right. */
-      @media (min-width: 821px) {
-        .g-card--wide .g-info {
-          flex-direction: row;
-          align-items: flex-end;
-          justify-content: space-between;
-          gap: 48px;
-        }
-      }
-
-      .g-window--peg {
-        box-shadow:
-          0 70px 160px -50px rgba(255, 90, 31, 0.34),
-          0 0 0 1px rgba(255, 255, 255, 0.08);
-      }
-
-      .g-window--peg:hover {
-        box-shadow:
-          0 80px 180px -50px rgba(255, 90, 31, 0.48),
-          0 0 0 1px rgba(255, 255, 255, 0.14);
+      .g-top .actions {
+        margin-top: clamp(24px, 2.4vw, 34px);
       }
 
       .peg {
-        --h: 16.6cqw;
-        aspect-ratio: 5 / 2;
-        background: radial-gradient(56% 86% at 68% 48%, #1c1118 0%, #0c0a14 56%, #06070d 100%);
+        --h: clamp(150px, 16.6cqw, 300px);
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        isolation: isolate;
+        container-type: size;
+        background: radial-gradient(56% 86% at 68% 48%, #1c1118 0%, #0c0a14 56%, #080a12 100%);
       }
 
       .peg__layer,
@@ -476,8 +141,8 @@
 
       .peg__floor {
         position: absolute;
-        left: 69%;
-        top: 48%;
+        left: 70%;
+        top: 46%;
         display: grid;
         gap: calc(var(--h) * 0.1);
         transform: translate(-50%, -50%) rotateX(52deg) rotateZ(-34deg);
@@ -556,52 +221,437 @@
         z-index: 3;
         pointer-events: none;
         background:
-          linear-gradient(to right, rgba(6, 7, 13, 0.9) 0%, rgba(6, 7, 13, 0.56) 26%, rgba(6, 7, 13, 0) 46%),
-          linear-gradient(to top, rgba(6, 7, 13, 0.6), rgba(6, 7, 13, 0) 30%);
+          linear-gradient(to bottom, rgba(8, 10, 18, 0.9) 0, rgba(8, 10, 18, 0.62) 84px, rgba(8, 10, 18, 0) 190px),
+          linear-gradient(to top, #080a12 0%, rgba(8, 10, 18, 0.62) 16%, rgba(8, 10, 18, 0) 40%),
+          linear-gradient(to right, rgba(8, 10, 18, 0.96) 0%, rgba(8, 10, 18, 0.84) 26%, rgba(8, 10, 18, 0.3) 48%, rgba(8, 10, 18, 0) 62%);
       }
 
-      /* Sized by the window, as the tiles are, so it stays clear of them at any width. */
-      .peg-name {
-        font-family: var(--display);
-        font-weight: 600;
-        font-size: clamp(2.1rem, 4.6cqw, 5.4rem);
+      /* In a narrow window or on a phone held sideways, the floor makes room for the words. */
+      @media (max-width: 1100px) {
+        .peg__floor {
+          left: 82%;
+        }
+
+        .peg__scrim {
+          background:
+            linear-gradient(to bottom, rgba(8, 10, 18, 0.9) 0, rgba(8, 10, 18, 0.62) 84px, rgba(8, 10, 18, 0) 190px),
+            linear-gradient(to top, #080a12 0%, rgba(8, 10, 18, 0.62) 16%, rgba(8, 10, 18, 0) 40%),
+            linear-gradient(to right, rgba(8, 10, 18, 0.96) 0%, rgba(8, 10, 18, 0.88) 44%, rgba(8, 10, 18, 0.4) 64%, rgba(8, 10, 18, 0) 80%);
+        }
+      }
+
+      /* Held upright, a phone or a small tablet has the floor over the words. */
+      @media (max-width: 820px) and (orientation: portrait), (max-width: 480px) {
+        .g-top {
+          min-height: 0;
+          padding-top: calc(var(--header-h) + 74vw);
+          padding-bottom: 48px;
+        }
+
+        .g-title {
+          font-size: max(min(3rem, 12.6vw), 1.4rem + 5.2vw);
+        }
+
+        .peg {
+          --h: clamp(130px, 40cqw, 260px);
+        }
+
+        .peg__floor {
+          left: 54%;
+          top: calc(var(--header-h) + 40cqw);
+        }
+
+        .peg__scrim {
+          background:
+            linear-gradient(to bottom, rgba(8, 10, 18, 0.7) 0, rgba(8, 10, 18, 0) 110px),
+            linear-gradient(to bottom, rgba(8, 10, 18, 0) 50cqw, rgba(8, 10, 18, 0.86) 92cqw, #080a12 118cqw);
+        }
+      }
+
+      @media (max-width: 370px) {
+        .g-title {
+          font-size: 12.6vw;
+        }
+
+        .g-top .btn {
+          padding-inline: 20px;
+          font-size: 0.95rem;
+        }
+      }
+
+      /* ---- Every game ---- */
+
+      .games {
+        padding-top: clamp(20px, 2.4vw, 36px);
+        padding-bottom: clamp(100px, 12vw, 170px);
+      }
+
+      .games__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px 48px;
+        margin-bottom: clamp(22px, 2.6vw, 38px);
+      }
+
+      .games__title {
+        font-size: clamp(2.3rem, 1.4rem + 3.1vw, 4.4rem);
+        line-height: 1;
+      }
+
+      .games__line {
+        max-width: 44ch;
+        color: var(--ink-2);
+        font-size: 1.125rem;
+      }
+
+      /* The four racing games stand tall across the top, then a card for every other game, as on the games website. */
+      .games__list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(10px, 1.25vw, 18px);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .game {
+        position: relative;
+        min-width: 0;
+        aspect-ratio: 16 / 10.6;
+        container: game / inline-size;
+      }
+
+      .game--tall {
+        aspect-ratio: 3 / 4.5;
+      }
+
+      .game__link {
+        position: absolute;
+        inset: 0;
+        display: block;
+        overflow: hidden;
+        isolation: isolate;
+        border-radius: clamp(16px, 1.6vw, 26px);
+        background: var(--night-3);
+        color: #fff;
+        box-shadow:
+          0 22px 50px -26px rgba(0, 0, 0, 0.9),
+          0 0 0 1px rgba(255, 255, 255, 0.09);
+        transition:
+          transform 0.7s var(--ease-out),
+          box-shadow 0.7s var(--ease-out);
+      }
+
+      .game__art {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.2s var(--ease-out);
+      }
+
+      /* The dark the words stand on, and a light that crosses the card when it's pointed at. */
+      .game__link::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(to top, rgba(6, 7, 13, 0.92) 0%, rgba(6, 7, 13, 0.46) 32%, rgba(6, 7, 13, 0) 60%);
+      }
+
+      .game--tall .game__link::before {
+        background: linear-gradient(to top, rgba(6, 7, 13, 0.96) 0%, rgba(6, 7, 13, 0.76) 30%, rgba(6, 7, 13, 0.3) 50%, rgba(6, 7, 13, 0) 66%);
+      }
+
+      .game__link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, rgba(255, 214, 180, 0) 30%, rgba(255, 214, 180, 0.2) 46%, rgba(255, 214, 180, 0) 62%);
+        transform: translateX(-120%);
+        pointer-events: none;
+      }
+
+      .game__copy {
+        position: absolute;
+        right: clamp(12px, 5cqw, 20px);
+        bottom: clamp(12px, 4.6cqw, 18px);
+        left: clamp(14px, 5.6cqw, 22px);
+        display: grid;
+        justify-items: start;
+        text-shadow: 0 2px 16px rgba(6, 7, 13, 0.85);
+      }
+
+      .game__name {
+        padding-right: 48px;
+        font: 600 clamp(1rem, 0.82rem + 3cqw, 1.42rem) / 1.1 var(--display);
+        letter-spacing: 0;
+      }
+
+      .game__line {
+        color: rgba(255, 255, 255, 0.86);
+        font: 500 0.95rem / 1.4 var(--text);
+      }
+
+      /* Under a mouse a card says what its game is. */
+      .game__more {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition:
+          grid-template-rows 0.6s var(--ease-out),
+          opacity 0.45s var(--ease-out);
+      }
+
+      .game__more .game__line {
+        min-height: 0;
+        max-width: 34ch;
+        overflow: hidden;
+        padding-right: 48px;
+      }
+
+      .game__more .game__line::before {
+        content: "";
+        display: block;
+        height: 6px;
+      }
+
+      .game__go {
+        position: absolute;
+        right: clamp(10px, 4.4cqw, 16px);
+        bottom: clamp(10px, 4cqw, 15px);
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--ember-2);
+        color: #1a0a03;
+        opacity: 0;
+        transform: scale(0.7);
+        transition:
+          opacity 0.4s var(--ease-out),
+          transform 0.5s var(--ease-out);
+      }
+
+      .game__go svg {
+        width: 12px;
+        height: 14px;
+        margin-left: 2px;
+      }
+
+      .game__link:is(:hover, :focus-visible) {
+        transform: translateY(-5px);
+        box-shadow:
+          0 36px 80px -30px rgba(255, 90, 31, 0.6),
+          0 0 0 1.5px var(--ember-2);
+      }
+
+      .game__link:focus-visible {
+        outline: none;
+      }
+
+      .game__link:is(:hover, :focus-visible) .game__art {
+        transform: scale(1.06);
+      }
+
+      .game__link:is(:hover, :focus-visible)::after {
+        transform: translateX(120%);
+        transition: transform 1.2s var(--ease-out);
+      }
+
+      .game__link:is(:hover, :focus-visible) .game__more {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+
+      .game__link:is(:hover, :focus-visible) .game__go {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* A tall card: what kind of game it is, its name, its line and Play. */
+      .game--tall .game__copy {
+        gap: 10px;
+        right: clamp(12px, 7cqw, 26px);
+        bottom: clamp(12px, 7.4cqw, 28px);
+        left: clamp(14px, 7.6cqw, 28px);
+      }
+
+      .game__kind {
+        padding: 5px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 999px;
+        background: rgba(8, 10, 18, 0.5);
+        font: 600 0.8rem / 1.2 var(--text);
+        text-shadow: none;
+      }
+
+      .game--tall .game__name {
+        width: min-content;
+        padding: 0;
+        font-size: clamp(1.35rem, 14cqw, 3.1rem);
         line-height: 0.95;
         letter-spacing: -0.02em;
       }
 
-      .peg-sub {
-        margin-top: clamp(8px, 1.1cqw, 16px);
-        font: 600 clamp(1rem, 1.45cqw, 1.35rem) / 1.3 var(--text);
+      .game--tall .game__line {
+        max-width: 26ch;
+        font-size: 1rem;
       }
 
-      @media (max-width: 820px) {
-        .peg {
-          --h: 45cqw;
-          aspect-ratio: 4 / 5;
+      .game__play {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        height: 46px;
+        margin-top: 6px;
+        padding: 0 22px 0 19px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--night-1);
+        font: 600 1rem / 1 var(--text);
+        text-shadow: none;
+        transition: background-color 0.4s var(--ease-out);
+      }
+
+      .game__play svg {
+        width: 11px;
+        height: 13px;
+        color: var(--ember);
+      }
+
+      .game__link:is(:hover, :focus-visible) .game__play {
+        background: var(--gold);
+      }
+
+      @container game (max-width: 250px) {
+        .game__kind,
+        .game--tall .game__line {
+          display: none;
         }
 
-        .peg__floor {
-          left: 52%;
-          top: 40%;
+        .game--tall .game__name {
+          font-size: 14.5cqw;
         }
 
-        .peg__scrim {
-          background: linear-gradient(to top, rgba(6, 7, 13, 0.96) 0%, rgba(6, 7, 13, 0.72) 26%, rgba(6, 7, 13, 0) 56%);
+        .game__play {
+          height: 42px;
+          margin-top: 0;
+          padding: 0 18px 0 15px;
+        }
+      }
+
+      /* A touch screen has no pointer to point with: the Play marks always show, and the lines never do. */
+      @media (hover: none) {
+        .game__go {
+          opacity: 1;
+          transform: none;
         }
 
-        .peg-name {
-          font-size: clamp(2.1rem, 12.2cqw, 5rem);
+        .game__more {
+          display: none;
+        }
+      }
+
+      /* The last rows have no gaps, however many games there are: when the cards don't come out even, some of the last ones
+         are bigger. The four tall cards fill a row of their own, so what's left over goes by the place of the last card.
+         Four across: one left over makes a card of two by two, two make two of those side by side, and three make one card
+         two wide. tools/games-list.js gives the bigger ones larger pictures. */
+      @media (min-width: 1024px) {
+        .games__list:has(> :last-child:nth-child(4n + 1)) > :nth-last-child(5) {
+          grid-column: span 2;
+          grid-row: span 2;
+          aspect-ratio: auto;
         }
 
-        .peg-sub {
-          margin-top: 14px;
-          font-size: clamp(1rem, 3cqw, 1.35rem);
+        .games__list:has(> :last-child:nth-child(4n + 2)) > :is(:nth-last-child(5), :nth-last-child(6)) {
+          grid-column: span 2;
         }
+
+        .games__list:has(> :last-child:nth-child(4n + 3)) > :last-child {
+          grid-column: span 2;
+          aspect-ratio: auto;
+        }
+      }
+
+      /* On a tablet the four tall cards are across the top, then rows of three. One left over makes two cards two wide, in
+         two rows, and two make one. */
+      @media (min-width: 641px) and (max-width: 1023px) {
+        .games__list {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+
+        .game {
+          grid-column: span 4;
+        }
+
+        .game--tall {
+          grid-column: span 3;
+        }
+
+        .games__list:has(> :last-child:nth-child(3n + 2)) > :is(:last-child, :nth-last-child(4)),
+        .games__list:has(> :last-child:nth-child(3n)) > :last-child {
+          grid-column: span 8;
+          aspect-ratio: auto;
+        }
+      }
+
+      /* Two across on a phone, the last one two wide if it's on its own. */
+      @media (max-width: 640px) {
+        .games__list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .games__list > :last-child:nth-child(odd) {
+          grid-column: span 2;
+          aspect-ratio: 2 / 1;
+        }
+
+        /* Small enough for the longest name, Snakes and Ladders, to stay in two lines beside the Play mark. */
+        .game:not(.game--tall) .game__name {
+          padding-right: 40px;
+          font-size: clamp(0.88rem, 4vw, 1.05rem);
+        }
+
+        .game__go {
+          width: 34px;
+          height: 34px;
+        }
+      }
+
+      .games__apps {
+        max-width: 58ch;
+        margin-top: clamp(32px, 4vw, 56px);
+        color: var(--ink-2);
+        font-size: 1.125rem;
+      }
+
+      .games__apps a {
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--ember);
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 0.22em;
+      }
+
+      .games__apps a:hover {
+        color: var(--gold);
       }
 
       @media (prefers-reduced-motion: reduce) {
         .peg-tile {
           animation: none;
+        }
+
+        .game__link,
+        .game__link *,
+        .game__link::after {
+          transition: none !important;
         }
       }
     </style>
@@ -667,235 +717,228 @@
     </div>
 
     <main id="main">
-      <section class="g-hero wrap">
-        <div class="g-hero__row">
-          <h1 class="g-title">Games</h1>
+      <section class="g-top" aria-labelledby="g-title">
+        <div class="peg" data-scene aria-hidden="true">
+          <div class="peg__layer" data-depth="0.5">
+            <div class="scene__drift">
+              <div class="peg__view">
+            <div class="peg__floor">
+              <div class="peg__row">
+                <span class="peg-tile" style="--r: 1; --edge: #101c5c; --edge-lit: #a34a20; animation-delay: -4s"><img src="/assets/img/proper-eleven-games/sudoku.webp" alt="" width="440" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1.5; --edge: #0a3346; --edge-lit: #a34a20; animation-delay: -2.5s"><img src="/assets/img/proper-eleven-games/sea-battle.webp" alt="" width="660" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1.386; --edge: #06292a; --edge-lit: #a34a20; animation-delay: -5.5s"><img src="/assets/img/proper-eleven-games/solitaire.webp" alt="" width="610" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1.6; --edge: #26282c; --edge-lit: #a34a20; animation-delay: -1s"><img src="/assets/img/proper-eleven-games/moto-circuit.webp" alt="" width="704" height="440" /></span>
+                <span class="peg-tile" style="--r: 1.395; --edge: #3a3427; --edge-lit: #a34a20; animation-delay: -3.5s"><img src="/assets/img/proper-eleven-games/street-skate.webp" alt="" width="614" height="440" /></span>
+                <span class="peg-tile" style="--r: 1.6; --edge: #071a3c; --edge-lit: #a34a20; animation-delay: -7.5s"><img src="/assets/img/proper-eleven-games/spades.webp" alt="" width="704" height="440" /></span>
+                <span class="peg-tile" style="--r: 1; --edge: #2a1408; --edge-lit: #a34a20; animation-delay: -5s"><img src="/assets/img/proper-eleven-games/four-in-a-row.webp" alt="" width="440" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1.636; --edge: #2f340f; --edge-lit: #a34a20; animation-delay: -6.5s"><img src="/assets/img/proper-eleven-games/golf.webp" alt="" width="720" height="440" loading="lazy" /></span>
+              </div>
+              <div class="peg__row">
+                <span class="peg-tile" style="--r: 1; --edge: #6e211a; --edge-lit: #c2561f; animation-delay: -3s"><img src="/assets/img/proper-eleven-games/ludo.webp" alt="" width="440" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1; --edge: #8f8a7c; --edge-lit: #e08a4a; animation-delay: -5.5s"><img src="/assets/img/proper-eleven-games/chess.webp" alt="" width="440" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1.623; --edge: #1a0d14; --edge-lit: #a34a20; animation-delay: -8s"><img src="/assets/img/proper-eleven-games/night-highway.webp" alt="" width="714" height="440" /></span>
+                <span class="peg-tile" style="--r: 1; --edge: #0d3138; --edge-lit: #a34a20; animation-delay: -1.5s"><img src="/assets/img/proper-eleven-games/checkers.webp" alt="" width="440" height="440" /></span>
+                <span class="peg-tile" style="--r: 1.509; --edge: #2b3128; --edge-lit: #a34a20; animation-delay: -6.5s"><img src="/assets/img/proper-eleven-games/downhill-bike.webp" alt="" width="664" height="440" /></span>
+                <span class="peg-tile" style="--r: 1.559; --edge: #1d0a45; --edge-lit: #a34a20; animation-delay: -2.5s"><img src="/assets/img/proper-eleven-games/crazy-eights.webp" alt="" width="686" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1.2; --edge: #0b2f22; --edge-lit: #a34a20; animation-delay: -6s"><img src="/assets/img/proper-eleven-games/dominoes.webp" alt="" width="528" height="440" loading="lazy" /></span>
+              </div>
+              <div class="peg__row">
+                <span class="peg-tile" style="--r: 1.829; --edge: #2c1a10; --edge-lit: #a34a20; animation-delay: -7s"><img src="/assets/img/proper-eleven-games/pool-ball.webp" alt="" width="805" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1; --edge: #24130a; --edge-lit: #a34a20; animation-delay: -2s"><img src="/assets/img/proper-eleven-games/carrom.webp" alt="" width="440" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1.35; --edge: #1b0f20; --edge-lit: #a34a20; animation-delay: -3.5s"><img src="/assets/img/proper-eleven-games/bowling.webp" alt="" width="594" height="440" /></span>
+                <span class="peg-tile" style="--r: 1.409; --edge: #4d0c0d; --edge-lit: #b9501f; animation-delay: -4s"><img src="/assets/img/proper-eleven-games/yatzy.webp" alt="" width="620" height="440" /></span>
+                <span class="peg-tile" style="--r: 1; --edge: #5e1f16; --edge-lit: #b9501f; animation-delay: -4.5s"><img src="/assets/img/proper-eleven-games/snakes-and-ladders.webp" alt="" width="440" height="440" /></span>
+                <span class="peg-tile" style="--r: 1.52; --edge: #06290f; --edge-lit: #a34a20; animation-delay: -1.5s"><img src="/assets/img/proper-eleven-games/gin-rummy.webp" alt="" width="669" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1.214; --edge: #2f1f14; --edge-lit: #a34a20; animation-delay: -0.5s"><img src="/assets/img/proper-eleven-games/backgammon.webp" alt="" width="534" height="440" loading="lazy" /></span>
+                <span class="peg-tile" style="--r: 1; --edge: #4a1016; --edge-lit: #b9501f; animation-delay: -7s"><img src="/assets/img/proper-eleven-games/darts.webp" alt="" width="440" height="440" loading="lazy" /></span>
+              </div>
+            </div>
+              </div>
+            </div>
+          </div>
+          <div class="peg__scrim"></div>
+        </div>
+        <div class="wrap g-top__copy">
+          <h1 id="g-title" class="g-title">Proper Eleven <br />Games</h1>
           <p class="lede">
-            We build exciting games. Some have worlds and characters of their own, and some are classics such as Chess and
-            Ludo.
+            Our games website has racing games, card games, puzzles and classics such as Chess and Ludo. You can play many of
+            them online with friends.
           </p>
+          <ul class="g-facts">
+            <li>Free</li>
+            <li>Nothing to install</li>
+            <li>No sign-up</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn--light" href="https://games.propereleven.com/" data-magnetic>Play at games.propereleven.com <span class="btn__ext" aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </section>
 
-      <section class="g-list wrap" aria-label="Our games">
-        <article class="g-card" aria-labelledby="stoppy-title">
-          <a class="g-window" href="/stoppy" aria-label="Stoppy: about the game">
-            <div class="scene g-scene" data-scene>
-              <div class="scene__stage">
-                <div class="scene__rays"></div>
-                <span class="scene__bokeh" style="left: 14%; top: 18%; width: 26px; height: 26px; background: #ffd3e4"></span>
-                <span class="scene__bokeh" style="left: 66%; top: 9%; width: 18px; height: 18px; background: #d5f0ff; animation-delay: -2s"></span>
-                <span class="scene__bokeh" style="left: 84%; top: 40%; width: 30px; height: 30px; background: #e3d8ff; animation-delay: -4s"></span>
-                <span class="scene__bokeh" style="left: 40%; top: 14%; width: 14px; height: 14px; background: #fff3c9; animation-delay: -1s"></span>
-                <div class="scene__layer scene__l-bounce scene__far" data-depth="0.35">
-                  <div class="scene__drift"><div class="scene__float" style="animation-delay: -2s"><img src="/assets/img/stoppy/worlds/2.webp" alt="" width="1240" height="1121" /></div></div>
-                </div>
-                <div class="scene__layer scene__l-uptown scene__far" data-depth="0.4">
-                  <div class="scene__drift"><div class="scene__float" style="animation-delay: -5s"><img src="/assets/img/stoppy/worlds/3.webp" alt="" width="1240" height="1111" /></div></div>
-                </div>
-                <div class="scene__layer scene__l-docks scene__island" data-depth="0.9">
-                  <div class="scene__drift"><div class="scene__float" style="animation-delay: -1s"><img src="/assets/img/stoppy/worlds/4.webp" alt="" width="1240" height="1140" /></div></div>
-                </div>
-                <div class="scene__layer scene__l-park scene__island" data-depth="1">
-                  <div class="scene__drift"><div class="scene__float" style="animation-delay: -3.5s"><img src="/assets/img/stoppy/worlds/5.webp" alt="" width="1240" height="967" /></div></div>
-                </div>
-                <div class="scene__layer scene__l-paint scene__island" data-depth="0.6">
-                  <div class="scene__drift"><div class="scene__float"><img src="/assets/img/stoppy/worlds/1.webp" alt="" width="1240" height="999" /></div></div>
-                </div>
-                <div class="scene__layer scene__l-trail" data-depth="0.7">
-                  <div class="scene__drift">
-                    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="520" y1="300" x2="990" y2="380">
-                          <stop offset="0" stop-color="#f23b4c" stop-opacity="0" />
-                          <stop offset="0.45" stop-color="#f23b4c" stop-opacity="0.45" />
-                          <stop offset="1" stop-color="#f6475a" stop-opacity="0.95" />
-                        </linearGradient>
-                      </defs>
-                      <g>
-                        <path d="M 520 298 C 690 262 850 270 958 300 L 996 446 C 860 404 700 330 522 306 Z" fill="url(#trail)" />
-                        <path d="M 600 292 C 740 274 860 280 946 306" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="7" stroke-linecap="round" />
-                        <circle cx="640" cy="336" r="9" fill="#f23b4c" opacity="0.8" />
-                        <circle cx="760" cy="262" r="6" fill="#f23b4c" opacity="0.7" />
-                        <circle cx="560" cy="270" r="5" fill="#f23b4c" opacity="0.5" />
-                      </g>
-                    </svg>
-                  </div>
-                </div>
-                <div class="scene__layer scene__l-stoppy" data-depth="0.8">
-                  <div class="scene__drift"><div class="scene__float" style="animation-duration: 5s"><img src="/assets/img/stoppy/stoppy.svg" alt="" width="1024" height="1024" /></div></div>
-                </div>
-                <div class="scene__layer scene__l-prickle" data-depth="1.1">
-                  <div class="scene__drift"><div class="scene__float" style="animation-duration: 6.5s; animation-delay: -2s"><img src="/assets/img/stoppy/prickle.webp" alt="" width="360" height="360" /></div></div>
-                </div>
-              </div>
-              <div class="scene__scrim"></div>
-              <div class="g-scene__copy">
-                <h2 id="stoppy-title" class="g-name">Stoppy</h2>
-                <p class="g-sub">A 3D puzzle game</p>
-              </div>
-            </div>
-          </a>
-
-          <div class="g-info">
-            <div>
-              <p class="g-desc" data-reveal>
-                Swipe, and Stoppy rolls until something stops him, so you plan each route before you move. There are 50 levels in
-                five worlds, a new puzzle every day and challenges against the clock.
-              </p>
-              <ul class="g-facts" data-reveal data-delay="0.08">
-                <li>Free</li>
-                <li>Plays offline</li>
-                <li>For all ages</li>
-              </ul>
-            </div>
-            <div class="actions" data-reveal data-delay="0.15">
-              <div class="store-badges">
-                <a class="store-badge" href="https://apps.apple.com/app/id6832074174">
-                  <img src="/assets/img/badges/app-store-black.svg" alt="Download Stoppy on the App Store" width="162" height="54" />
-                </a>
-                <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.propereleven.stoppy">
-                  <img src="/assets/img/badges/google-play.svg" alt="Get Stoppy on Google Play" width="182" height="54" />
-                </a>
-              </div>
-              <a class="btn btn--light" href="/stoppy" data-magnetic>Explore Stoppy</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="g-card" aria-labelledby="zh-title">
-          <a class="g-window g-window--zh" href="/zombie-highrise" aria-label="Zombie Highrise: about the game">
-            <div class="scene g-scene zhg" data-scene>
-              <div class="zhg__stage">
-                <div class="zhg__layer" data-depth="0.08">
-                  <div class="scene__drift"><img class="zhg-sky" src="/assets/img/zombie-highrise/hero/sky.webp" alt="" width="2400" height="1350" loading="lazy" /></div>
-                </div>
-                <div class="zhg__layer" data-depth="0.45">
-                  <div class="scene__drift"><img class="zhg-tower" src="/assets/img/zombie-highrise/hero/tower.webp" alt="" width="634" height="862" loading="lazy" /></div>
-                </div>
-                <div class="zhg__layer" data-depth="0.25">
-                  <div class="scene__drift">
-                    <div class="zhg__hover">
-                      <img class="zhg-beam zhg-sweep" src="/assets/img/zombie-highrise/hero/beam.webp" alt="" width="531" height="608" loading="lazy" />
-                      <img class="zhg-heli" src="/assets/img/zombie-highrise/hero/heli.webp" alt="" width="315" height="147" loading="lazy" />
-                    </div>
-                  </div>
-                </div>
-                <div class="zhg__layer" data-depth="0.6">
-                  <div class="scene__drift"><img class="zhg-heap" src="/assets/img/zombie-highrise/hero/heap-dark.webp" alt="" width="727" height="808" loading="lazy" /></div>
-                </div>
-                <div class="zhg__layer" data-depth="0.45">
-                  <div class="scene__drift">
-                    <img class="zhg-reyes" src="/assets/img/zombie-highrise/hero/reyes.webp" alt="" width="271" height="387" loading="lazy" />
-                    <img class="zhg-fire zhg-burst" src="/assets/img/zombie-highrise/hero/fire.webp" alt="" width="549" height="565" loading="lazy" />
-                  </div>
-                </div>
-                <div class="zhg-fog"></div>
-              </div>
-              <div class="zhg__scrim"></div>
-              <div class="g-scene__copy">
-                <h2 id="zh-title" class="zhg-name"><span>Zombie</span> Highrise</h2>
-                <p class="zhg-sub">A zombie shooter</p>
-              </div>
-            </div>
-          </a>
-
-          <div class="g-info">
-            <div>
-              <p class="g-desc" data-reveal>
-                You play Reyes, a soldier with a rifle and a flashlight, and you fight your way up a dark 100-floor tower to the
-                helicopter on the roof. Each floor has a job to do and a crowd to get through, and a boss waits at the top of
-                every zone.
-              </p>
-              <ul class="g-facts" data-reveal data-delay="0.08">
-                <li>Free, with ads</li>
-                <li>Plays offline</li>
-                <li>For ages 13 and over</li>
-              </ul>
-            </div>
-            <div class="actions" data-reveal data-delay="0.15">
-              <div class="store-badges">
-                <a class="store-badge" href="https://apps.apple.com/app/id6845237482">
-                  <img src="/assets/img/badges/app-store-black.svg" alt="Download Zombie Highrise on the App Store" width="162" height="54" />
-                </a>
-                <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.propereleven.zombiehighrise">
-                  <img src="/assets/img/badges/google-play.svg" alt="Get Zombie Highrise on Google Play" width="182" height="54" />
-                </a>
-              </div>
-              <a class="btn btn--light" href="/zombie-highrise" data-magnetic>Explore Zombie Highrise</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="g-card g-card--wide" aria-labelledby="peg-title">
-          <a class="g-window g-window--peg" href="https://games.propereleven.com/" aria-label="Proper Eleven Games: play in your browser">
-            <div class="scene g-scene peg" data-scene>
-              <div class="peg__layer" data-depth="0.5">
-                <div class="scene__drift">
-                  <div class="peg__view">
-                    <div class="peg__floor">
-                      <div class="peg__row">
-                        <span class="peg-tile" style="--r: 1; --edge: #101c5c; --edge-lit: #a34a20; animation-delay: -4s"><img src="/assets/img/proper-eleven-games/sudoku.webp" alt="" width="440" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.5; --edge: #0a3346; --edge-lit: #a34a20; animation-delay: -2.5s"><img src="/assets/img/proper-eleven-games/sea-battle.webp" alt="" width="660" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.386; --edge: #06292a; --edge-lit: #a34a20; animation-delay: -5.5s"><img src="/assets/img/proper-eleven-games/solitaire.webp" alt="" width="610" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.6; --edge: #26282c; --edge-lit: #a34a20; animation-delay: -1s"><img src="/assets/img/proper-eleven-games/moto-circuit.webp" alt="" width="704" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.395; --edge: #3a3427; --edge-lit: #a34a20; animation-delay: -3.5s"><img src="/assets/img/proper-eleven-games/street-skate.webp" alt="" width="614" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.6; --edge: #071a3c; --edge-lit: #a34a20; animation-delay: -7.5s"><img src="/assets/img/proper-eleven-games/spades.webp" alt="" width="704" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1; --edge: #2a1408; --edge-lit: #a34a20; animation-delay: -5s"><img src="/assets/img/proper-eleven-games/four-in-a-row.webp" alt="" width="440" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.636; --edge: #2f340f; --edge-lit: #a34a20; animation-delay: -6.5s"><img src="/assets/img/proper-eleven-games/golf.webp" alt="" width="720" height="440" loading="lazy" /></span>
-                      </div>
-                      <div class="peg__row">
-                        <span class="peg-tile" style="--r: 1; --edge: #6e211a; --edge-lit: #c2561f; animation-delay: -3s"><img src="/assets/img/proper-eleven-games/ludo.webp" alt="" width="440" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1; --edge: #8f8a7c; --edge-lit: #e08a4a; animation-delay: -5.5s"><img src="/assets/img/proper-eleven-games/chess.webp" alt="" width="440" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.623; --edge: #1a0d14; --edge-lit: #a34a20; animation-delay: -8s"><img src="/assets/img/proper-eleven-games/night-highway.webp" alt="" width="714" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1; --edge: #0d3138; --edge-lit: #a34a20; animation-delay: -1.5s"><img src="/assets/img/proper-eleven-games/checkers.webp" alt="" width="440" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.509; --edge: #2b3128; --edge-lit: #a34a20; animation-delay: -6.5s"><img src="/assets/img/proper-eleven-games/downhill-bike.webp" alt="" width="664" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.559; --edge: #1d0a45; --edge-lit: #a34a20; animation-delay: -2.5s"><img src="/assets/img/proper-eleven-games/crazy-eights.webp" alt="" width="686" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.2; --edge: #0b2f22; --edge-lit: #a34a20; animation-delay: -6s"><img src="/assets/img/proper-eleven-games/dominoes.webp" alt="" width="528" height="440" loading="lazy" /></span>
-                      </div>
-                      <div class="peg__row">
-                        <span class="peg-tile" style="--r: 1.829; --edge: #2c1a10; --edge-lit: #a34a20; animation-delay: -7s"><img src="/assets/img/proper-eleven-games/pool-ball.webp" alt="" width="805" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1; --edge: #24130a; --edge-lit: #a34a20; animation-delay: -2s"><img src="/assets/img/proper-eleven-games/carrom.webp" alt="" width="440" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.35; --edge: #1b0f20; --edge-lit: #a34a20; animation-delay: -3.5s"><img src="/assets/img/proper-eleven-games/bowling.webp" alt="" width="594" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.409; --edge: #4d0c0d; --edge-lit: #b9501f; animation-delay: -4s"><img src="/assets/img/proper-eleven-games/yatzy.webp" alt="" width="620" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1; --edge: #5e1f16; --edge-lit: #b9501f; animation-delay: -4.5s"><img src="/assets/img/proper-eleven-games/snakes-and-ladders.webp" alt="" width="440" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.52; --edge: #06290f; --edge-lit: #a34a20; animation-delay: -1.5s"><img src="/assets/img/proper-eleven-games/gin-rummy.webp" alt="" width="669" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1.214; --edge: #2f1f14; --edge-lit: #a34a20; animation-delay: -0.5s"><img src="/assets/img/proper-eleven-games/backgammon.webp" alt="" width="534" height="440" loading="lazy" /></span>
-                        <span class="peg-tile" style="--r: 1; --edge: #4a1016; --edge-lit: #b9501f; animation-delay: -7s"><img src="/assets/img/proper-eleven-games/darts.webp" alt="" width="440" height="440" loading="lazy" /></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="peg__scrim"></div>
-              <div class="g-scene__copy">
-                <h2 id="peg-title" class="peg-name">Proper Eleven <br />Games</h2>
-                <p class="peg-sub">Free games in your browser</p>
-              </div>
-            </div>
-          </a>
-
-          <div class="g-info">
-            <div>
-              <p class="g-desc" data-reveal>
-                Our games website has Stoppy, Zombie Highrise and four 3D racing games: Night Highway, Moto Circuit, Street
-                Skate and Downhill Bike. It has classics such as Chess, Checkers, Ludo, Snakes and Ladders, Backgammon,
-                Dominoes, Sea Battle, Four in a Row, Solitaire, Crazy Eights, Gin Rummy, Spades, Yatzy, Carrom, Pool Ball,
-                Darts, Bowling and Sudoku, and 3D golf too. Press Play and a game starts. You can also play Chess, Checkers,
-                Ludo, Snakes and Ladders, Dominoes, Sea Battle, Four in a Row, Crazy Eights, Gin Rummy, Spades, Yatzy,
-                Darts and Bowling online with friends.
-              </p>
-              <ul class="g-facts" data-reveal data-delay="0.08">
-                <li>Free</li>
-                <li>Nothing to install</li>
-                <li>No sign-up</li>
-              </ul>
-            </div>
-            <div class="actions" data-reveal data-delay="0.15">
-              <a class="btn btn--light" href="https://games.propereleven.com/" data-magnetic>Play at games.propereleven.com <span class="btn__ext" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
+      <section class="games wrap" aria-labelledby="games-title">
+        <div class="games__head">
+          <h2 id="games-title" class="games__title">Pick a game</h2>
+          <p class="games__line">All <span data-count>25</span> games are here. Press one, and it starts on our games website.</p>
+        </div>
+        <!-- Drawn by tools/games-list.js from the games website: change it there, then run the tool again. -->
+        <ul class="games__list">
+          <!-- games:start -->
+          <li class="game game--tall" data-reveal>
+            <a class="game__link" href="https://games.propereleven.com/night-highway/#play" aria-label="Play Night Highway">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/night-highway.webp" alt="" width="720" height="1200" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__kind">Driving</span><span class="game__name">Night Highway</span><span class="game__line">Race through traffic on an endless highway at night.</span><span class="game__play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg>Play</span></span>
+            </a>
+          </li>
+          <li class="game game--tall" data-reveal data-delay="0.07">
+            <a class="game__link" href="https://games.propereleven.com/moto-circuit/#play" aria-label="Play Moto Circuit">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/moto-circuit.webp" alt="" width="720" height="1200" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__kind">Motorcycle racing</span><span class="game__name">Moto Circuit</span><span class="game__line">Race motorcycles against eleven rivals on four circuits.</span><span class="game__play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg>Play</span></span>
+            </a>
+          </li>
+          <li class="game game--tall" data-reveal data-delay="0.14">
+            <a class="game__link" href="https://games.propereleven.com/street-skate/#play" aria-label="Play Street Skate">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/street-skate.webp" alt="" width="720" height="1200" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__kind">Skateboarding</span><span class="game__name">Street Skate</span><span class="game__line">Skateboard down five steep streets and do tricks on the way.</span><span class="game__play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg>Play</span></span>
+            </a>
+          </li>
+          <li class="game game--tall" data-reveal data-delay="0.21">
+            <a class="game__link" href="https://games.propereleven.com/downhill-bike/#play" aria-label="Play Downhill Bike">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/downhill-bike.webp" alt="" width="720" height="1200" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__kind">Cycling</span><span class="game__name">Downhill Bike</span><span class="game__line">Ride a mountain bike down four mountains, from top to bottom.</span><span class="game__play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg>Play</span></span>
+            </a>
+          </li>
+          <li class="game" data-reveal>
+            <a class="game__link" href="https://games.propereleven.com/stoppy/#play" aria-label="Play Stoppy">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/stoppy.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Stoppy</span><span class="game__more"><span class="game__line">A 3D puzzle game with 50 levels in five worlds.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.07">
+            <a class="game__link" href="https://games.propereleven.com/zombie-highrise/#play" aria-label="Play Zombie Highrise">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/zombie-highrise.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Zombie Highrise</span><span class="game__more"><span class="game__line">A zombie shooter in a dark 100-floor tower.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.14">
+            <a class="game__link" href="https://games.propereleven.com/chess/#play" aria-label="Play Chess">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/chess.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Chess</span><span class="game__more"><span class="game__line">Against the computer or a friend, with a new puzzle every day.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.21">
+            <a class="game__link" href="https://games.propereleven.com/ludo/#play" aria-label="Play Ludo">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/ludo.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Ludo</span><span class="game__more"><span class="game__line">Race your four tokens home, against the computer or friends.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal>
+            <a class="game__link" href="https://games.propereleven.com/pool-ball/#play" aria-label="Play Pool Ball">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/pool-ball.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Pool Ball</span><span class="game__more"><span class="game__line">Eight-ball pool against the computer or a friend.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.07">
+            <a class="game__link" href="https://games.propereleven.com/solitaire/#play" aria-label="Play Solitaire">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/solitaire.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Solitaire</span><span class="game__more"><span class="game__line">The classic card game for one, with a new deal every day.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.14">
+            <a class="game__link" href="https://games.propereleven.com/yatzy/#play" aria-label="Play Yatzy">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/yatzy.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Yatzy</span><span class="game__more"><span class="game__line">Throw five dice and fill your score sheet, against the computer or friends.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.21">
+            <a class="game__link" href="https://games.propereleven.com/spades/#play" aria-label="Play Spades">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/spades.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Spades</span><span class="game__more"><span class="game__line">Bid your tricks and take them, with a partner or on your own.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal>
+            <a class="game__link" href="https://games.propereleven.com/gin-rummy/#play" aria-label="Play Gin Rummy">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/gin-rummy.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Gin Rummy</span><span class="game__more"><span class="game__line">Make sets and runs, then knock, against the computer or a friend.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.07">
+            <a class="game__link" href="https://games.propereleven.com/crazy-eights/#play" aria-label="Play Crazy Eights">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/crazy-eights.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Crazy Eights</span><span class="game__more"><span class="game__line">Match the suit or the number, against the computer or friends.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.14">
+            <a class="game__link" href="https://games.propereleven.com/bowling/#play" aria-label="Play Bowling">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/bowling.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Bowling</span><span class="game__more"><span class="game__line">Roll a ball at ten pins, against the computer or friends.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.21">
+            <a class="game__link" href="https://games.propereleven.com/four-in-a-row/#play" aria-label="Play Four in a Row">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/four-in-a-row.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Four in a Row</span><span class="game__more"><span class="game__line">Drop your stones and line up four, against the computer or a friend.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal>
+            <a class="game__link" href="https://games.propereleven.com/darts/#play" aria-label="Play Darts">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/darts.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Darts</span><span class="game__more"><span class="game__line">Throw darts in 301, 501 and Round the Clock, against the computer or friends.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.07">
+            <a class="game__link" href="https://games.propereleven.com/checkers/#play" aria-label="Play Checkers">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/checkers.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Checkers</span><span class="game__more"><span class="game__line">Jump and take every piece, against the computer or a friend.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.14">
+            <a class="game__link" href="https://games.propereleven.com/dominoes/#play" aria-label="Play Dominoes">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/dominoes.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Dominoes</span><span class="game__more"><span class="game__line">Match the numbers and play all your tiles, against the computer or friends.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.21">
+            <a class="game__link" href="https://games.propereleven.com/sea-battle/#play" aria-label="Play Sea Battle">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/sea-battle.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Sea Battle</span><span class="game__more"><span class="game__line">Find and sink the other fleet, against the computer or a friend.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal>
+            <a class="game__link" href="https://games.propereleven.com/backgammon/#play" aria-label="Play Backgammon">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/backgammon.webp" alt="" width="960" height="720" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Backgammon</span><span class="game__more"><span class="game__line">Race your fifteen checkers home, against the computer or a friend.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.07">
+            <a class="game__link" href="https://games.propereleven.com/golf/#play" aria-label="Play Golf">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/golf.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Golf</span><span class="game__more"><span class="game__line">Real golf on two courses, with a lesson for beginners.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.14">
+            <a class="game__link" href="https://games.propereleven.com/snakes-and-ladders/#play" aria-label="Play Snakes and Ladders">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/snakes-and-ladders.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Snakes and Ladders</span><span class="game__more"><span class="game__line">The board game from India, for two to four players.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal data-delay="0.21">
+            <a class="game__link" href="https://games.propereleven.com/carrom/#play" aria-label="Play Carrom">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/carrom.webp" alt="" width="640" height="480" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Carrom</span><span class="game__more"><span class="game__line">The classic board game, against the computer or a friend.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <li class="game" data-reveal>
+            <a class="game__link" href="https://games.propereleven.com/sudoku/#play" aria-label="Play Sudoku">
+              <img class="game__art" src="/assets/img/proper-eleven-games/cards/sudoku.webp" alt="" width="960" height="720" loading="lazy" decoding="async" />
+              <span class="game__copy"><span class="game__name">Sudoku</span><span class="game__more"><span class="game__line">The classic number puzzle, with a new one every day.</span></span></span><span class="game__go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.6v10.8c0 .8.9 1.3 1.6.9l8.6-5.4c.6-.4.6-1.3 0-1.7L2.6.7C1.9.3 1 .8 1 1.6Z" fill="currentColor" /></svg></span>
+            </a>
+          </li>
+          <!-- games:end -->
+        </ul>
+        <p class="games__apps">
+          <a href="/stoppy">Stoppy, our 3D puzzle game</a>, and <a href="/zombie-highrise">Zombie Highrise, our zombie tower
+          shooter</a>, are on the App Store and Google Play too.
+        </p>
       </section>
     </main>
 

@@ -28,7 +28,10 @@ async function get(address) {
   const home = await (await get(`${from}/`)).text();
   // Every game with its name and line, from the search over them, and the order they're shown in, from their tiles.
   const about = new Map(JSON.parse(plain(home.match(/data-games="([^"]*)"/)[1])).map((g) => [g.path, g]));
-  const tiles = [...home.matchAll(/<li[^>]*class="(tile[^"]*)"[^>]*>([\s\S]*?)<\/li>/g)].map(([, kind, html]) => {
+  // The page has a tile for each game twice: in the list of them all, and in Continue playing, which hides those not played.
+  const wall = home.match(/<ul class="[^"]*wall__grid[^"]*"[\s\S]*?<\/ul>/);
+  if (!wall) throw new Error("no list of games on the home page");
+  const tiles = [...wall[0].matchAll(/<li[^>]*class="(tile[^"]*)"[^>]*>([\s\S]*?)<\/li>/g)].map(([, kind, html]) => {
     const at = html.match(/href="(\/[a-z0-9-]+\/)#play"/)[1];
     return { ...about.get(at), at, slug: at.slice(1, -1), tall: /tile--tall/.test(kind), genre: (html.match(/tile__kind"[^>]*>([^<]*)</) || [])[1] };
   });
